@@ -1,0 +1,3692 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT 爆款封面工坊 Pro v3.0 — Gemini 智慧繪圖與排版工作站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #0d131f;
+      --bg-panel: #131b2b;
+      --bg-card: #182236;
+      --bg-input: #0e1522;
+      --bg-code: #080c14;
+      --border-subtle: #24324d;
+      --border-active: #38bdf8;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #2563eb;
+      --accent-cyan: #38bdf8;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b101b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b3b59;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d527a;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      height: 58px;
+      background: linear-gradient(180deg, #162033 0%, #111827 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 240px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #ef4444 0%, #f97316 55%, #38bdf8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .toolbar-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .seg-btn.active {
+      background: #243554;
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .tool-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: #1e2c46;
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .tool-btn.active-toggle {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent-cyan);
+      color: #7dd3fc;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-export {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border: 1px solid #3b82f6;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.38);
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-export:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* Main 3-Column Workstation Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 310px minmax(480px, 1fr) 295px;
+      gap: 12px;
+      padding: 12px;
+      flex: 1;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .panel-header {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Left Workflow Steps */
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 82px);
+      overflow-y: auto;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px;
+      transition: border-color 0.2s ease;
+    }
+
+    .step-card.active-step {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .step-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .step-badge {
+      font-size: 11px;
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .step-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-card.collapsed .step-body {
+      display: none;
+    }
+
+    .step-card.collapsed .step-title-row {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    select, input[type="text"], textarea.prompt-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select:focus, input[type="text"]:focus, textarea.prompt-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .chip-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent-cyan);
+      color: #fff;
+    }
+
+    .chip-btn.selected {
+      background: rgba(37, 99, 235, 0.25);
+      border-color: var(--accent-cyan);
+      color: #fff;
+    }
+
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .sub-tab-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .sub-tab-btn.active {
+      background: #1e3a5f;
+      border-color: var(--accent-cyan);
+      color: #fff;
+    }
+
+    .action-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      border: 1px solid #38bdf8;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .action-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .action-btn.secondary {
+      background: #1e293b;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+
+    .action-btn.secondary:hover {
+      border-color: var(--accent-cyan);
+      background: #26354d;
+    }
+
+    .action-btn.danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    /* Center Column */
+    .center-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .canvas-stage-wrapper {
+      background: #090e17;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      aspect-ratio: 16 / 9;
+      background: #05080f;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      border: 1px solid #2a3b5c;
+      transition: aspect-ratio 0.25s ease, max-width 0.25s ease;
+    }
+
+    .canvas-container.ratio-9-16 {
+      aspect-ratio: 9 / 16;
+      max-width: 340px;
+    }
+
+    #mainCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      transition: filter 0.2s ease;
+    }
+
+    #mainCanvas:active {
+      cursor: grabbing;
+    }
+
+    #mainCanvas.squint-mode {
+      filter: grayscale(100%) blur(2.4px) contrast(1.08);
+    }
+
+    /* IME Safe Floating Textarea */
+    #imeEditor {
+      position: absolute;
+      display: none;
+      background: rgba(10, 15, 28, 0.92);
+      color: #ffffff;
+      border: 2px solid #38bdf8;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-weight: 900;
+      text-align: center;
+      resize: none;
+      outline: none;
+      z-index: 40;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+      line-height: 1.2;
+    }
+
+    /* Floating Collision Dodge Pill */
+    #collisionBanner {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(127, 29, 29, 0.94);
+      border: 1px solid #f87171;
+      color: #fef2f2;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 30;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+    }
+
+    #collisionBanner button {
+      background: #ef4444;
+      border: none;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Paste / Flood-Fill Quick Banner */
+    #pasteBanner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--accent-cyan);
+      color: #e0f2fe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 30;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+    }
+
+    #pasteBanner button {
+      background: var(--accent-cyan);
+      border: none;
+      color: #082f49;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .canvas-hint-bar {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Multi-turn Refinement Bar */
+    .refine-bar {
+      width: 100%;
+      max-width: 820px;
+      margin-top: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .refine-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .refine-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .refine-pill:hover {
+      border-color: var(--accent-cyan);
+      color: #fff;
+      background: #17253d;
+    }
+
+    .refine-input-row {
+      display: flex;
+      gap: 7px;
+    }
+
+    /* =========================================================================
+       Dual-Column ChatGPT & Google Gemini Code / Prompt Generator Panel
+       ========================================================================= */
+    .code-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .code-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .code-panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: #090e18;
+      border: 1px solid #23314d;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-pill-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .mode-pill-btn:hover {
+      color: #e2e8f0;
+    }
+
+    .mode-pill-btn.active {
+      background: rgba(14, 116, 144, 0.35);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+    }
+
+    .dual-code-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .code-card {
+      background: #0d1522;
+      border: 1px solid #1e3a4c;
+      border-radius: 10px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .code-card.gemini-card {
+      border-color: #1e3a5f;
+    }
+
+    .code-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .code-card-label {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .code-card-label.gpt {
+      color: #34d399;
+    }
+
+    .code-card-label.gemini {
+      color: #38bdf8;
+    }
+
+    .copy-code-btn {
+      background: #172234;
+      border: 1px solid #2d3f5e;
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .copy-code-btn:hover {
+      border-color: #38bdf8;
+      background: #1f2e47;
+    }
+
+    .copy-code-btn.copied {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+
+    .code-box {
+      background: var(--bg-code);
+      border: 1px solid #1a2538;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      height: 175px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+    }
+
+    /* Right Column */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 0.2s ease;
+    }
+
+    .right-panel.drag-ghost {
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    /* Mobile Feed Simulator */
+    .phone-mock {
+      background: #0f0f0f;
+      border: 1px solid #27272a;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .phone-mock.light-theme {
+      background: #ffffff;
+      color: #0f0f0f;
+      border-color: #cbd5e1;
+    }
+
+    .phone-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    }
+
+    .yt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .yt-play-icon {
+      background: #ff0000;
+      color: #fff;
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .phone-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #phonePreviewCanvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .phone-meta {
+      display: flex;
+      gap: 8px;
+      padding: 8px 10px;
+    }
+
+    .phone-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .phone-video-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .phone-channel-sub {
+      font-size: 10px;
+      opacity: 0.65;
+      margin-top: 2px;
+    }
+
+    /* Layer List */
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 195px;
+      overflow-y: auto;
+    }
+
+    .layer-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 11.5px;
+      transition: all 0.15s;
+    }
+
+    .layer-item.selected {
+      background: #1e3354;
+      border-color: var(--accent-cyan);
+    }
+
+    .layer-name {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .layer-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .icon-mini-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 11px;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .icon-mini-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    /* A/B/C Slots */
+    .ab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ab-slot {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ab-slot:hover, .ab-slot.active-slot {
+      border-color: var(--accent-cyan);
+    }
+
+    .ab-slot img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 5px;
+      background: #080c14;
+      display: block;
+    }
+
+    .ab-slot-label {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 460px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      border: 1px solid var(--accent-cyan);
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      z-index: 120;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .workspace {
+        grid-template-columns: 280px 1fr;
+      }
+      .right-panel {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .left-panel {
+        max-height: none;
+      }
+      .dual-code-grid {
+        grid-template-columns: 1fr;
+      }
+      .right-panel {
+        grid-template-columns: 1fr;
+      }
+      .brand-sub {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Global Controls -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">YT</div>
+      <div>
+        <div class="brand-title">YT 爆款封面工坊 Pro v3.0</div>
+        <div class="brand-sub">— Gemini 智慧繪圖與排版工作站</div>
+      </div>
+    </div>
+
+    <div class="toolbar-center">
+      <div class="seg-group" title="切換封面比例（自動正規化座標與短邊字級換算）">
+        <button class="seg-btn active" id="btnRatio169" onclick="setAspectRatio('16:9')">16:9 標準封面</button>
+        <button class="seg-btn" id="btnRatio916" onclick="setAspectRatio('9:16')">9:16 Shorts</button>
+      </div>
+
+      <div class="seg-group">
+        <button class="tool-btn" style="border:none" id="btnUndo" onclick="undo()" disabled title="復原 (Ctrl+Z)">↶ 復原</button>
+        <button class="tool-btn" style="border:none" id="btnRedo" onclick="redo()" disabled title="重做 (Ctrl+Y)">↷ 重做</button>
+      </div>
+
+      <button class="tool-btn" id="btnSquint" onclick="toggleSquint()" title="灰階模糊模擬手機小圖明暗反差">👁️ 眯眼對比檢測 (Squint)</button>
+      <button class="tool-btn active-toggle" id="btnSafeZone" onclick="toggleSafeZone()" title="顯示三分法與右下角 12:34 時間標籤遮擋區">🛡️ 安全區格線</button>
+      <span style="font-size:11.5px;color:var(--text-secondary);padding:0 4px;" id="zoomIndicator">🔍 100%</span>
+    </div>
+
+    <div class="topbar-right">
+      <button class="tool-btn" onclick="openApiModal()">⚙️ API 金鑰設定</button>
+      <button class="btn-export" id="btnExportMain" onclick="exportCleanImage('png')">💾 匯出封面 (1280x720)</button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Workstation -->
+  <main class="workspace">
+
+    <!-- LEFT COLUMN: 4-Step Guided Workflow -->
+    <aside class="panel left-panel">
+      <div class="panel-header">
+        <span>🧭 四步驟引導工作流</span>
+        <span style="font-size:11px;color:var(--accent-cyan);font-weight:700;">GitHub 單檔版</span>
+      </div>
+
+      <!-- STEP 1 -->
+      <section class="step-card active-step" id="stepCard1">
+        <div class="step-title-row" onclick="activateStep(1)">
+          <div>
+            <div class="step-badge">Step 1:</div>
+            <div class="step-name">🎯 領域與主題</div>
+          </div>
+          <span style="font-size:11px;color:var(--text-secondary)">▼</span>
+        </div>
+        <div class="step-body">
+          <div>
+            <label class="field-label">選擇 Gemini 常用創作領域</label>
+            <select id="domainSelect" onchange="onDomainChange()"></select>
+          </div>
+          <div>
+            <label class="field-label" id="subTopicDisplay">→ 子主題：AI 工具開箱實測</label>
+            <div class="chip-grid" id="subTopicGrid"></div>
+          </div>
+          <div>
+            <label class="field-label">影片核心主題 / 關鍵字（即時同步指令碼）</label>
+            <input type="text" id="customTopicInput" value="Gemini AI 實測 2026 最新爆款封面教學" oninput="onTopicInput()" placeholder="輸入你的影片主題或關鍵字..." />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px;">
+            <button class="action-btn" onclick="applyDomainTemplate(true)">✨ 套用完整版型</button>
+            <button class="action-btn secondary" onclick="applyDomainTemplate(false)">🎨 僅套用配色字型</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step-card active-step" id="stepCard2">
+        <div class="step-title-row" onclick="activateStep(2)">
+          <div>
+            <div class="step-badge">Step 2:</div>
+            <div class="step-name">🪄 Gemini 繪圖與程式碼</div>
+          </div>
+          <span style="font-size:11px;color:var(--text-secondary)">▼</span>
+        </div>
+        <div class="step-body">
+          <div class="sub-tabs">
+            <button class="sub-tab-btn active" id="tabGenBg" onclick="switchStep2Tab('bg')">🖼️ 無字底圖生圖</button>
+            <button class="sub-tab-btn" id="tabCutout" onclick="switchStep2Tab('cutout')">✂️ 參考圖去背發光</button>
+            <button class="sub-tab-btn" id="tabVariants" onclick="switchStep2Tab('variants')">🧬 A/B 變體</button>
+            <button class="sub-tab-btn" id="tabCodeJump" onclick="jumpToCodePanel()">&lt;/&gt; 提示詞與 API 程式碼</button>
+          </div>
+
+          <!-- Sub-panel A: Text-free Background Generation -->
+          <div id="paneBgGen" style="display:flex;flex-direction:column;gap:7px;">
+            <div>
+              <label class="field-label">爆款構圖留白策略</label>
+              <select id="layoutSelect" onchange="syncCodeAndPrompts()">
+                <option value="left-subject">人物／主體靠左 ＋ 右側大面積留白（推薦）</option>
+                <option value="right-subject">人物／主體靠右 ＋ 左側大面積留白</option>
+                <option value="split-vs">左右強烈對比分割 (Before / After / VS)</option>
+                <option value="center-hero">中央主體震撼特寫 ＋ 上方標題留白</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">視覺渲染風格</label>
+              <select id="styleSelect" onchange="syncCodeAndPrompts()">
+                <option value="cinematic-tech">現代科技工作室寫實（高對比霓虹輪廓光）</option>
+                <option value="dramatic-photo">商業攝影棚戲劇光影（淺景深背景虛化）</option>
+                <option value="3d-render">3D 立體皮克斯質感插畫（鮮明高飽和）</option>
+                <option value="cyber-neon">賽博龐克未來感（深藍與琥珀橘強反差）</option>
+                <option value="warm-editorial">溫暖知識解說質感（深邃書房與柔焦光點）</option>
+              </select>
+            </div>
+            <button class="action-btn" id="btnGenerateBg" onclick="generateAiBackground()">✨ 生成純淨無字底圖</button>
+          </div>
+
+          <!-- Sub-panel B: Reference Photo Flood-Fill Cutout & Rim Light -->
+          <div id="paneCutout" style="display:none;flex-direction:column;gap:7px;">
+            <input type="file" id="photoUploadInput" accept="image/*" style="display:none" onchange="handleImageFile(this.files[0])" />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button class="action-btn" onclick="document.getElementById('photoUploadInput').click()">📤 上傳自拍／產品照</button>
+              <button class="action-btn secondary" onclick="toggleFloodPickMode()" id="btnFloodPick">🪄 點擊背景智慧去背</button>
+            </div>
+            <div class="slider-row">
+              <span>連通域容差</span>
+              <input type="range" id="floodTolerance" min="10" max="85" value="34" oninput="document.getElementById('tolVal').textContent=this.value" />
+              <span id="tolVal" style="width:24px;text-align:right;">34</span>
+            </div>
+            <div class="slider-row">
+              <span>輪廓光強度</span>
+              <input type="range" id="rimIntensity" min="0" max="40" value="22" oninput="updateSubjectStyle()" />
+              <input type="color" id="rimColor" value="#38bdf8" onchange="updateSubjectStyle()" style="width:26px;height:22px;border:none;background:none;cursor:pointer;" />
+            </div>
+            <button class="action-btn secondary" onclick="restoreSubjectOriginal()">🔄 還原原始照片像素</button>
+            <div style="font-size:11px;color:var(--text-secondary);">💡 支援直接按 <kbd>Ctrl+V</kbd> 貼上剪貼簿圖片或拖放至畫布。</div>
+          </div>
+
+          <!-- Sub-panel C: A/B Variants -->
+          <div id="paneVariants" style="display:none;flex-direction:column;gap:7px;">
+            <p style="font-size:11.5px;color:var(--text-secondary);line-height:1.45;">
+              一鍵產出「原版」、「霓虹科技風」與「強烈警示對比風」三組變體，自動存入右側 YouTube A/B/C 測試槽供比較下載。
+            </p>
+            <button class="action-btn" onclick="generateABVariants()">⚡ 一鍵生成 A/B/C 三組測試變體</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="step-card" id="stepCard3">
+        <div class="step-title-row" onclick="activateStep(3)">
+          <div>
+            <div class="step-badge">Step 3:</div>
+            <div class="step-name">✍️ 爆款壓字與貼紙</div>
+          </div>
+          <span style="font-size:11px;color:var(--text-secondary)">▼</span>
+        </div>
+        <div class="step-body">
+          <!-- Quick BG brightness/blur bar so user doesn't jump back to Step 2 -->
+          <div style="background:var(--bg-input);padding:7px;border-radius:7px;border:1px solid var(--border-subtle);">
+            <div class="slider-row" style="margin-bottom:4px;">
+              <span>底圖亮度</span>
+              <input type="range" id="bgBrightness" min="40" max="140" value="95" oninput="updateBgFilter()" />
+            </div>
+            <div class="slider-row">
+              <span>背景虛化</span>
+              <input type="range" id="bgBlur" min="0" max="12" value="1" oninput="updateBgFilter()" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">點擊套用該領域高 CTR 標題短句</label>
+            <div class="chip-grid" id="hookPhrasesGrid"></div>
+          </div>
+
+          <div>
+            <label class="field-label">選取文字圖層內容（或雙擊畫布直接打字）</label>
+            <textarea class="prompt-input" id="selectedTextEditor" rows="2" oninput="onSidebarTextEdit()" placeholder="點選畫布上的文字即可編輯..."></textarea>
+          </div>
+
+          <div>
+            <label class="field-label">爆款字型樣式預設</label>
+            <div class="chip-grid">
+              <button class="chip-btn" onclick="applyTextPreset('white-black')">⬜ 白字厚黑框</button>
+              <button class="chip-btn" onclick="applyTextPreset('yellow-alert')">🟨 警示亮黃字</button>
+              <button class="chip-btn" onclick="applyTextPreset('red-banner')">🟥 紅底白字標籤</button>
+              <button class="chip-btn" onclick="applyTextPreset('cyber-cyan')">🟦 科技霓虹藍</button>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <span>文字傾斜</span>
+            <input type="range" id="textAngleSlider" min="-15" max="15" value="-3" oninput="onSidebarAngleEdit(this.value)" />
+            <span id="angleVal" style="width:28px;text-align:right;">-3°</span>
+          </div>
+
+          <div>
+            <label class="field-label">新增吸睛貼紙與指示元素</label>
+            <div class="chip-grid">
+              <button class="chip-btn" onclick="addSticker('arrow')">↪️ 發光指示箭頭</button>
+              <button class="chip-btn" onclick="addSticker('circle')">⭕ 紅圈重點標記</button>
+              <button class="chip-btn" onclick="addNewTextLayer('100% 實測', 'red-banner')">🏷️ 新增紅底標籤</button>
+              <button class="chip-btn" onclick="addNewTextLayer('太震撼了！', 'yellow-alert')">➕ 新增爆款大字</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="step-card" id="stepCard4">
+        <div class="step-title-row" onclick="activateStep(4)">
+          <div>
+            <div class="step-badge">Step 4:</div>
+            <div class="step-name">📊 測試與匯出</div>
+          </div>
+          <span style="font-size:11px;color:var(--text-secondary)">▼</span>
+        </div>
+        <div class="step-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+            <button class="action-btn secondary" onclick="saveToSlot('A')">📸 存至 A</button>
+            <button class="action-btn secondary" onclick="saveToSlot('B')">📸 存至 B</button>
+            <button class="action-btn secondary" onclick="saveToSlot('C')">📸 存至 C</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <button class="action-btn" onclick="exportCleanImage('png')">⬇️ 下載 PNG</button>
+            <button class="action-btn secondary" onclick="exportCleanImage('jpeg')">⬇️ 下載 JPG</button>
+          </div>
+          <button class="action-btn secondary" onclick="downloadAllSlots()">📦 一鍵打包下載 A/B/C 三版</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER COLUMN: Interactive Canvas + Multi-turn Refinement + Dual Code/Prompt Panel -->
+    <section class="center-col">
+      <div class="canvas-stage-wrapper">
+        <div class="canvas-container" id="canvasContainer">
+          <canvas id="mainCanvas" width="1280" height="720"></canvas>
+          <textarea id="imeEditor" rows="2"></textarea>
+
+          <div id="collisionBanner">
+            <span>⚠️ 文字進入右下角 12:34 時間標籤或邊緣裁切區！</span>
+            <button onclick="dodgeSafeZone()">🛡️ 一鍵自動閃避</button>
+          </div>
+
+          <div id="pasteBanner">
+            <span>📋 已插入圖片！要智慧去背並加上輪廓光嗎？</span>
+            <button onclick="quickAutoCutoutAndRim()">✂️ 一鍵去背發光</button>
+            <button style="background:#334155;color:#fff;" onclick="document.getElementById('pasteBanner').style.display='none'">✕</button>
+          </div>
+        </div>
+
+        <div class="canvas-hint-bar">
+          <span>🖱️ 拖曳移動（自動中央吸附）｜雙擊文字直接編輯（支援繁中注音/倉頡）｜<kbd>Shift</kbd>+點選多選｜<kbd>Alt</kbd>+拖曳複製</span>
+          <span id="canvasResolutionTag" style="color:var(--accent-cyan);font-weight:700;">1280 × 720 px</span>
+        </div>
+
+        <!-- Constant Gemini Multi-Turn Refinement Bar -->
+        <div class="refine-bar">
+          <div class="refine-pills">
+            <span style="font-size:11.5px;font-weight:800;color:var(--accent-cyan);">💬 Gemini 多輪局部微調：</span>
+            <button class="refine-pill" onclick="applyMultiTurnRefine('zoom-subject')">🔍 主體放大特寫</button>
+            <button class="refine-pill" onclick="applyMultiTurnRefine('blur-bg')">🌫️ 背景虛化加深</button>
+            <button class="refine-pill" onclick="applyMultiTurnRefine('boost-rim')">✨ 加強輪廓光</button>
+            <button class="refine-pill" onclick="applyMultiTurnRefine('teal-orange')">🎬 藍橘電影色調</button>
+            <button class="refine-pill" onclick="applyMultiTurnRefine('clear-right')">🧹 清空右側留白區</button>
+          </div>
+          <div class="refine-input-row">
+            <input type="text" id="refinePromptInput" placeholder="輸入自然語言微調指令（例如：把人物再放大一點、右側改為深藍色漸層以突顯文字）..." onkeydown="if(event.key==='Enter') applyMultiTurnRefine('custom')" />
+            <button class="action-btn" style="width:auto;padding:0 14px;white-space:nowrap;" onclick="applyMultiTurnRefine('custom')">✨ 執行微調</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW FEATURE: ChatGPT & Google Gemini Image Generation Code / Prompt Panel -->
+      <section class="code-panel" id="codeGeneratorSection">
+        <div class="code-panel-header">
+          <div class="code-panel-title">
+            <span>📋 ChatGPT 與 Google Gemini 生成繪圖程式碼 / 指令碼</span>
+          </div>
+          <div class="mode-switcher">
+            <button class="mode-pill-btn" id="btnCodeModePrompt" onclick="setCodePanelMode('prompt')">💬 模式一：網頁版貼上即出圖</button>
+            <button class="mode-pill-btn active" id="btnCodeModeApi" onclick="setCodePanelMode('api')">💻 模式二：API 程式碼</button>
+          </div>
+        </div>
+
+        <div class="dual-code-grid">
+          <!-- Left Card: ChatGPT -->
+          <div class="code-card gpt-card">
+            <div class="code-card-top">
+              <div class="code-card-label gpt" id="gptCardTitle">🤖 CHATGPT 生成繪圖程式碼</div>
+              <button class="copy-code-btn" id="btnCopyGpt" onclick="copyCodeBlock('gpt')">📋 一鍵複製</button>
+            </div>
+            <pre class="code-box" id="gptCodeBox"></pre>
+          </div>
+
+          <!-- Right Card: Google Gemini -->
+          <div class="code-card gemini-card">
+            <div class="code-card-top">
+              <div class="code-card-label gemini" id="geminiCardTitle">✨ Google Gemini 生成繪圖程式碼</div>
+              <button class="copy-code-btn" id="btnCopyGemini" onclick="copyCodeBlock('gemini')">📋 一鍵複製</button>
+            </div>
+            <pre class="code-box" id="geminiCodeBox"></pre>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- RIGHT COLUMN: Mobile Feed Simulator + Layers + A/B/C Slots -->
+    <aside class="panel right-panel" id="rightPanel">
+      <!-- 1. Mobile Home Feed Simulator -->
+      <div>
+        <div class="panel-header">
+          <span>📱 手機首頁小圖模擬</span>
+          <button class="tool-btn" style="padding:3px 7px;font-size:11px;" id="btnPhoneTheme" onclick="togglePhoneTheme()">☀️ 淺色</button>
+        </div>
+        <div class="phone-mock" id="phoneMockCard">
+          <div class="phone-topbar">
+            <span class="yt-badge"><span class="yt-play-icon">▶</span> YouTube</span>
+            <span style="opacity:0.7;">🔔 🔍 ⚪</span>
+          </div>
+          <div class="phone-thumb-wrap">
+            <canvas id="phonePreviewCanvas" width="320" height="180"></canvas>
+          </div>
+          <div class="phone-meta">
+            <div class="phone-avatar">創</div>
+            <div>
+              <div class="phone-video-title" id="phoneVideoTitle">Gemini AI 實測 2026 最新爆款封面教學！3 分鐘打造高點擊縮圖</div>
+              <div class="phone-channel-sub">AI 創作者實驗室 • 觀看次數 12萬次 • 2小時前</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Layer Management -->
+      <div>
+        <div class="panel-header">
+          <span>🗂️ 圖層管理</span>
+          <span style="font-size:11px;color:var(--text-secondary);" id="layerCountBadge">5 層</span>
+        </div>
+        <div class="layer-list" id="layerListContainer"></div>
+      </div>
+
+      <!-- 3. A/B/C Test Slots -->
+      <div>
+        <div class="panel-header">
+          <span>📊 A/B/C 測試槽</span>
+          <button class="tool-btn" style="padding:3px 7px;font-size:11px;" onclick="generateABVariants()">⚡ 自動填充</button>
+        </div>
+        <div class="ab-grid" id="abSlotsGrid"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- API Key Settings Modal -->
+  <div class="modal-backdrop" id="apiModal">
+    <div class="modal-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 style="font-size:16px;font-weight:900;">⚙️ 本機 API 金鑰管理 (localStorage)</h3>
+        <button class="icon-mini-btn" style="font-size:16px;" onclick="closeApiModal()">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
+        所有金鑰僅儲存在您瀏覽器的 <code style="color:#38bdf8;">localStorage</code> 中，不會上傳至任何第三方伺服器，可安心部署於 GitHub Pages。無金鑰時亦可完整使用離線繪圖與程式碼產生器。
+      </p>
+      <div>
+        <label class="field-label">Google Gemini API Key（用於真實生圖與多輪局部修圖）</label>
+        <input type="text" id="inputGeminiKey" placeholder="AIzaSy..." />
+      </div>
+      <div>
+        <label class="field-label">OpenAI API Key（選填，可自動代入下方 ChatGPT 程式碼）</label>
+        <input type="text" id="inputOpenaiKey" placeholder="sk-..." />
+      </div>
+      <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:#cbd5e1;cursor:pointer;">
+        <input type="checkbox" id="chkInjectKeysInCode" onchange="syncCodeAndPrompts()" />
+        在下方「API 程式碼」區塊中直接代入已儲存的金鑰（取消勾選則顯示佔位符）
+      </label>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+        <button class="action-btn secondary" style="width:auto;padding:7px 14px;" onclick="clearApiKeys()">清除金鑰</button>
+        <button class="action-btn" style="width:auto;padding:7px 16px;" onclick="saveApiKeys()">💾 儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       1. 10 GEMINI DOMAINS & CURATED CREATOR PRESETS
+       ========================================================================= */
+    const DOMAINS = [
+      {
+        id: 'tech-ai',
+        name: '🤖 科技與 AI 實測',
+        subTopics: ['AI 工具開箱實測', 'Gemini 隱藏神技', '手機電腦效率神器', '最新模型深度對比'],
+        hooks: ['Gemini AI 實測\n2026 最新爆款\n封面教學！', '別再用舊方法！\n效率暴增 10 倍', '免費神級工具\n實測結果太驚人', '5 分鐘全學會\n新手必看攻略'],
+        badge: '爆看！點擊飆升',
+        bgPalette: ['#0b1528', '#142b4d', '#0284c7'],
+        rimColor: '#38bdf8',
+        textPreset: 'white-black',
+        promptEn: 'modern sleek tech creator studio background with subtle glowing cyan rim light, shallow depth of field bokeh, dark navy and electric blue contrast',
+        promptZh: '現代科技感創作者工作室背景，帶有柔和的霓虹藍光與戲劇化輪廓光，淺景深背景虛化，深藍與電光藍高對比'
+      },
+      {
+        id: 'knowledge-edu',
+        name: '📚 知識與語言教學',
+        subTopics: ['台語白話字與變調', '英文口說母語思維', '3 分鐘看懂冷知識', '高效記憶學習法'],
+        hooks: ['90% 人都唸錯！\n一次搞懂關鍵規則', '3 分鐘徹底學會\n再也不會忘記', '母語人士都在用\n超實用核心技巧', '從零開始全圖解\n一看就秒懂！'],
+        badge: '必存！超實用教學',
+        bgPalette: ['#131c31', '#1e3a5f', '#f59e0b'],
+        rimColor: '#fbbf24',
+        textPreset: 'yellow-alert',
+        promptEn: 'warm intellectual study room background with soft golden desk lamp glow, blurred bookshelves, rich deep teal and amber contrast',
+        promptZh: '充滿知性氛圍的深色書房背景，帶有溫暖琥珀色檯燈光暈與虛化書架，深青色與暖金高對比'
+      },
+      {
+        id: 'psychology',
+        name: '🧠 心理與人格解析',
+        subTopics: ['九型人格深度剖析', '職場人際溝通衝突', '潛意識行為心理學', '高情商回應技巧'],
+        hooks: ['你是哪一種人格？\n一眼看穿內心盲點', '停止內耗！\n心理學家的 3 個建議', '遇到強勢主管\n這樣回應最聰明', '別再委屈自己\n看懂關係能量流動'],
+        badge: '準到起雞皮疙瘩！',
+        bgPalette: ['#18122b', '#392467', '#a855f7'],
+        rimColor: '#c084fc',
+        textPreset: 'white-black',
+        promptEn: 'dramatic moody psychological portrait studio with deep violet and warm amber split lighting, atmospheric mist, cinematic rim light',
+        promptZh: '戲劇化心理探索攝影棚背景，深紫羅蘭與暖琥珀冷暖雙色打光，微霧氛圍感，強烈電影輪廓光'
+      },
+      {
+        id: 'ai-art-music',
+        name: '🎨 AI 藝術與音樂創作',
+        subTopics: ['Suno AI 爆款神曲', 'Midjourney 風格咒語', '無版權視覺美學', '一人打造影音作品'],
+        hooks: ['零基礎做出神曲！\n完整指令大公開', '這居然是 AI 畫的？\n大師級風格秘訣', '一鍵生成電影感\n創作者必備工作流', '3 招擺脫塑膠感\n質感瞬間翻倍！'],
+        badge: '指令免費分享！',
+        bgPalette: ['#1a1025', '#4c1d95', '#ec4899'],
+        rimColor: '#f472b6',
+        textPreset: 'cyber-cyan',
+        promptEn: 'vibrant digital art and music production studio with glowing magenta and cyan acoustic panels, creative neon rim light, high saturation',
+        promptZh: '充滿藝術感的數位音樂與視覺創作室，發光洋紅與青色聲學燈條，高飽和霓虹輪廓光，淺景深'
+      },
+      {
+        id: 'gaming',
+        name: '🎮 遊戲實況與開發',
+        subTopics: ['HTML5 網頁小遊戲', 'Roblox 腳本實戰', '高難度無傷通關', '隱藏彩蛋全收集'],
+        hooks: ['挑戰極限難度！\n結局竟然反轉了', '自己寫出一款遊戲\n全程只要 10 分鐘', '官方沒說的秘密\n隱藏神裝位置公開', '全網首發實測！\n這操作太離譜了'],
+        badge: '高能預警！全程無冷場',
+        bgPalette: ['#09191f', '#0f3d3e', '#10b981'],
+        rimColor: '#34d399',
+        textPreset: 'yellow-alert',
+        promptEn: 'esports gaming arena background with emerald green and electric cyan laser beams, dramatic dark smoke, intense rim lighting',
+        promptZh: '電競競技場背景，翡翠綠與電光青雷射光束，深色煙霧氛圍，強烈戲劇化輪廓光'
+      },
+      {
+        id: 'finance',
+        name: '💰 財經趨勢與副業',
+        subTopics: ['一人公司 AI 變現', 'ETF 存股配置策略', '2026 市場關鍵轉折', '下班後被動收入'],
+        hooks: ['看懂這張圖！\n避開 2026 最大陷阱', '普通人也能複製\n月增被動收入實錄', '別把錢放錯地方\n資產配置黃金比例', '趨勢正在改變！\n現在布局還來得及'],
+        badge: '數據實測！建議收藏',
+        bgPalette: ['#0b1917', '#134e4a', '#f59e0b'],
+        rimColor: '#fbbf24',
+        textPreset: 'yellow-alert',
+        promptEn: 'sleek financial district night skyline bokeh with subtle glowing gold upward trend light trails, dark emerald and gold luxury contrast',
+        promptZh: '現代金融都會夜景虛化背景，帶有金色上升光軌與深祖母綠奢華對比，專業商業攝影質感'
+      },
+      {
+        id: 'lifestyle',
+        name: '🏠 生活改造與收納',
+        subTopics: ['小坪數極簡大改造', '百元好物實測開箱', '書桌桌面美學升級', '斷捨離前後對比'],
+        hooks: ['花不到 1000 元！\n舊房間秒變咖啡廳', '千萬別買這 5 樣\n真實踩雷心得報告', '前後對比太震撼\n收納空間多一倍！', '打造理想工作桌\n每天都想準時開工'],
+        badge: 'Before / After 大改造',
+        bgPalette: ['#1c1917', '#44403c', '#f97316'],
+        rimColor: '#fdba74',
+        textPreset: 'white-black',
+        promptEn: 'cozy minimalist architectural room makeover with warm ambient indirect lighting, clean modern wooden textures, soft bokeh',
+        promptZh: '極簡溫馨居家空間改造背景，暖色間接氛圍燈光與木質紋理，乾淨明亮與深色前景高對比'
+      },
+      {
+        id: 'iching-wisdom',
+        name: '☯️ 傳統智慧與命理',
+        subTopics: ['易經六十四卦決策', '節氣養生與運勢', '東方哲學看現代職場', '易經結合心理性格'],
+        hooks: ['迷惘時必看！\n老祖宗的決策智慧', '看懂這個關鍵徵兆\n順勢而為少走彎路', '當易經遇上心理學\n精準解析你的天賦', '靜下心來聽這集\n轉機其實就在眼前'],
+        badge: '深度解析！轉念必看',
+        bgPalette: ['#141218', '#292524', '#eab308'],
+        rimColor: '#fde047',
+        textPreset: 'yellow-alert',
+        promptEn: 'serene oriental ink wash landscape meets subtle golden astronomical compass light rings, deep charcoal and warm gold contrast',
+        promptZh: '東方當代水墨山水意境結合金色星象羅盤微光，深炭黑與暖金高對比，沉穩大氣構圖'
+      },
+      {
+        id: 'parenting-math',
+        name: '📝 親子教育與學習解題',
+        subTopics: ['國小數學圖解思考', '立體幾何與積木遊戲', '不吼不叫親子溝通', '培養孩子專注力'],
+        hooks: ['用積木玩出空間感\n數學成績自然變好', '別直接告訴答案！\n3 句話引導孩子思考', '這題 80% 都會錯\n畫個圖 10 秒秒殺', '陪讀不再崩潰！\n超有效習慣養成法'],
+        badge: '家長必學！圖解秒懂',
+        bgPalette: ['#0f172a', '#1d4ed8', '#38bdf8'],
+        rimColor: '#7dd3fc',
+        textPreset: 'white-black',
+        promptEn: 'bright friendly educational studio with colorful geometric blocks softly blurred in background, clean royal blue and warm light contrast',
+        promptZh: '親切明亮的親子教育工作室背景，彩色幾何積木柔和虛化，皇家藍與暖光高對比'
+      },
+      {
+        id: 'food-travel',
+        name: '🍜 旅遊探店與美食',
+        subTopics: ['在地人私藏巷弄美食', '不踩雷自由行攻略', '隱藏版高 CP 值餐廳', '週末兩天一夜輕旅行'],
+        hooks: ['在地人排隊也要吃\n這碗真的太犯規！', '別再當觀光客冤大頭\n內行人路線大公開', 'CP 值高到不敢相信\n百元吃到痛風等級', '週末說走就走！\n私房秘境全攻略'],
+        badge: '吃貨必看！真實無業配',
+        bgPalette: ['#1f1209', '#7c2d12', '#f97316'],
+        rimColor: '#fb923c',
+        textPreset: 'yellow-alert',
+        promptEn: 'appetizing warm street food night market bokeh lights with dramatic steam and golden rim light, rich warm orange and deep shadow contrast',
+        promptZh: '充滿誘人煙火氣的暖色美食街夜景虛化光點，熱氣與金色輪廓光，暖橘與深色背景強對比'
+      }
+    ];
+
+    /* =========================================================================
+       2. APPLICATION STATE & NORMALIZED LAYER MODEL (0.0 ~ 1.0)
+       ========================================================================= */
+    const state = {
+      aspectRatio: '16:9', // '16:9' (1280x720) | '9:16' (1080x1920)
+      activeStep: 1,
+      step2Tab: 'bg',
+      codePanelMode: 'api', // 'prompt' | 'api'
+      squintMode: false,
+      showSafeZone: true,
+      phoneLightTheme: false,
+      floodPickMode: false,
+
+      domainId: 'tech-ai',
+      subTopic: 'AI 工具開箱實測',
+      customTopic: 'Gemini AI 實測 2026 最新爆款封面教學',
+      layoutStrategy: 'left-subject',
+      visualStyle: 'cinematic-tech',
+
+      bgBrightness: 95,
+      bgBlur: 1,
+
+      layers: [],
+      selectedIds: [],
+      history: [],
+      historyIndex: -1,
+
+      abSlots: {
+        A: { label: 'A: 原版', dataUrl: null, snapshot: null },
+        B: { label: 'B: 霓虹科技', dataUrl: null, snapshot: null },
+        C: { label: 'C: 強烈對比', dataUrl: null, snapshot: null }
+      },
+      activeSlot: 'A'
+    };
+
+    // Runtime image cache (Map<layerId, { canvas, originalCanvas, rimCanvas }>)
+    const imageCache = new Map();
+
+    // Canvas & Interaction State
+    const mainCanvas = document.getElementById('mainCanvas');
+    const ctx = mainCanvas.getContext('2d');
+    const phoneCanvas = document.getElementById('phonePreviewCanvas');
+    const phoneCtx = phoneCanvas.getContext('2d');
+
+    let dragState = {
+      mode: null, // 'move' | 'resize' | 'rotate'
+      startX: 0,
+      startY: 0,
+      initialPositions: [],
+      handleCorner: null,
+      snapX: false,
+      snapY: false
+    };
+
+    let editingLayerId = null;
+    let isComposingIME = false;
+
+    /* =========================================================================
+       3. INITIALIZATION & PROCEDURAL STUDIO ASSET GENERATOR
+       ========================================================================= */
+    function init() {
+      populateDomainSelect();
+      loadApiKeysToUI();
+      buildDefaultScene();
+      pushHistory();
+      renderAll();
+      initDefaultABSlots();
+      setupCanvasEvents();
+      setupClipboardAndDrop();
+    }
+
+    function populateDomainSelect() {
+      const sel = document.getElementById('domainSelect');
+      sel.innerHTML = DOMAINS.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+      sel.value = state.domainId;
+      renderDomainSubControls();
+    }
+
+    function renderDomainSubControls() {
+      const domain = getCurrentDomain();
+      document.getElementById('subTopicDisplay').textContent = `→ 子主題：${state.subTopic}`;
+
+      const subGrid = document.getElementById('subTopicGrid');
+      subGrid.innerHTML = domain.subTopics.map(st => `
+        <button class="chip-btn ${st === state.subTopic ? 'selected' : ''}" onclick="selectSubTopic('${st.replace(/'/g, "\\'")}')">${st}</button>
+      `).join('');
+
+      const hookGrid = document.getElementById('hookPhrasesGrid');
+      hookGrid.innerHTML = domain.hooks.map(hk => `
+        <button class="chip-btn" onclick="applyHookPhrase(\`${hk}\`)">${hk.replace(/\n/g, ' ')}</button>
+      `).join('');
+    }
+
+    function getCurrentDomain() {
+      return DOMAINS.find(d => d.id === state.domainId) || DOMAINS[0];
+    }
+
+    // Create high-contrast studio background canvas
+    function createProceduralBackground(palette, styleKey, w = 1280, h = 720) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const g = c.getContext('2d');
+
+      // Rich radial + linear studio gradient
+      const bgGrad = g.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, palette[0]);
+      bgGrad.addColorStop(0.55, palette[1]);
+      bgGrad.addColorStop(1, '#050811');
+      g.fillStyle = bgGrad;
+      g.fillRect(0, 0, w, h);
+
+      // Dramatic rim glow behind subject zone (left) and deep contrast on right
+      const glowLeft = g.createRadialGradient(w * 0.28, h * 0.48, 20, w * 0.28, h * 0.48, w * 0.45);
+      glowLeft.addColorStop(0, hexToRgba(palette[2], 0.55));
+      glowLeft.addColorStop(0.5, hexToRgba(palette[2], 0.16));
+      glowLeft.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = glowLeft;
+      g.fillRect(0, 0, w, h);
+
+      // Subtle architectural / studio bokeh lights
+      g.save();
+      const bokehColors = [palette[2], '#ffffff', '#f59e0b', '#38bdf8'];
+      for (let i = 0; i < 24; i++) {
+        const bx = ((i * 197) % 100) / 100 * w;
+        const by = ((i * 313) % 100) / 100 * h;
+        const br = 12 + (i % 5) * 14;
+        const bGrad = g.createRadialGradient(bx, by, 1, bx, by, br);
+        const col = bokehColors[i % bokehColors.length];
+        bGrad.addColorStop(0, hexToRgba(col, 0.22));
+        bGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = bGrad;
+        g.beginPath();
+        g.arc(bx, by, br, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.restore();
+
+      // Subtle grid / tech lines if tech/cyber
+      if (styleKey === 'cinematic-tech' || styleKey === 'cyber-neon') {
+        g.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+        g.lineWidth = 1;
+        for (let x = 0; x < w; x += 64) {
+          g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke();
+        }
+        for (let y = 0; y < h; y += 64) {
+          g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+        }
+      }
+
+      // Vignette for text readability on right
+      const vig = g.createLinearGradient(w * 0.42, 0, w, 0);
+      vig.addColorStop(0, 'rgba(5, 8, 17, 0)');
+      vig.addColorStop(1, 'rgba(5, 8, 17, 0.68)');
+      g.fillStyle = vig;
+      g.fillRect(0, 0, w, h);
+
+      return c;
+    }
+
+    // Create expressive illustrated creator cutout portrait for instant out-of-box preview
+    function createCreatorPortraitCutout() {
+      const c = document.createElement('canvas');
+      c.width = 560;
+      c.height = 680;
+      const g = c.getContext('2d');
+      g.clearRect(0, 0, c.width, c.height);
+
+      // Shoulders / Casual Jacket
+      const jacketGrad = g.createLinearGradient(120, 400, 440, 680);
+      jacketGrad.addColorStop(0, '#334155');
+      jacketGrad.addColorStop(1, '#0f172a');
+      g.fillStyle = jacketGrad;
+      g.beginPath();
+      g.moveTo(60, 680);
+      g.quadraticCurveTo(85, 455, 215, 430);
+      g.lineTo(345, 430);
+      g.quadraticCurveTo(475, 455, 500, 680);
+      g.closePath();
+      g.fill();
+
+      // Inner T-shirt
+      g.fillStyle = '#e2e8f0';
+      g.beginPath();
+      g.moveTo(215, 430);
+      g.lineTo(280, 560);
+      g.lineTo(345, 430);
+      g.closePath();
+      g.fill();
+
+      // Neck
+      g.fillStyle = '#e0a986';
+      g.fillRect(245, 365, 70, 80);
+
+      // Head
+      const skinGrad = g.createRadialGradient(265, 240, 20, 280, 260, 145);
+      skinGrad.addColorStop(0, '#fcd5b5');
+      skinGrad.addColorStop(1, '#d99b72');
+      g.fillStyle = skinGrad;
+      g.beginPath();
+      g.ellipse(280, 255, 102, 126, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Hair
+      g.fillStyle = '#18181b';
+      g.beginPath();
+      g.moveTo(176, 245);
+      g.quadraticCurveTo(170, 110, 285, 105);
+      g.quadraticCurveTo(395, 110, 384, 245);
+      g.quadraticCurveTo(372, 168, 285, 165);
+      g.quadraticCurveTo(195, 168, 176, 245);
+      g.fill();
+
+      // Expressive Eyebrows (raised excited)
+      g.strokeStyle = '#18181b';
+      g.lineWidth = 9;
+      g.lineCap = 'round';
+      g.beginPath(); g.moveTo(212, 202); g.quadraticCurveTo(238, 186, 262, 200); g.stroke();
+      g.beginPath(); g.moveTo(300, 200); g.quadraticCurveTo(324, 186, 350, 202); g.stroke();
+
+      // Wide Eyes
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.arc(238, 234, 20, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(324, 234, 20, 0, Math.PI * 2); g.fill();
+
+      g.fillStyle = '#1e293b';
+      g.beginPath(); g.arc(241, 234, 10, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(327, 234, 10, 0, Math.PI * 2); g.fill();
+
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.arc(244, 230, 3.5, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(330, 230, 3.5, 0, Math.PI * 2); g.fill();
+
+      // Excited Open Smile
+      g.fillStyle = '#7f1d1d';
+      g.beginPath();
+      g.ellipse(282, 315, 34, 24, 0, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#ffffff';
+      g.fillRect(256, 296, 52, 10);
+
+      // Pointing / Expressive Hand on Right
+      g.fillStyle = '#f3be9b';
+      g.beginPath();
+      g.arc(445, 515, 34, 0, Math.PI * 2);
+      g.fill();
+      // Pointing finger
+      g.beginPath();
+      g.roundRect(455, 455, 22, 65, 11);
+      g.fill();
+
+      return c;
+    }
+
+    function buildDefaultScene() {
+      const domain = getCurrentDomain();
+      const bgCanvas = createProceduralBackground(domain.bgPalette, state.visualStyle);
+      const subjCanvas = createCreatorPortraitCutout();
+
+      imageCache.set('layer_bg', { canvas: bgCanvas, originalCanvas: cloneCanvas(bgCanvas) });
+      imageCache.set('layer_subject', { canvas: subjCanvas, originalCanvas: cloneCanvas(subjCanvas) });
+
+      state.layers = [
+        {
+          id: 'layer_bg',
+          type: 'bg',
+          name: '背景 - 科技工作室',
+          visible: true,
+          locked: true,
+          x: 0.5,
+          y: 0.5,
+          w: 1.0,
+          h: 1.0,
+          angle: 0
+        },
+        {
+          id: 'layer_subject',
+          type: 'subject',
+          name: '人物 - 去背發光',
+          visible: true,
+          locked: false,
+          x: 0.27,
+          y: 0.54,
+          w: 0.42,
+          h: 0.92,
+          angle: 0,
+          rimColor: domain.rimColor,
+          rimIntensity: 24
+        },
+        {
+          id: 'layer_arrow',
+          type: 'sticker',
+          stickerType: 'arrow',
+          name: '貼紙 - 發光指示箭頭',
+          visible: true,
+          locked: false,
+          x: 0.48,
+          y: 0.25,
+          w: 0.14,
+          h: 0.14,
+          angle: -8,
+          color: '#fbbf24'
+        },
+        {
+          id: 'layer_sub_banner',
+          type: 'text',
+          name: '標籤 - 副標橫幅',
+          text: domain.badge,
+          preset: 'red-banner',
+          visible: true,
+          locked: false,
+          x: 0.71,
+          y: 0.74,
+          fontScale: 0.046,
+          angle: -3
+        },
+        {
+          id: 'layer_main_title',
+          type: 'text',
+          name: '文字 - 主標題',
+          text: domain.hooks[0],
+          preset: 'white-black',
+          visible: true,
+          locked: false,
+          x: 0.71,
+          y: 0.42,
+          fontScale: 0.088,
+          angle: -3
+        }
+      ];
+
+      state.selectedIds = ['layer_main_title'];
+      syncSidebarWithSelectedLayer();
+      syncCodeAndPrompts();
+    }
+
+    /* =========================================================================
+       4. CANVAS RENDERING ENGINE (VIEWPORT + CLEAN EXPORT + COLLISION CHECK)
+       ========================================================================= */
+    function getLogicalSize() {
+      return state.aspectRatio === '16:9'
+        ? { W: 1280, H: 720 }
+        : { W: 1080, H: 1920 };
+    }
+
+    function renderAll() {
+      const { W, H } = getLogicalSize();
+      if (mainCanvas.width !== W || mainCanvas.height !== H) {
+        mainCanvas.width = W;
+        mainCanvas.height = H;
+      }
+      renderSceneToContext(ctx, W, H, true);
+      renderPhoneMirror();
+      renderLayerList();
+    }
+
+    function renderSceneToContext(targetCtx, W, H, isInteractiveViewport) {
+      targetCtx.save();
+      targetCtx.clearRect(0, 0, W, H);
+      targetCtx.fillStyle = '#060a12';
+      targetCtx.fillRect(0, 0, W, H);
+
+      let anyCollision = false;
+
+      for (const layer of state.layers) {
+        if (!layer.visible) continue;
+
+        targetCtx.save();
+        const cx = layer.x * W;
+        const cy = layer.y * H;
+        targetCtx.translate(cx, cy);
+        targetCtx.rotate((layer.angle || 0) * Math.PI / 180);
+
+        if (layer.type === 'bg') {
+          const entry = imageCache.get(layer.id);
+          if (entry && entry.canvas) {
+            targetCtx.filter = `brightness(${state.bgBrightness}%) blur(${state.bgBlur}px)`;
+            drawCoverImage(targetCtx, entry.canvas, -W / 2, -H / 2, W, H);
+            targetCtx.filter = 'none';
+          }
+        } else if (layer.type === 'subject') {
+          const entry = imageCache.get(layer.id);
+          if (entry && entry.canvas) {
+            const drawW = layer.w * W;
+            const drawH = layer.h * H;
+            // Rim light effect via shadow/glow
+            if (layer.rimIntensity > 0) {
+              targetCtx.shadowColor = layer.rimColor || '#38bdf8';
+              targetCtx.shadowBlur = layer.rimIntensity;
+              targetCtx.shadowOffsetX = 4;
+              targetCtx.shadowOffsetY = -2;
+            }
+            drawContainImage(targetCtx, entry.canvas, -drawW / 2, -drawH / 2, drawW, drawH);
+            layer._bounds = { x: cx - drawW / 2, y: cy - drawH / 2, w: drawW, h: drawH };
+          }
+        } else if (layer.type === 'sticker') {
+          const drawW = layer.w * W;
+          const drawH = layer.h * H;
+          drawStickerGraphic(targetCtx, layer.stickerType, drawW, drawH, layer.color || '#fbbf24');
+          layer._bounds = { x: cx - drawW / 2, y: cy - drawH / 2, w: drawW, h: drawH };
+        } else if (layer.type === 'text') {
+          const bounds = drawStylizedTextLayer(targetCtx, layer, W, H);
+          layer._bounds = {
+            x: cx - bounds.w / 2,
+            y: cy - bounds.h / 2,
+            w: bounds.w,
+            h: bounds.h
+          };
+
+          // Safe-zone collision check for interactive viewport
+          if (isInteractiveViewport && state.showSafeZone) {
+            if (checkSafeZoneCollision(layer._bounds, W, H)) {
+              anyCollision = true;
+              // Pulsing red dashed warning box
+              targetCtx.save();
+              targetCtx.strokeStyle = '#ef4444';
+              targetCtx.lineWidth = 4;
+              targetCtx.setLineDash([10, 6]);
+              targetCtx.strokeRect(-bounds.w / 2 - 6, -bounds.h / 2 - 6, bounds.w + 12, bounds.h + 12);
+              targetCtx.restore();
+            }
+          }
+        }
+
+        targetCtx.restore();
+
+        // Draw selection box & handles in interactive mode
+        if (isInteractiveViewport && state.selectedIds.includes(layer.id) && !layer.locked && layer._bounds) {
+          drawSelectionControls(targetCtx, layer, cx, cy);
+        }
+      }
+
+      // Interactive Safe-Zone Grid & 12:34 Timestamp Overlay
+      if (isInteractiveViewport && state.showSafeZone) {
+        drawSafeZoneOverlay(targetCtx, W, H);
+      }
+
+      // Center Magnetic Snap Guides while dragging
+      if (isInteractiveViewport && dragState.mode === 'move') {
+        targetCtx.save();
+        targetCtx.strokeStyle = '#38bdf8';
+        targetCtx.lineWidth = 2;
+        targetCtx.setLineDash([8, 6]);
+        if (dragState.snapX) {
+          targetCtx.beginPath(); targetCtx.moveTo(W / 2, 0); targetCtx.lineTo(W / 2, H); targetCtx.stroke();
+        }
+        if (dragState.snapY) {
+          targetCtx.beginPath(); targetCtx.moveTo(0, H / 2); targetCtx.lineTo(W, H / 2); targetCtx.stroke();
+        }
+        targetCtx.restore();
+      }
+
+      if (isInteractiveViewport) {
+        const banner = document.getElementById('collisionBanner');
+        banner.style.display = anyCollision ? 'flex' : 'none';
+      }
+
+      targetCtx.restore();
+    }
+
+    // Short-side relative font size + Traditional Chinese auto-wrap
+    function drawStylizedTextLayer(g, layer, W, H) {
+      const shortSide = Math.min(W, H);
+      const fontSize = Math.round(shortSide * (layer.fontScale || 0.08));
+      g.font = `900 ${fontSize}px 'Noto Sans TC', "Microsoft JhengHei", sans-serif`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+
+      const maxLineWidth = W * 0.84;
+      const rawParagraphs = (layer.text || '輸入標題').split('\n');
+      const lines = [];
+
+      for (const para of rawParagraphs) {
+        let current = '';
+        for (const ch of para) {
+          const test = current + ch;
+          if (g.measureText(test).width > maxLineWidth && current.length > 0) {
+            lines.push(current);
+            current = ch;
+          } else {
+            current = test;
+          }
+        }
+        if (current) lines.push(current);
+      }
+
+      const lineHeight = fontSize * 1.18;
+      let maxW = 0;
+      for (const l of lines) {
+        maxW = Math.max(maxW, g.measureText(l).width);
+      }
+      const totalH = lines.length * lineHeight;
+
+      const preset = layer.preset || 'white-black';
+
+      if (preset === 'red-banner') {
+        const padX = fontSize * 0.55;
+        const padY = fontSize * 0.28;
+        const boxW = maxW + padX * 2;
+        const boxH = totalH + padY * 1.4;
+
+        g.save();
+        g.shadowColor = 'rgba(0,0,0,0.65)';
+        g.shadowBlur = 16;
+        g.shadowOffsetY = 6;
+        g.fillStyle = '#dc2626';
+        g.beginPath();
+        g.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, 10);
+        g.fill();
+        g.lineWidth = 3;
+        g.strokeStyle = '#fca5a5';
+        g.stroke();
+        g.restore();
+
+        g.fillStyle = '#ffffff';
+        lines.forEach((line, idx) => {
+          const ly = -totalH / 2 + lineHeight * (idx + 0.5);
+          g.fillText(line, 0, ly);
+        });
+
+        return { w: boxW, h: boxH };
+      }
+
+      // Outline + Drop Shadow Text Styles
+      let fillCol = '#ffffff';
+      let strokeCol = '#090d16';
+      let glowCol = 'rgba(0,0,0,0.85)';
+
+      if (preset === 'yellow-alert') {
+        fillCol = '#fde047';
+        strokeCol = '#090d16';
+      } else if (preset === 'cyber-cyan') {
+        fillCol = '#38bdf8';
+        strokeCol = '#082f49';
+        glowCol = 'rgba(56,189,248,0.6)';
+      }
+
+      const strokeW = Math.max(6, Math.round(fontSize * 0.16));
+
+      lines.forEach((line, idx) => {
+        const ly = -totalH / 2 + lineHeight * (idx + 0.5);
+
+        g.save();
+        g.shadowColor = glowCol;
+        g.shadowBlur = 14;
+        g.shadowOffsetX = 4;
+        g.shadowOffsetY = 6;
+        g.lineJoin = 'round';
+        g.lineWidth = strokeW;
+        g.strokeStyle = strokeCol;
+        g.strokeText(line, 0, ly);
+        g.restore();
+
+        g.fillStyle = fillCol;
+        g.fillText(line, 0, ly);
+      });
+
+      return { w: maxW + 24, h: totalH + 16 };
+    }
+
+    function drawStickerGraphic(g, type, w, h, color) {
+      g.save();
+      g.shadowColor = 'rgba(0,0,0,0.65)';
+      g.shadowBlur = 14;
+      g.strokeStyle = color;
+      g.fillStyle = color;
+
+      if (type === 'arrow') {
+        // Curved YouTube pointer arrow
+        g.lineWidth = Math.max(8, w * 0.085);
+        g.lineCap = 'round';
+        g.lineJoin = 'round';
+        g.beginPath();
+        g.moveTo(-w * 0.42, h * 0.25);
+        g.quadraticCurveTo(0, -h * 0.35, w * 0.36, h * 0.12);
+        g.stroke();
+
+        // Arrowhead
+        g.beginPath();
+        g.moveTo(w * 0.44, h * 0.22);
+        g.lineTo(w * 0.15, h * 0.24);
+        g.lineTo(w * 0.34, -h * 0.06);
+        g.closePath();
+        g.fill();
+      } else if (type === 'circle') {
+        g.strokeStyle = '#ef4444';
+        g.lineWidth = Math.max(8, w * 0.07);
+        g.beginPath();
+        g.ellipse(0, 0, w * 0.45, h * 0.42, 0, 0, Math.PI * 2);
+        g.stroke();
+      }
+      g.restore();
+    }
+
+    function drawSelectionControls(g, layer, cx, cy) {
+      const b = layer._bounds;
+      if (!b) return;
+      g.save();
+      g.translate(cx, cy);
+      g.rotate((layer.angle || 0) * Math.PI / 180);
+
+      const hw = b.w / 2 + 6;
+      const hh = b.h / 2 + 6;
+
+      g.strokeStyle = '#38bdf8';
+      g.lineWidth = 2.5;
+      g.strokeRect(-hw, -hh, hw * 2, hh * 2);
+
+      // 4 Corner resize handles
+      const corners = [
+        [-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]
+      ];
+      g.fillStyle = '#ffffff';
+      g.strokeStyle = '#0284c7';
+      g.lineWidth = 2.5;
+      for (const [x, y] of corners) {
+        g.fillRect(x - 6, y - 6, 12, 12);
+        g.strokeRect(x - 6, y - 6, 12, 12);
+      }
+
+      // Bottom rotation handle
+      g.beginPath();
+      g.moveTo(0, hh);
+      g.lineTo(0, hh + 24);
+      g.stroke();
+
+      g.beginPath();
+      g.arc(0, hh + 28, 8, 0, Math.PI * 2);
+      g.fillStyle = '#38bdf8';
+      g.fill();
+      g.restore();
+    }
+
+    function drawSafeZoneOverlay(g, W, H) {
+      g.save();
+      // Rule of thirds subtle grid
+      g.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      g.lineWidth = 1.5;
+      g.setLineDash([6, 6]);
+      for (let i = 1; i <= 2; i++) {
+        g.beginPath(); g.moveTo((W * i) / 3, 0); g.lineTo((W * i) / 3, H); g.stroke();
+        g.beginPath(); g.moveTo(0, (H * i) / 3); g.lineTo(W, (H * i) / 3); g.stroke();
+      }
+      g.setLineDash([]);
+
+      // Bottom-right YouTube 12:34 Duration Mask Preview
+      const badgeW = 112;
+      const badgeH = 42;
+      const bx = W - badgeW - 22;
+      const by = H - badgeH - 22;
+      g.fillStyle = 'rgba(0, 0, 0, 0.82)';
+      g.beginPath();
+      g.roundRect(bx, by, badgeW, badgeH, 8);
+      g.fill();
+      g.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      g.lineWidth = 1.5;
+      g.stroke();
+
+      g.fillStyle = '#ffffff';
+      g.font = '700 22px "Fira Code", monospace';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('12:34', bx + badgeW / 2, by + badgeH / 2 + 1);
+      g.restore();
+    }
+
+    function checkSafeZoneCollision(b, W, H) {
+      const margin = Math.min(W, H) * 0.025;
+      // Outer bleed edge check
+      if (b.x < margin || b.y < margin || b.x + b.w > W - margin || b.y + b.h > H - margin) {
+        return true;
+      }
+      // Bottom-right 12:34 timestamp zone check
+      const tz = { x: W - 150, y: H - 80, w: 150, h: 80 };
+      const overlap = !(b.x + b.w < tz.x || b.x > tz.x + tz.w || b.y + b.h < tz.y || b.y > tz.y + tz.h);
+      return overlap;
+    }
+
+    function dodgeSafeZone() {
+      const { W, H } = getLogicalSize();
+      const margin = 0.06;
+      for (const layer of state.layers) {
+        if (layer.type !== 'text' || !layer._bounds) continue;
+        // Pull away from bottom-right timestamp corner
+        if (layer.x > 0.62 && layer.y > 0.78) {
+          layer.y = 0.72;
+        }
+        layer.x = Math.max(0.22, Math.min(0.76, layer.x));
+        layer.y = Math.max(0.14, Math.min(0.82, layer.y));
+      }
+      pushHistory();
+      renderAll();
+      showToast('🛡️ 已將文字自動移入 YouTube 安全可視區！');
+    }
+
+    function renderPhoneMirror() {
+      phoneCtx.clearRect(0, 0, phoneCanvas.width, phoneCanvas.height);
+      phoneCtx.drawImage(mainCanvas, 0, 0, phoneCanvas.width, phoneCanvas.height);
+    }
+
+    /* =========================================================================
+       5. CHATGPT & GOOGLE GEMINI CODE / PROMPT GENERATOR (DUAL MODE)
+       ========================================================================= */
+    function setCodePanelMode(mode) {
+      state.codePanelMode = mode;
+      document.getElementById('btnCodeModePrompt').classList.toggle('active', mode === 'prompt');
+      document.getElementById('btnCodeModeApi').classList.toggle('active', mode === 'api');
+
+      document.getElementById('gptCardTitle').textContent =
+        mode === 'api' ? '🤖 CHATGPT 生成繪圖程式碼' : '🤖 CHATGPT 網頁版生圖指令';
+      document.getElementById('geminiCardTitle').textContent =
+        mode === 'api' ? '✨ Google Gemini 生成繪圖程式碼' : '✨ Google Gemini 網頁版生圖指令';
+
+      syncCodeAndPrompts();
+    }
+
+    function buildStructuredPrompts() {
+      const domain = getCurrentDomain();
+      const topic = document.getElementById('customTopicInput').value.trim() || state.subTopic;
+      const ratio = state.aspectRatio;
+      const layoutMap = {
+        'left-subject': {
+          en: 'expressive subject positioned on the left third, leaving clean empty negative space on the right side for bold title typography',
+          zh: '主角或核心主體位於畫面左側三分之一處，右側保留大面積乾淨深色漸層留白區域供後續壓上標題文字'
+        },
+        'right-subject': {
+          en: 'expressive subject positioned on the right third, leaving clean empty negative space on the left side for bold title typography',
+          zh: '主角或核心主體位於畫面右側三分之一處，左側保留大面積乾淨深色漸層留白區域供後續壓上標題文字'
+        },
+        'split-vs': {
+          en: 'dramatic split-screen before-and-after comparison with a glowing vertical divider line in the center, strong color and lighting contrast',
+          zh: '左右分割強烈對比構圖，畫面正中央有一道發光垂直分隔線，兩側形成鮮明色彩與明暗反差'
+        },
+        'center-hero': {
+          en: 'dramatic close-up hero subject centered in lower two-thirds, leaving clean dark atmospheric space at the top for headline text',
+          zh: '主角或關鍵物件置中特寫於畫面中下方，正上方保留乾淨深色留白空間供放置大標題'
+        }
+      };
+
+      const layoutObj = layoutMap[state.layoutStrategy] || layoutMap['left-subject'];
+
+      const enPrompt = `YouTube thumbnail background, ${ratio} widescreen, hyper-engaging, ${layoutObj.en}, topic: "${topic}", ${domain.promptEn}, high contrast, vivid colors, dramatic rim lighting, no embedded text, no watermarks, clean composition.`;
+
+      const zhPrompt = `請生成一張 ${ratio} 比例的吸睛 YouTube 封面底圖，主題為「${topic}」（領域：${domain.name.replace(/^[^\s]+\s/, '')}）：\n1. 構圖留白：${layoutObj.zh}。\n2. 視覺風格：${domain.promptZh}。\n3. 畫面規範：高對比度、鮮明高飽和色彩、戲劇化邊緣輪廓光（Rim Light）、主體與背景分離感強，畫面中「不要出現任何文字或浮水印」。`;
+
+      return { enPrompt, zhPrompt, ratio };
+    }
+
+    function syncCodeAndPrompts() {
+      const { enPrompt, zhPrompt, ratio } = buildStructuredPrompts();
+      const gptBox = document.getElementById('gptCodeBox');
+      const geminiBox = document.getElementById('geminiCodeBox');
+
+      if (state.codePanelMode === 'prompt') {
+        gptBox.textContent =
+`【貼入 ChatGPT 網頁版即可生成底圖】
+請幫我生成一張 YouTube 封面底圖（比例 ${ratio}）：
+${zhPrompt}
+
+--- 英文強化版指令（出圖更精準） ---
+${enPrompt}`;
+
+        geminiBox.textContent =
+`【貼入 Google Gemini 網頁版／App 即可生成底圖】
+${zhPrompt}
+
+💡 Gemini 多輪微調接續指令參考：
+• 「把主體再放大特寫一點，加強邊緣輪廓光」
+• 「把右側背景再壓暗並虛化，讓標題空間更乾淨」
+• 「請再幫我產出另一組更強對比配色的版本做 A/B 測試」`;
+        return;
+      }
+
+      // Mode 2: API Code Snippets
+      const injectKeys = document.getElementById('chkInjectKeysInCode')?.checked;
+      const savedGemini = localStorage.getItem('yt_studio_gemini_key') || '';
+      const savedOpenai = localStorage.getItem('yt_studio_openai_key') || '';
+
+      const geminiKeyDisplay = (injectKeys && savedGemini) ? savedGemini : 'YOUR_GEMINI_API_KEY';
+      const openaiKeyDisplay = (injectKeys && savedOpenai) ? savedOpenai : 'YOUR_OPENAI_API_KEY';
+      const openaiSize = ratio === '16:9' ? '1536x1024' : '1024x1536';
+
+      const escapedEn = enPrompt.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+
+      gptBox.textContent =
+`// OpenAI ChatGPT (gpt-image-1) 生圖 API 程式碼
+const response = await fetch("https://api.openai.com/v1/images/generations", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer ${openaiKeyDisplay}"
+  },
+  body: JSON.stringify({
+    model: "gpt-image-1",
+    prompt: "${escapedEn}",
+    n: 1,
+    size: "${openaiSize}"
+  })
+});
+const data = await response.json();
+console.log(data.data[0]);`;
+
+      geminiBox.textContent =
+`// Google Gemini (gemini-2.5-flash-image) 生圖 API 程式碼
+const response = await fetch(
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${geminiKeyDisplay}",
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{
+        parts: [{ text: "${escapedEn}" }]
+      }],
+      generationConfig: {
+        responseModalities: ["IMAGE"],
+        imageConfig: { aspectRatio: "${ratio}" }
+      }
+    })
+  }
+);
+const result = await response.json();
+console.log(result);`;
+    }
+
+    async function copyCodeBlock(provider) {
+      const box = document.getElementById(provider === 'gpt' ? 'gptCodeBox' : 'geminiCodeBox');
+      const btn = document.getElementById(provider === 'gpt' ? 'btnCopyGpt' : 'btnCopyGemini');
+      try {
+        await navigator.clipboard.writeText(box.textContent);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = box.textContent;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const orig = btn.textContent;
+      btn.textContent = '✅ 已複製！';
+      btn.classList.add('copied');
+      showToast(`📋 已複製 ${provider === 'gpt' ? 'ChatGPT' : 'Google Gemini'} ${state.codePanelMode === 'api' ? 'API 程式碼' : '網頁版指令'}！`);
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1800);
+    }
+
+    function jumpToCodePanel() {
+      const sec = document.getElementById('codeGeneratorSection');
+      sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      sec.style.borderColor = '#38bdf8';
+      setTimeout(() => { sec.style.borderColor = ''; }, 1400);
+    }
+
+    /* =========================================================================
+       6. GEMINI API INTEGRATION & OFFLINE PROCEDURAL FALLBACK
+       ========================================================================= */
+    async function generateAiBackground() {
+      const btn = document.getElementById('btnGenerateBg');
+      const domain = getCurrentDomain();
+      const apiKey = localStorage.getItem('yt_studio_gemini_key');
+      const { W, H } = getLogicalSize();
+      const { enPrompt } = buildStructuredPrompts();
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Gemini 正在繪製無字底圖...';
+
+      try {
+        if (apiKey) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: enPrompt }] }],
+              generationConfig: {
+                responseModalities: ['IMAGE'],
+                imageConfig: { aspectRatio: state.aspectRatio }
+              }
+            })
+          });
+          const data = await res.json();
+          const imgPart = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          if (imgPart && imgPart.inlineData?.data) {
+            const img = await loadImageFromSrc(`data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`);
+            const c = imageToCanvas(img);
+            imageCache.set('layer_bg', { canvas: c, originalCanvas: cloneCanvas(c) });
+            pushHistory();
+            renderAll();
+            showToast('✨ Gemini API 已生成全新 16:9 純淨無字底圖！');
+            return;
+          }
+        }
+
+        // Offline / Fallback High-Contrast Studio Background Generator
+        const jitterPalette = [
+          domain.bgPalette[0],
+          shiftHexHue(domain.bgPalette[1], (Math.random() - 0.5) * 35),
+          shiftHexHue(domain.bgPalette[2], (Math.random() - 0.5) * 35)
+        ];
+        const newBg = createProceduralBackground(jitterPalette, state.visualStyle, W, H);
+        imageCache.set('layer_bg', { canvas: newBg, originalCanvas: cloneCanvas(newBg) });
+        pushHistory();
+        renderAll();
+        showToast(apiKey ? '⚠️ API 回傳異常，已自動切換離線高對比底圖生成！' : '✨ 已生成高對比無字底圖（設定 Gemini Key 可啟用真實 AI 生圖）');
+      } catch (err) {
+        console.error(err);
+        const fallbackBg = createProceduralBackground(domain.bgPalette, state.visualStyle, W, H);
+        imageCache.set('layer_bg', { canvas: fallbackBg, originalCanvas: cloneCanvas(fallbackBg) });
+        pushHistory();
+        renderAll();
+        showToast('✨ 已使用本機引擎重新繪製高對比底圖！');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ 生成純淨無字底圖';
+      }
+    }
+
+    async function applyMultiTurnRefine(presetAction) {
+      const customInput = document.getElementById('refinePromptInput');
+      const instr = presetAction === 'custom' ? customInput.value.trim() : presetAction;
+      if (!instr) return;
+
+      const subj = state.layers.find(l => l.type === 'subject');
+      let zhInstruction = instr;
+
+      if (presetAction === 'zoom-subject') {
+        if (subj) { subj.w *= 1.12; subj.h *= 1.12; subj.y += 0.03; }
+        zhInstruction = '請將畫面中的主角再放大特寫 15%，增強表情張力與視覺衝擊感，其餘背景與排版位置保持不變。';
+      } else if (presetAction === 'blur-bg') {
+        state.bgBlur = Math.min(12, state.bgBlur + 3);
+        document.getElementById('bgBlur').value = state.bgBlur;
+        zhInstruction = '請提高背景的淺景深虛化（Bokeh）程度，讓背景細節更柔和，突顯前景主角與標題文字。';
+      } else if (presetAction === 'boost-rim') {
+        if (subj) { subj.rimIntensity = Math.min(40, (subj.rimIntensity || 20) + 10); }
+        document.getElementById('rimIntensity').value = subj ? subj.rimIntensity : 30;
+        zhInstruction = '請加強人物邊緣的戲劇化輪廓發光（Rim Light），讓主體與深色背景產生更強烈的立體分離感。';
+      } else if (presetAction === 'teal-orange') {
+        const { W, H } = getLogicalSize();
+        const c = createProceduralBackground(['#071926', '#0e3a53', '#f97316'], state.visualStyle, W, H);
+        imageCache.set('layer_bg', { canvas: c, originalCanvas: cloneCanvas(c) });
+        zhInstruction = '請將整體背景色調調整為好萊塢電影感「青藍與暖橘（Teal & Orange）」高反差配色。';
+      } else if (presetAction === 'clear-right') {
+        state.bgBrightness = Math.max(55, state.bgBrightness - 12);
+        document.getElementById('bgBrightness').value = state.bgBrightness;
+        zhInstruction = '請清空並壓暗畫面右側區域的背景雜物，保留乾淨的深色漸層留白區以確保標題文字清晰可讀。';
+      } else {
+        // Custom natural language refinement
+        if (instr.includes('放大') && subj) { subj.w *= 1.12; subj.h *= 1.12; }
+        if (instr.includes('虛化') || instr.includes('模糊')) { state.bgBlur = Math.min(12, state.bgBlur + 3); }
+        if (instr.includes('暗')) { state.bgBrightness = Math.max(50, state.bgBrightness - 15); }
+        if (instr.includes('亮')) { state.bgBrightness = Math.min(135, state.bgBrightness + 15); }
+      }
+
+      // If Gemini API Key exists, also attempt real image-to-image background refinement
+      const apiKey = localStorage.getItem('yt_studio_gemini_key');
+      const bgEntry = imageCache.get('layer_bg');
+      if (apiKey && bgEntry?.canvas && presetAction === 'custom') {
+        try {
+          showToast('⏳ 正在將當前底圖送入 Gemini 進行多輪局部微調...');
+          const base64Data = bgEntry.canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { inlineData: { mimeType: 'image/jpeg', data: base64Data } },
+                  { text: `Edit this YouTube thumbnail background while keeping the overall composition consistent: ${zhInstruction}. Do not add any text.` }
+                ]
+              }],
+              generationConfig: { responseModalities: ['IMAGE'] }
+            })
+          });
+          const data = await res.json();
+          const imgPart = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          if (imgPart?.inlineData?.data) {
+            const img = await loadImageFromSrc(`data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`);
+            const c = imageToCanvas(img);
+            imageCache.set('layer_bg', { canvas: c, originalCanvas: cloneCanvas(c) });
+            pushHistory();
+            renderAll();
+            showToast('✨ Gemini 多輪圖生圖局部微調完成！');
+            return;
+          }
+        } catch (e) {
+          console.warn('Gemini I2I fallback:', e);
+        }
+      }
+
+      // Copy follow-up prompt to clipboard for seamless web-UI pairing
+      try { await navigator.clipboard.writeText(zhInstruction); } catch {}
+      pushHistory();
+      renderAll();
+      showToast('✨ 已套用畫面微調，並同步複製 Gemini 後續修圖指令！');
+    }
+
+    /* =========================================================================
+       7. NON-DESTRUCTIVE BFS FLOOD-FILL BACKGROUND REMOVAL & IMAGE PASTE/DROP
+       ========================================================================= */
+    function setupClipboardAndDrop() {
+      window.addEventListener('paste', async (e) => {
+        if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        const items = e.clipboardData?.items || [];
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) {
+              await handleImageFile(file);
+              document.getElementById('pasteBanner').style.display = 'flex';
+            }
+          }
+        }
+      });
+
+      const container = document.getElementById('canvasContainer');
+      container.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        container.style.borderColor = '#38bdf8';
+      });
+      container.addEventListener('dragleave', () => {
+        container.style.borderColor = '';
+      });
+      container.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        container.style.borderColor = '';
+        const file = e.dataTransfer?.files?.[0];
+        if (file && file.type.startsWith('image/')) {
+          await handleImageFile(file);
+          document.getElementById('pasteBanner').style.display = 'flex';
+        }
+      });
+    }
+
+    async function handleImageFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const img = await loadImageFromSrc(ev.target.result);
+        // Scale down if > 1600px for smooth performance
+        const maxDim = 1600;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          const scale = maxDim / Math.max(w, h);
+          w = Math.round(w * scale);
+          h = Math.round(h * scale);
+        }
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+
+        let subj = state.layers.find(l => l.type === 'subject');
+        if (!subj) {
+          subj = {
+            id: 'layer_subject',
+            type: 'subject',
+            name: '人物/物件 - 參考圖',
+            visible: true,
+            locked: false,
+            x: 0.28,
+            y: 0.54,
+            w: 0.42,
+            h: 0.88,
+            angle: 0,
+            rimColor: getCurrentDomain().rimColor,
+            rimIntensity: 24
+          };
+          state.layers.splice(1, 0, subj);
+        }
+        subj.name = '人物/物件 - 參考圖';
+        imageCache.set(subj.id, { canvas: c, originalCanvas: cloneCanvas(c) });
+        state.selectedIds = [subj.id];
+        pushHistory();
+        renderAll();
+        showToast('🖼️ 已載入參考圖！可切換至「參考圖去背發光」點擊背景智慧去背');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleFloodPickMode() {
+      state.floodPickMode = !state.floodPickMode;
+      const btn = document.getElementById('btnFloodPick');
+      btn.classList.toggle('active', state.floodPickMode);
+      mainCanvas.style.cursor = state.floodPickMode ? 'crosshair' : 'grab';
+      if (state.floodPickMode) {
+        showToast('🪄 請直接點擊畫布上人物周圍的「背景顏色」進行連通域智慧去背');
+      }
+    }
+
+    function quickAutoCutoutAndRim() {
+      document.getElementById('pasteBanner').style.display = 'none';
+      const subj = state.layers.find(l => l.type === 'subject');
+      if (!subj) return;
+      const entry = imageCache.get(subj.id);
+      if (!entry?.originalCanvas) return;
+
+      // Flood fill from top-left and top-right corners automatically
+      const tol = parseInt(document.getElementById('floodTolerance').value, 10) || 34;
+      const processed = runFloodFillCutout(entry.originalCanvas, [
+        { x: 4, y: 4 },
+        { x: entry.originalCanvas.width - 5, y: 4 }
+      ], tol);
+      entry.canvas = processed;
+      subj.rimIntensity = 26;
+      subj.rimColor = getCurrentDomain().rimColor;
+      pushHistory();
+      renderAll();
+      showToast('✂️ 已完成連通域去背並加上戲劇化邊緣輪廓光！');
+    }
+
+    // BFS Seeded Flood-Fill from originalImageData + 1.5px Alpha Feathering
+    function runFloodFillCutout(sourceCanvas, seedPoints, tolerance) {
+      const w = sourceCanvas.width;
+      const h = sourceCanvas.height;
+      const out = document.createElement('canvas');
+      out.width = w;
+      out.height = h;
+      const octx = out.getContext('2d');
+      octx.drawImage(sourceCanvas, 0, 0);
+
+      const imgData = octx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+      const visited = new Uint8Array(w * h);
+      const mask = new Uint8Array(w * h); // 1 = background to remove
+
+      for (const seed of seedPoints) {
+        const sx = Math.max(0, Math.min(w - 1, Math.round(seed.x)));
+        const sy = Math.max(0, Math.min(h - 1, Math.round(seed.y)));
+        const sIdx = (sy * w + sx) * 4;
+        const sr = data[sIdx], sg = data[sIdx + 1], sb = data[sIdx + 2];
+
+        const queue = [sy * w + sx];
+        visited[sy * w + sx] = 1;
+
+        while (queue.length > 0) {
+          const pos = queue.pop();
+          const px = pos % w;
+          const py = (pos - px) / w;
+          const idx = pos * 4;
+
+          const dr = data[idx] - sr;
+          const dg = data[idx + 1] - sg;
+          const db = data[idx + 2] - sb;
+          const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+
+          if (dist <= tolerance * 1.45) {
+            mask[pos] = 1;
+            const neighbors = [
+              px > 0 ? pos - 1 : -1,
+              px < w - 1 ? pos + 1 : -1,
+              py > 0 ? pos - w : -1,
+              py < h - 1 ? pos + w : -1
+            ];
+            for (const n of neighbors) {
+              if (n >= 0 && !visited[n]) {
+                visited[n] = 1;
+                queue.push(n);
+              }
+            }
+          }
+        }
+      }
+
+      // Apply alpha removal + soft edge feathering
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const pos = y * w + x;
+          if (mask[pos] === 1) {
+            data[pos * 4 + 3] = 0;
+          } else {
+            // Check 1px neighborhood for feathering
+            let bgNeighbors = 0;
+            if (x > 0 && mask[pos - 1]) bgNeighbors++;
+            if (x < w - 1 && mask[pos + 1]) bgNeighbors++;
+            if (y > 0 && mask[pos - w]) bgNeighbors++;
+            if (y < h - 1 && mask[pos + w]) bgNeighbors++;
+            if (bgNeighbors > 0) {
+              data[pos * 4 + 3] = Math.round(data[pos * 4 + 3] * (1 - bgNeighbors * 0.18));
+            }
+          }
+        }
+      }
+
+      octx.putImageData(imgData, 0, 0);
+      return out;
+    }
+
+    function restoreSubjectOriginal() {
+      const subj = state.layers.find(l => l.type === 'subject');
+      if (!subj) return;
+      const entry = imageCache.get(subj.id);
+      if (entry?.originalCanvas) {
+        entry.canvas = cloneCanvas(entry.originalCanvas);
+        pushHistory();
+        renderAll();
+        showToast('🔄 已非破壞性還原原始照片像素！');
+      }
+    }
+
+    /* =========================================================================
+       8. INTERACTIVE CANVAS POINTER EVENTS & IME-SAFE TEXT EDITOR
+       ========================================================================= */
+    function setupCanvasEvents() {
+      mainCanvas.addEventListener('pointerdown', (e) => {
+        closeImeEditor();
+        const pt = getCanvasCoords(e);
+
+        // If flood-fill background removal pick mode is active
+        if (state.floodPickMode) {
+          const subj = state.layers.find(l => l.type === 'subject');
+          if (subj && subj._bounds) {
+            const entry = imageCache.get(subj.id);
+            if (entry?.originalCanvas) {
+              const relX = (pt.x - subj._bounds.x) / subj._bounds.w;
+              const relY = (pt.y - subj._bounds.y) / subj._bounds.h;
+              if (relX >= 0 && relX <= 1 && relY >= 0 && relY <= 1) {
+                const tol = parseInt(document.getElementById('floodTolerance').value, 10) || 34;
+                entry.canvas = runFloodFillCutout(entry.originalCanvas, [{
+                  x: relX * entry.originalCanvas.width,
+                  y: relY * entry.originalCanvas.height
+                }], tol);
+                state.floodPickMode = false;
+                document.getElementById('btnFloodPick').classList.remove('active');
+                mainCanvas.style.cursor = 'grab';
+                pushHistory();
+                renderAll();
+                showToast('✂️ 連通域智慧去背完成！（人物五官與衣物已受保護）');
+                return;
+              }
+            }
+          }
+        }
+
+        const { W, H } = getLogicalSize();
+
+        // 1. Check rotation or resize handles on currently selected layer
+        if (state.selectedIds.length === 1) {
+          const sel = state.layers.find(l => l.id === state.selectedIds[0]);
+          if (sel && !sel.locked && sel._bounds) {
+            const cx = sel.x * W;
+            const cy = sel.y * H;
+            const local = worldToLocal(pt.x, pt.y, cx, cy, sel.angle || 0);
+            const hw = sel._bounds.w / 2 + 6;
+            const hh = sel._bounds.h / 2 + 6;
+
+            // Rotation handle hit slop (24px radius)
+            if (Math.hypot(local.x - 0, local.y - (hh + 28)) <= 24) {
+              dragState = {
+                mode: 'rotate',
+                startX: pt.x,
+                startY: pt.y,
+                initialPositions: [{ id: sel.id, angle: sel.angle || 0 }]
+              };
+              return;
+            }
+
+            // Corner resize handles hit slop (24px)
+            const corners = [
+              { name: 'tl', x: -hw, y: -hh },
+              { name: 'tr', x: hw, y: -hh },
+              { name: 'br', x: hw, y: hh },
+              { name: 'bl', x: -hw, y: hh }
+            ];
+            for (const c of corners) {
+              if (Math.hypot(local.x - c.x, local.y - c.y) <= 24) {
+                dragState = {
+                  mode: 'resize',
+                  startX: pt.x,
+                  startY: pt.y,
+                  initialPositions: [{
+                    id: sel.id,
+                    w: sel.w || 0.2,
+                    h: sel.h || 0.2,
+                    fontScale: sel.fontScale || 0.08
+                  }]
+                };
+                return;
+              }
+            }
+          }
+        }
+
+        // 2. Hit test topmost unlocked layer
+        let hitLayer = null;
+        for (let i = state.layers.length - 1; i >= 0; i--) {
+          const l = state.layers[i];
+          if (!l.visible || l.locked || l.type === 'bg' || !l._bounds) continue;
+          const cx = l.x * W;
+          const cy = l.y * H;
+          const local = worldToLocal(pt.x, pt.y, cx, cy, l.angle || 0);
+          if (Math.abs(local.x) <= l._bounds.w / 2 + 8 && Math.abs(local.y) <= l._bounds.h / 2 + 8) {
+            hitLayer = l;
+            break;
+          }
+        }
+
+        if (hitLayer) {
+          if (e.shiftKey) {
+            if (state.selectedIds.includes(hitLayer.id)) {
+              state.selectedIds = state.selectedIds.filter(id => id !== hitLayer.id);
+            } else {
+              state.selectedIds.push(hitLayer.id);
+            }
+          } else if (!state.selectedIds.includes(hitLayer.id)) {
+            state.selectedIds = [hitLayer.id];
+          }
+
+          // Alt + Drag duplicates selected layer
+          if (e.altKey) {
+            duplicateSelectedLayer();
+          }
+
+          syncSidebarWithSelectedLayer();
+          dragState = {
+            mode: 'move',
+            startX: pt.x,
+            startY: pt.y,
+            initialPositions: state.layers
+              .filter(l => state.selectedIds.includes(l.id) && !l.locked)
+              .map(l => ({ id: l.id, x: l.x, y: l.y })),
+            snapX: false,
+            snapY: false
+          };
+          document.getElementById('rightPanel').classList.add('drag-ghost');
+        } else {
+          state.selectedIds = [];
+        }
+
+        renderAll();
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragState.mode) return;
+        const pt = getCanvasCoords(e);
+        const { W, H } = getLogicalSize();
+        const dx = (pt.x - dragState.startX) / W;
+        const dy = (pt.y - dragState.startY) / H;
+
+        if (dragState.mode === 'move') {
+          dragState.snapX = false;
+          dragState.snapY = false;
+
+          for (const initPos of dragState.initialPositions) {
+            const layer = state.layers.find(l => l.id === initPos.id);
+            if (!layer) continue;
+            let nx = initPos.x + dx;
+            let ny = initPos.y + dy;
+
+            // Magnetic center snap within 1.5%
+            if (Math.abs(nx - 0.5) < 0.015) { nx = 0.5; dragState.snapX = true; }
+            if (Math.abs(ny - 0.5) < 0.015) { ny = 0.5; dragState.snapY = true; }
+
+            layer.x = Math.max(0.04, Math.min(0.96, nx));
+            layer.y = Math.max(0.04, Math.min(0.96, ny));
+          }
+          renderAll();
+        } else if (dragState.mode === 'resize') {
+          const init = dragState.initialPositions[0];
+          const layer = state.layers.find(l => l.id === init.id);
+          if (!layer) return;
+          const factor = Math.max(0.35, Math.min(2.6, 1 + (dx + dy) * 1.4));
+          if (layer.type === 'text') {
+            layer.fontScale = Math.max(0.025, Math.min(0.18, init.fontScale * factor));
+          } else {
+            layer.w = Math.max(0.05, Math.min(1.2, init.w * factor));
+            layer.h = Math.max(0.05, Math.min(1.4, init.h * factor));
+          }
+          renderAll();
+        } else if (dragState.mode === 'rotate') {
+          const init = dragState.initialPositions[0];
+          const layer = state.layers.find(l => l.id === init.id);
+          if (!layer) return;
+          const cx = layer.x * W;
+          const cy = layer.y * H;
+          let deg = Math.atan2(pt.y - cy, pt.x - cx) * (180 / Math.PI) - 90;
+          if (e.shiftKey) {
+            deg = Math.round(deg / 15) * 15;
+          }
+          layer.angle = Math.round(deg);
+          document.getElementById('textAngleSlider').value = Math.max(-15, Math.min(15, layer.angle));
+          document.getElementById('angleVal').textContent = `${layer.angle}°`;
+          renderAll();
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (dragState.mode) {
+          dragState.mode = null;
+          document.getElementById('rightPanel').classList.remove('drag-ghost');
+          pushHistory();
+          renderAll();
+        }
+      });
+
+      // Double-click text layer -> Open IME-safe floating textarea
+      mainCanvas.addEventListener('dblclick', (e) => {
+        const pt = getCanvasCoords(e);
+        const { W, H } = getLogicalSize();
+        for (let i = state.layers.length - 1; i >= 0; i--) {
+          const l = state.layers[i];
+          if (l.type === 'text' && l.visible && !l.locked && l._bounds) {
+            const local = worldToLocal(pt.x, pt.y, l.x * W, l.y * H, l.angle || 0);
+            if (Math.abs(local.x) <= l._bounds.w / 2 + 10 && Math.abs(local.y) <= l._bounds.h / 2 + 10) {
+              openImeEditor(l);
+              return;
+            }
+          }
+        }
+      });
+
+      // Keyboard shortcuts: Ctrl+Z, Ctrl+Y, Ctrl+D, Delete
+      window.addEventListener('keydown', (e) => {
+        if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          e.preventDefault();
+          if (e.shiftKey) redo(); else undo();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+          e.preventDefault();
+          redo();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+          e.preventDefault();
+          duplicateSelectedLayer();
+        } else if (e.key === 'Delete' || e.key === 'Backspace') {
+          deleteSelectedLayer();
+        }
+      });
+    }
+
+    function openImeEditor(layer) {
+      editingLayerId = layer.id;
+      const editor = document.getElementById('imeEditor');
+      const rect = mainCanvas.getBoundingClientRect();
+      const leftPct = Math.max(0.05, Math.min(0.65, layer.x - 0.18));
+      const topPct = Math.max(0.05, Math.min(0.75, layer.y - 0.08));
+
+      editor.style.left = `${leftPct * rect.width}px`;
+      editor.style.top = `${topPct * rect.height}px`;
+      editor.style.width = `${Math.max(220, rect.width * 0.36)}px`;
+      editor.style.fontSize = `${Math.max(16, Math.round(rect.height * 0.042))}px`;
+      editor.value = layer.text;
+      editor.style.display = 'block';
+      editor.focus();
+      editor.select();
+    }
+
+    const imeEl = document.getElementById('imeEditor');
+    imeEl.addEventListener('compositionstart', () => { isComposingIME = true; });
+    imeEl.addEventListener('compositionend', () => {
+      isComposingIME = false;
+      commitImeText(false);
+    });
+    imeEl.addEventListener('input', () => {
+      if (!isComposingIME) commitImeText(false);
+    });
+    imeEl.addEventListener('blur', () => closeImeEditor());
+
+    function commitImeText(saveHist) {
+      if (!editingLayerId) return;
+      const layer = state.layers.find(l => l.id === editingLayerId);
+      if (layer) {
+        layer.text = imeEl.value;
+        document.getElementById('selectedTextEditor').value = layer.text;
+        renderAll();
+        if (saveHist) pushHistory();
+      }
+    }
+
+    function closeImeEditor() {
+      if (!editingLayerId) return;
+      commitImeText(true);
+      editingLayerId = null;
+      imeEl.style.display = 'none';
+    }
+
+    /* =========================================================================
+       9. WORKFLOW ACTIONS, LAYER MANAGEMENT & A/B/C TESTING
+       ========================================================================= */
+    function setAspectRatio(ratio) {
+      state.aspectRatio = ratio;
+      document.getElementById('btnRatio169').classList.toggle('active', ratio === '16:9');
+      document.getElementById('btnRatio916').classList.toggle('active', ratio === '9:16');
+
+      const container = document.getElementById('canvasContainer');
+      container.classList.toggle('ratio-9-16', ratio === '9:16');
+
+      const { W, H } = getLogicalSize();
+      document.getElementById('canvasResolutionTag').textContent = `${W} × ${H} px`;
+      document.getElementById('btnExportMain').textContent = `💾 匯出封面 (${W}x${H})`;
+
+      // Clamp normalized layer positions safely inside new ratio bounds
+      for (const l of state.layers) {
+        if (l.type === 'bg') continue;
+        l.x = Math.max(0.18, Math.min(0.82, l.x));
+        l.y = Math.max(0.14, Math.min(0.86, l.y));
+        if (ratio === '9:16' && l.type === 'subject') {
+          l.x = 0.5;
+          l.y = 0.68;
+          l.w = 0.78;
+          l.h = 0.56;
+        } else if (ratio === '16:9' && l.type === 'subject') {
+          l.x = 0.27;
+          l.y = 0.54;
+          l.w = 0.42;
+          l.h = 0.92;
+        }
+      }
+
+      pushHistory();
+      renderAll();
+      syncCodeAndPrompts();
+      showToast(`📐 已切換至 ${ratio} (${W}×${H})，座標與字級已自動重算！`);
+    }
+
+    function activateStep(stepNum) {
+      state.activeStep = stepNum;
+      for (let i = 1; i <= 4; i++) {
+        const card = document.getElementById(`stepCard${i}`);
+        card.classList.toggle('active-step', i === stepNum);
+      }
+    }
+
+    function switchStep2Tab(tab) {
+      state.step2Tab = tab;
+      document.getElementById('tabGenBg').classList.toggle('active', tab === 'bg');
+      document.getElementById('tabCutout').classList.toggle('active', tab === 'cutout');
+      document.getElementById('tabVariants').classList.toggle('active', tab === 'variants');
+
+      document.getElementById('paneBgGen').style.display = tab === 'bg' ? 'flex' : 'none';
+      document.getElementById('paneCutout').style.display = tab === 'cutout' ? 'flex' : 'none';
+      document.getElementById('paneVariants').style.display = tab === 'variants' ? 'flex' : 'none';
+    }
+
+    function onDomainChange() {
+      state.domainId = document.getElementById('domainSelect').value;
+      const domain = getCurrentDomain();
+      state.subTopic = domain.subTopics[0];
+      state.customTopic = `${state.subTopic} 2026 完整實測解析`;
+      document.getElementById('customTopicInput').value = state.customTopic;
+      document.getElementById('phoneVideoTitle').textContent = `${state.customTopic}｜3 分鐘看懂關鍵重點`;
+      renderDomainSubControls();
+      syncCodeAndPrompts();
+    }
+
+    function selectSubTopic(st) {
+      state.subTopic = st;
+      state.customTopic = `${st} 2026 完整實測解析`;
+      document.getElementById('customTopicInput').value = state.customTopic;
+      document.getElementById('phoneVideoTitle').textContent = `${state.customTopic}｜3 分鐘看懂關鍵重點`;
+      renderDomainSubControls();
+      syncCodeAndPrompts();
+    }
+
+    function onTopicInput() {
+      state.customTopic = document.getElementById('customTopicInput').value;
+      document.getElementById('phoneVideoTitle').textContent = state.customTopic || '未命名 YouTube 影片標題';
+      syncCodeAndPrompts();
+    }
+
+    function applyDomainTemplate(includeBackground) {
+      const domain = getCurrentDomain();
+      const { W, H } = getLogicalSize();
+
+      if (includeBackground) {
+        const bgCanvas = createProceduralBackground(domain.bgPalette, state.visualStyle, W, H);
+        imageCache.set('layer_bg', { canvas: bgCanvas, originalCanvas: cloneCanvas(bgCanvas) });
+      }
+
+      const subj = state.layers.find(l => l.type === 'subject');
+      if (subj) {
+        subj.rimColor = domain.rimColor;
+        subj.rimIntensity = 24;
+      }
+
+      const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
+      if (mainTitle) {
+        mainTitle.text = domain.hooks[0];
+        mainTitle.preset = domain.textPreset;
+      }
+
+      const subBanner = state.layers.find(l => l.id === 'layer_sub_banner');
+      if (subBanner) {
+        subBanner.text = domain.badge;
+      }
+
+      pushHistory();
+      renderAll();
+      syncSidebarWithSelectedLayer();
+      showToast(includeBackground ? `✨ 已套用「${domain.name}」完整版型與底圖！` : `🎨 已套用「${domain.name}」配色與字型（保留現有底圖）！`);
+    }
+
+    function applyHookPhrase(phrase) {
+      let target = state.layers.find(l => state.selectedIds.includes(l.id) && l.type === 'text');
+      if (!target) target = state.layers.find(l => l.id === 'layer_main_title');
+      if (target) {
+        target.text = phrase;
+        state.selectedIds = [target.id];
+        syncSidebarWithSelectedLayer();
+        pushHistory();
+        renderAll();
+      }
+    }
+
+    function syncSidebarWithSelectedLayer() {
+      const sel = state.layers.find(l => state.selectedIds.includes(l.id));
+      const editor = document.getElementById('selectedTextEditor');
+      if (sel && sel.type === 'text') {
+        editor.value = sel.text;
+        document.getElementById('textAngleSlider').value = sel.angle || 0;
+        document.getElementById('angleVal').textContent = `${sel.angle || 0}°`;
+      }
+    }
+
+    function onSidebarTextEdit() {
+      const sel = state.layers.find(l => state.selectedIds.includes(l.id) && l.type === 'text');
+      if (sel) {
+        sel.text = document.getElementById('selectedTextEditor').value;
+        renderAll();
+      }
+    }
+
+    function onSidebarAngleEdit(val) {
+      document.getElementById('angleVal').textContent = `${val}°`;
+      const sel = state.layers.find(l => state.selectedIds.includes(l.id));
+      if (sel) {
+        sel.angle = parseInt(val, 10);
+        renderAll();
+      }
+    }
+
+    function applyTextPreset(preset) {
+      const sel = state.layers.find(l => state.selectedIds.includes(l.id) && l.type === 'text');
+      if (sel) {
+        sel.preset = preset;
+        pushHistory();
+        renderAll();
+      } else {
+        showToast('請先點選畫布上的文字圖層');
+      }
+    }
+
+    function addNewTextLayer(text, preset) {
+      const id = 'layer_text_' + Date.now();
+      state.layers.push({
+        id,
+        type: 'text',
+        name: `文字 - ${text.slice(0, 6)}`,
+        text,
+        preset,
+        visible: true,
+        locked: false,
+        x: 0.68,
+        y: 0.52,
+        fontScale: preset === 'red-banner' ? 0.045 : 0.078,
+        angle: -2
+      });
+      state.selectedIds = [id];
+      syncSidebarWithSelectedLayer();
+      pushHistory();
+      renderAll();
+    }
+
+    function addSticker(stickerType) {
+      const id = 'layer_sticker_' + Date.now();
+      state.layers.push({
+        id,
+        type: 'sticker',
+        stickerType,
+        name: stickerType === 'arrow' ? '貼紙 - 發光箭頭' : '貼紙 - 紅圈標記',
+        visible: true,
+        locked: false,
+        x: 0.5,
+        y: 0.35,
+        w: 0.14,
+        h: 0.14,
+        angle: 0,
+        color: '#fbbf24'
+      });
+      state.selectedIds = [id];
+      pushHistory();
+      renderAll();
+    }
+
+    function duplicateSelectedLayer() {
+      const sel = state.layers.find(l => state.selectedIds.includes(l.id) && l.type !== 'bg');
+      if (!sel) return;
+      const copy = JSON.parse(JSON.stringify(sel));
+      copy.id = 'layer_copy_' + Date.now();
+      copy.name = sel.name + ' (複製)';
+      copy.x = Math.min(0.9, sel.x + 0.04);
+      copy.y = Math.min(0.9, sel.y + 0.04);
+      if (imageCache.has(sel.id)) {
+        const orig = imageCache.get(sel.id);
+        imageCache.set(copy.id, {
+          canvas: cloneCanvas(orig.canvas),
+          originalCanvas: cloneCanvas(orig.originalCanvas)
+        });
+      }
+      state.layers.push(copy);
+      state.selectedIds = [copy.id];
+      pushHistory();
+      renderAll();
+      showToast('📄 已複製圖層！');
+    }
+
+    function deleteSelectedLayer() {
+      const toRemove = state.selectedIds.filter(id => id !== 'layer_bg');
+      if (toRemove.length === 0) return;
+      state.layers = state.layers.filter(l => !toRemove.includes(l.id));
+      state.selectedIds = [];
+      pushHistory();
+      renderAll();
+    }
+
+    function updateBgFilter() {
+      state.bgBrightness = parseInt(document.getElementById('bgBrightness').value, 10);
+      state.bgBlur = parseInt(document.getElementById('bgBlur').value, 10);
+      renderAll();
+    }
+
+    function updateSubjectStyle() {
+      const subj = state.layers.find(l => l.type === 'subject');
+      if (!subj) return;
+      subj.rimIntensity = parseInt(document.getElementById('rimIntensity').value, 10);
+      subj.rimColor = document.getElementById('rimColor').value;
+      renderAll();
+    }
+
+    function toggleSquint() {
+      state.squintMode = !state.squintMode;
+      mainCanvas.classList.toggle('squint-mode', state.squintMode);
+      document.getElementById('btnSquint').classList.toggle('active-toggle', state.squintMode);
+      showToast(state.squintMode ? '👁️ 已開啟眯眼對比檢測（檢視手機小圖明暗反差）' : '👁️ 已恢復正常色彩顯示');
+    }
+
+    function toggleSafeZone() {
+      state.showSafeZone = !state.showSafeZone;
+      document.getElementById('btnSafeZone').classList.toggle('active-toggle', state.showSafeZone);
+      renderAll();
+    }
+
+    function togglePhoneTheme() {
+      state.phoneLightTheme = !state.phoneLightTheme;
+      const card = document.getElementById('phoneMockCard');
+      card.classList.toggle('light-theme', state.phoneLightTheme);
+      document.getElementById('btnPhoneTheme').textContent = state.phoneLightTheme ? '🌙 深色' : '☀️ 淺色';
+    }
+
+    /* =========================================================================
+       10. LAYER LIST UI & UNDO / REDO HISTORY STACK
+       ========================================================================= */
+    function renderLayerList() {
+      const container = document.getElementById('layerListContainer');
+      document.getElementById('layerCountBadge').textContent = `${state.layers.length} 層`;
+      const reversed = [...state.layers].reverse();
+
+      container.innerHTML = reversed.map(l => {
+        const isSel = state.selectedIds.includes(l.id);
+        const icon = l.type === 'text' ? 'T' : l.type === 'subject' ? '🧑' : l.type === 'sticker' ? '↪️' : '🖼️';
+        return `
+          <div class="layer-item ${isSel ? 'selected' : ''}" onclick="selectLayerFromList('${l.id}')">
+            <span style="font-weight:900;width:18px;text-align:center;">${icon}</span>
+            <span class="layer-name">${escapeHtml(l.name)}</span>
+            <div class="layer-actions" onclick="event.stopPropagation()">
+              <button class="icon-mini-btn" title="上移" onclick="moveLayerOrder('${l.id}', 1)">↑</button>
+              <button class="icon-mini-btn" title="下移" onclick="moveLayerOrder('${l.id}', -1)">↓</button>
+              <button class="icon-mini-btn" title="顯示/隱藏" onclick="toggleLayerVisible('${l.id}')">${l.visible ? '👁️' : '🚫'}</button>
+              <button class="icon-mini-btn" title="鎖定/解鎖" onclick="toggleLayerLock('${l.id}')">${l.locked ? '🔒' : '🔓'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectLayerFromList(id) {
+      state.selectedIds = [id];
+      syncSidebarWithSelectedLayer();
+      renderAll();
+    }
+
+    function moveLayerOrder(id, dir) {
+      const idx = state.layers.findIndex(l => l.id === id);
+      if (idx < 0) return;
+      const targetIdx = idx + dir;
+      if (targetIdx < 0 || targetIdx >= state.layers.length) return;
+      const [item] = state.layers.splice(idx, 1);
+      state.layers.splice(targetIdx, 0, item);
+      pushHistory();
+      renderAll();
+    }
+
+    function toggleLayerVisible(id) {
+      const l = state.layers.find(x => x.id === id);
+      if (l) { l.visible = !l.visible; pushHistory(); renderAll(); }
+    }
+
+    function toggleLayerLock(id) {
+      const l = state.layers.find(x => x.id === id);
+      if (l) { l.locked = !l.locked; renderAll(); }
+    }
+
+    function pushHistory() {
+      const snapshot = JSON.stringify({
+        layers: state.layers,
+        bgBrightness: state.bgBrightness,
+        bgBlur: state.bgBlur
+      });
+      if (state.historyIndex < state.history.length - 1) {
+        state.history = state.history.slice(0, state.historyIndex + 1);
+      }
+      state.history.push(snapshot);
+      if (state.history.length > 15) state.history.shift();
+      state.historyIndex = state.history.length - 1;
+      updateHistoryButtons();
+    }
+
+    function undo() {
+      if (state.historyIndex <= 0) return;
+      state.historyIndex--;
+      restoreHistorySnapshot(state.history[state.historyIndex]);
+    }
+
+    function redo() {
+      if (state.historyIndex >= state.history.length - 1) return;
+      state.historyIndex++;
+      restoreHistorySnapshot(state.history[state.historyIndex]);
+    }
+
+    function restoreHistorySnapshot(snapStr) {
+      const parsed = JSON.parse(snapStr);
+      state.layers = parsed.layers;
+      state.bgBrightness = parsed.bgBrightness;
+      state.bgBlur = parsed.bgBlur;
+      updateHistoryButtons();
+      renderAll();
+    }
+
+    function updateHistoryButtons() {
+      document.getElementById('btnUndo').disabled = state.historyIndex <= 0;
+      document.getElementById('btnRedo').disabled = state.historyIndex >= state.history.length - 1;
+    }
+
+    /* =========================================================================
+       11. A/B/C TEST SLOTS & CLEAN EXPORT
+       ========================================================================= */
+    function renderCleanExportDataUrl(mime = 'image/png', quality = 0.95) {
+      const { W, H } = getLogicalSize();
+      const off = document.createElement('canvas');
+      off.width = W;
+      off.height = H;
+      const octx = off.getContext('2d');
+      renderSceneToContext(octx, W, H, false); // false = zero grids, handles, or 12:34 overlay
+      return off.toDataURL(mime, quality);
+    }
+
+    function initDefaultABSlots() {
+      // Slot A: Original
+      saveToSlot('A', true);
+
+      // Slot B: Neon Tech Variant
+      const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
+      const origPreset = mainTitle ? mainTitle.preset : 'white-black';
+      if (mainTitle) mainTitle.preset = 'cyber-cyan';
+      saveToSlot('B', true);
+
+      // Slot C: High Contrast Yellow Alert
+      if (mainTitle) mainTitle.preset = 'yellow-alert';
+      saveToSlot('C', true);
+
+      // Restore Slot A
+      if (mainTitle) mainTitle.preset = origPreset;
+      renderAll();
+      renderABSlots();
+    }
+
+    function saveToSlot(slotKey, silent = false) {
+      const dataUrl = renderCleanExportDataUrl('image/jpeg', 0.86);
+      state.abSlots[slotKey].dataUrl = dataUrl;
+      state.abSlots[slotKey].snapshot = JSON.stringify({
+        layers: state.layers,
+        bgBrightness: state.bgBrightness,
+        bgBlur: state.bgBlur
+      });
+      state.activeSlot = slotKey;
+      renderABSlots();
+      if (!silent) showToast(`📸 已將目前封面存入「${state.abSlots[slotKey].label}」測試槽！`);
+    }
+
+    function loadSlot(slotKey) {
+      const slot = state.abSlots[slotKey];
+      if (!slot || !slot.snapshot) return;
+      state.activeSlot = slotKey;
+      restoreHistorySnapshot(slot.snapshot);
+      pushHistory();
+      renderABSlots();
+      showToast(`🔄 已載入「${slot.label}」至主畫布！`);
+    }
+
+    function generateABVariants() {
+      const domain = getCurrentDomain();
+      const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
+      if (!mainTitle) return;
+
+      // Variant A
+      mainTitle.preset = 'white-black';
+      mainTitle.text = domain.hooks[0];
+      saveToSlot('A', true);
+
+      // Variant B
+      mainTitle.preset = 'cyber-cyan';
+      mainTitle.text = domain.hooks[1] || domain.hooks[0];
+      saveToSlot('B', true);
+
+      // Variant C
+      mainTitle.preset = 'yellow-alert';
+      mainTitle.text = domain.hooks[2] || domain.hooks[0];
+      saveToSlot('C', true);
+
+      loadSlot('A');
+      showToast('⚡ 已自動產出 A/B/C 三組差異化變體並存入右側測試槽！');
+    }
+
+    function renderABSlots() {
+      const grid = document.getElementById('abSlotsGrid');
+      grid.innerHTML = ['A', 'B', 'C'].map(key => {
+        const slot = state.abSlots[key];
+        return `
+          <div class="ab-slot ${state.activeSlot === key ? 'active-slot' : ''}" onclick="loadSlot('${key}')">
+            <img src="${slot.dataUrl || ''}" alt="${slot.label}" />
+            <div class="ab-slot-label">
+              <span>${slot.label}</span>
+              <span style="color:var(--accent-cyan);">載入</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportCleanImage(format = 'png') {
+      const { W, H } = getLogicalSize();
+      const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+      const dataUrl = renderCleanExportDataUrl(mime, 0.95);
+      const link = document.createElement('a');
+      link.download = `yt-thumbnail-${W}x${H}-${Date.now()}.${format === 'jpeg' ? 'jpg' : 'png'}`;
+      link.href = dataUrl;
+      link.click();
+      showToast(`💾 已匯出純淨高畫質封面 (${W}×${H} ${format.toUpperCase()})！`);
+    }
+
+    function downloadAllSlots() {
+      ['A', 'B', 'C'].forEach((key, idx) => {
+        const slot = state.abSlots[key];
+        if (!slot?.dataUrl) return;
+        setTimeout(() => {
+          const link = document.createElement('a');
+          link.download = `yt-ab-test-${key}.jpg`;
+          link.href = slot.dataUrl;
+          link.click();
+        }, idx * 250);
+      });
+      showToast('📦 正在依序下載 A / B / C 三組測試封面！');
+    }
+
+    /* =========================================================================
+       12. API KEY MODAL & UTILITY HELPERS
+       ========================================================================= */
+    function openApiModal() {
+      loadApiKeysToUI();
+      document.getElementById('apiModal').classList.add('open');
+    }
+
+    function closeApiModal() {
+      document.getElementById('apiModal').classList.remove('open');
+    }
+
+    function loadApiKeysToUI() {
+      document.getElementById('inputGeminiKey').value = localStorage.getItem('yt_studio_gemini_key') || '';
+      document.getElementById('inputOpenaiKey').value = localStorage.getItem('yt_studio_openai_key') || '';
+    }
+
+    function saveApiKeys() {
+      const gKey = document.getElementById('inputGeminiKey').value.trim();
+      const oKey = document.getElementById('inputOpenaiKey').value.trim();
+      if (gKey) localStorage.setItem('yt_studio_gemini_key', gKey);
+      else localStorage.removeItem('yt_studio_gemini_key');
+
+      if (oKey) localStorage.setItem('yt_studio_openai_key', oKey);
+      else localStorage.removeItem('yt_studio_openai_key');
+
+      syncCodeAndPrompts();
+      closeApiModal();
+      showToast('🔐 API 金鑰已安全儲存於本機瀏覽器 localStorage！');
+    }
+
+    function clearApiKeys() {
+      localStorage.removeItem('yt_studio_gemini_key');
+      localStorage.removeItem('yt_studio_openai_key');
+      loadApiKeysToUI();
+      syncCodeAndPrompts();
+      showToast('🗑️ 已清除本機儲存的 API 金鑰');
+    }
+
+    function getCanvasCoords(e) {
+      const rect = mainCanvas.getBoundingClientRect();
+      const scaleX = mainCanvas.width / rect.width;
+      const scaleY = mainCanvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function worldToLocal(px, py, cx, cy, angleDeg) {
+      const rad = -(angleDeg * Math.PI) / 180;
+      const dx = px - cx;
+      const dy = py - cy;
+      return {
+        x: dx * Math.cos(rad) - dy * Math.sin(rad),
+        y: dx * Math.sin(rad) + dy * Math.cos(rad)
+      };
+    }
+
+    function drawCoverImage(g, img, x, y, w, h) {
+      const ir = img.width / img.height;
+      const r = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (ir > r) {
+        sw = img.height * r;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / r;
+        sy = (img.height - sh) / 2;
+      }
+      g.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function drawContainImage(g, img, x, y, w, h) {
+      const ir = img.width / img.height;
+      const r = w / h;
+      let dw = w, dh = h, dx = x, dy = y;
+      if (ir > r) {
+        dh = w / ir;
+        dy = y + (h - dh) / 2;
+      } else {
+        dw = h * ir;
+        dx = x + (w - dw) / 2;
+      }
+      g.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function cloneCanvas(src) {
+      const c = document.createElement('canvas');
+      c.width = src.width;
+      c.height = src.height;
+      c.getContext('2d').drawImage(src, 0, 0);
+      return c;
+    }
+
+    function imageToCanvas(img) {
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      return c;
+    }
+
+    function loadImageFromSrc(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function shiftHexHue(hex, delta) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      const r = Math.max(0, Math.min(255, ((num >> 16) & 255) + Math.round(delta)));
+      const g = Math.max(0, Math.min(255, ((num >> 8) & 255) - Math.round(delta * 0.5)));
+      const b = Math.max(0, Math.min(255, (num & 255) + Math.round(delta * 0.8)));
+      return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // Boot App
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
