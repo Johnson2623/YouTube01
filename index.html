@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YT 爆款封面工坊 Pro v3.2 — Gemini 智慧繪圖與排版工作站</title>
+  <title>YT 爆款封面工坊 Pro v4.0 — 全參數雙向同步繪圖工作站</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -78,7 +78,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 235px;
+      min-width: 245px;
     }
 
     .brand-icon {
@@ -105,7 +105,7 @@
 
     .brand-sub {
       font-size: 11px;
-      color: var(--text-secondary);
+      color: #7dd3fc;
     }
 
     .toolbar-center {
@@ -205,7 +205,7 @@
     /* Main 3-Column Workstation Grid */
     .workspace {
       display: grid;
-      grid-template-columns: 325px minmax(480px, 1fr) 295px;
+      grid-template-columns: 335px minmax(480px, 1fr) 295px;
       gap: 12px;
       padding: 12px;
       flex: 1;
@@ -373,6 +373,35 @@
       color: #fff;
     }
 
+    .text-layer-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .text-layer-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .text-layer-pill.active {
+      background: #1e3a5f;
+      border-color: var(--accent-cyan);
+      color: #fff;
+    }
+
     .sub-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -453,6 +482,27 @@
       flex: 1;
       accent-color: var(--accent-cyan);
       cursor: pointer;
+    }
+
+    .color-swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #334155;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+
+    .swatch-dot:hover {
+      transform: scale(1.12);
+      border-color: #fff;
     }
 
     /* Center Column */
@@ -731,13 +781,13 @@
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
     }
 
-    .workflow-tip-banner {
-      background: rgba(14, 116, 144, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+    .sync-status-strip {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.32);
       border-radius: 8px;
-      padding: 8px 11px;
+      padding: 7px 11px;
       font-size: 11.5px;
-      color: #bae6fd;
+      color: #a7f3d0;
       margin-bottom: 11px;
       display: flex;
       align-items: center;
@@ -826,7 +876,7 @@
       font-size: 11.5px;
       line-height: 1.55;
       color: #cbd5e1;
-      height: 185px;
+      height: 210px;
       overflow: auto;
       white-space: pre-wrap;
       word-break: break-word;
@@ -1093,7 +1143,7 @@
 
     @media (max-width: 1180px) {
       .workspace {
-        grid-template-columns: 295px 1fr;
+        grid-template-columns: 300px 1fr;
       }
       .right-panel {
         grid-column: 1 / -1;
@@ -1132,8 +1182,8 @@
     <div class="brand">
       <div class="brand-icon">YT</div>
       <div>
-        <div class="brand-title">YT 爆款封面工坊 Pro v3.2</div>
-        <div class="brand-sub">— Gemini 生圖聯動與爆款壓字工作站</div>
+        <div class="brand-title">YT 爆款封面工坊 Pro v4.0</div>
+        <div class="brand-sub">— 領域・色調・多層文字・角度全同步工作站</div>
       </div>
     </div>
 
@@ -1165,8 +1215,8 @@
     <aside class="panel left-panel" id="leftPanelScroll">
       <div class="step-nav-pills">
         <button class="step-nav-pill active" id="navPill1" onclick="scrollToStep(1)">1.領域主題</button>
-        <button class="step-nav-pill" id="navPill2" onclick="scrollToStep(2)">2.生圖匯入</button>
-        <button class="step-nav-pill" id="navPill3" onclick="scrollToStep(3)">3.爆款壓字</button>
+        <button class="step-nav-pill" id="navPill2" onclick="scrollToStep(2)">2.畫面構圖</button>
+        <button class="step-nav-pill" id="navPill3" onclick="scrollToStep(3)">3.多層文字</button>
         <button class="step-nav-pill" id="navPill4" onclick="scrollToStep(4)">4.測試匯出</button>
       </div>
 
@@ -1175,7 +1225,7 @@
         <div class="step-title-row" onclick="activateStep(1)">
           <div>
             <div class="step-badge">Step 1:</div>
-            <div class="step-name">🎯 領域與主題設定（即時連動生圖指令）</div>
+            <div class="step-name">🎯 領域與主題（切換即時同步畫布＋指令）</div>
           </div>
         </div>
         <div class="step-body">
@@ -1191,12 +1241,12 @@
             <label class="field-label">影片核心主題 / 關鍵字</label>
             <div style="display:flex;gap:5px;">
               <input type="text" id="customTopicInput" value="手機電腦效率神器 2026 完整實測解析" oninput="onTopicInput()" placeholder="輸入影片主題..." />
-              <button class="tool-btn" style="white-space:nowrap;padding:6px 8px;" onclick="syncTopicToTitle()" title="將此主題同步到畫布主標題">📝 同步標題</button>
+              <button class="tool-btn" style="white-space:nowrap;padding:6px 8px;" onclick="syncTopicToTitle()" title="將此主題同步到畫布主標題">📝 同步主標</button>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px;">
-            <button class="action-btn" onclick="applyDomainTemplate(true)">✨ 套用完整版型</button>
-            <button class="action-btn secondary" onclick="applyDomainTemplate(false)">🎨 僅套用配色字型</button>
+            <button class="action-btn" onclick="applyDomainTemplate(true)">✨ 重置該領域版型</button>
+            <button class="action-btn secondary" onclick="applyDomainTemplate(false)">🎨 僅套用領域配色</button>
           </div>
         </div>
       </section>
@@ -1206,27 +1256,31 @@
         <div class="step-title-row" onclick="activateStep(2)">
           <div>
             <div class="step-badge">Step 2:</div>
-            <div class="step-name">🪄 Gemini 繪圖參數與底圖匯入</div>
+            <div class="step-name">🪄 Gemini 繪圖參數與真實照片匯入</div>
           </div>
         </div>
         <div class="step-body">
-          <!-- Primary Action: Import Image Generated by Gemini Web/App -->
-          <button class="action-btn emerald" onclick="document.getElementById('geminiBgUploadInput').click()" title="把你在 Gemini 網頁版生成下載的 16:9 圖片匯入並自動隱藏預設卡通人物">
-            🖼️ 匯入 Gemini 生成的 16:9 完成底圖
-          </button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <button class="action-btn emerald" onclick="document.getElementById('geminiBgUploadInput').click()" title="匯入在 Gemini 網頁版生成下載的 16:9 完整圖片">
+              🖼️ 匯入 Gemini 底圖
+            </button>
+            <button class="action-btn secondary" onclick="document.getElementById('photoUploadInput').click()" title="上傳個人自拍或產品照進行智慧去背與輪廓發光">
+              📤 上傳去背前景照
+            </button>
+          </div>
 
           <div class="sub-tabs">
             <button class="sub-tab-btn active" id="tabGenBg" onclick="switchStep2Tab('bg')">🎛️ 畫面設計參數</button>
             <button class="sub-tab-btn" id="tabCutout" onclick="switchStep2Tab('cutout')">✂️ 前景去背發光</button>
             <button class="sub-tab-btn" id="tabVariants" onclick="switchStep2Tab('variants')">🧬 A/B 變體</button>
-            <button class="sub-tab-btn" id="tabCodeJump" onclick="jumpToCodePanel()">&lt;/&gt; 複製生圖指令</button>
+            <button class="sub-tab-btn" id="tabCodeJump" onclick="jumpToCodePanel()">&lt;/&gt; 複製同步指令</button>
           </div>
 
           <!-- Sub-panel A: Full Design Options Wired to Prompt + Canvas -->
           <div id="paneBgGen" style="display:flex;flex-direction:column;gap:7px;">
             <div>
               <label class="field-label">主角與畫面構成形式（同步寫入指令）</label>
-              <select id="subjectModeSelect" onchange="onDesignOptionChange()">
+              <select id="subjectModeSelect" onchange="onDesignOptionChange(true)">
                 <option value="creator-holding-device">創作者手持手機／筆電展示特寫（推薦）</option>
                 <option value="asian-creator-pointing">創作者驚訝／興奮表情並指向標題區</option>
                 <option value="product-closeup">核心產品／設備戲劇化微距特寫（無人物）</option>
@@ -1235,7 +1289,7 @@
             </div>
             <div>
               <label class="field-label">爆款構圖留白策略</label>
-              <select id="layoutSelect" onchange="onDesignOptionChange()">
+              <select id="layoutSelect" onchange="onDesignOptionChange(true)">
                 <option value="left-subject">主角／主體靠左 ＋ 右側大面積留白（推薦）</option>
                 <option value="right-subject">主角／主體靠右 ＋ 左側大面積留白</option>
                 <option value="split-vs">左右強烈對比分割 (Before / After / VS)</option>
@@ -1244,7 +1298,7 @@
             </div>
             <div>
               <label class="field-label">視覺渲染風格</label>
-              <select id="styleSelect" onchange="onDesignOptionChange()">
+              <select id="styleSelect" onchange="onDesignOptionChange(true)">
                 <option value="cinematic-tech">現代科技工作室寫實（高對比霓虹輪廓光）</option>
                 <option value="dramatic-photo">商業攝影棚戲劇光影（淺景深背景虛化）</option>
                 <option value="3d-render">3D 立體皮克斯質感插畫（鮮明高飽和）</option>
@@ -1281,10 +1335,7 @@
               <input type="range" id="rimIntensity" min="0" max="40" value="22" oninput="updateSubjectStyle()" />
               <input type="color" id="rimColor" value="#38bdf8" onchange="updateSubjectStyle()" style="width:26px;height:22px;border:none;background:none;cursor:pointer;" />
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-              <button class="action-btn secondary" onclick="toggleDefaultAvatarVisibility()">👁️ 顯示/隱藏預設人物</button>
-              <button class="action-btn secondary" onclick="restoreSubjectOriginal()">🔄 還原原始照片</button>
-            </div>
+            <button class="action-btn secondary" onclick="restoreSubjectOriginal()">🔄 還原原始照片像素</button>
           </div>
 
           <!-- Sub-panel C: A/B Variants -->
@@ -1298,11 +1349,11 @@
       </section>
 
       <!-- STEP 3 -->
-      <section class="step-card" id="stepCard3">
+      <section class="step-card active-step" id="stepCard3">
         <div class="step-title-row" onclick="activateStep(3)">
           <div>
             <div class="step-badge">Step 3:</div>
-            <div class="step-name">✍️ 爆款壓字與貼紙排版</div>
+            <div class="step-name">✍️ 多層文字、顏色與角度（全同步）</div>
           </div>
         </div>
         <div class="step-body">
@@ -1322,34 +1373,53 @@
             <div class="chip-grid" id="hookPhrasesGrid"></div>
           </div>
 
+          <!-- Quick selector for ALL text layers on canvas -->
           <div>
-            <label class="field-label" id="textEditorLabel">編輯主標題文字（或雙擊畫布直接打字）</label>
-            <textarea class="prompt-input" id="selectedTextEditor" rows="2" oninput="onSidebarTextEdit()" placeholder="直接輸入文字即可即時更新畫布標題..."></textarea>
+            <label class="field-label">選擇要編輯的文字圖層（全部圖層皆會同步寫入指令）：</label>
+            <div class="text-layer-pills" id="textLayerSelectorPills"></div>
+            <textarea class="prompt-input" id="selectedTextEditor" rows="2" oninput="onSidebarTextEdit()" placeholder="直接輸入文字即可即時更新畫布與指令..."></textarea>
           </div>
 
+          <!-- Text Style Presets + Custom Color Picker -->
           <div>
-            <label class="field-label">爆款字型樣式預設</label>
-            <div class="chip-grid">
+            <label class="field-label">字型樣式預設與自訂文字顏色</label>
+            <div class="chip-grid" style="margin-bottom:6px;">
               <button class="chip-btn" onclick="applyTextPreset('white-black')">⬜ 白字厚黑框</button>
               <button class="chip-btn" onclick="applyTextPreset('yellow-alert')">🟨 警示亮黃字</button>
               <button class="chip-btn" onclick="applyTextPreset('red-banner')">🟥 紅底白字標籤</button>
               <button class="chip-btn" onclick="applyTextPreset('cyber-cyan')">🟦 科技霓虹藍</button>
             </div>
+            <div class="color-swatch-row">
+              <span style="font-size:11px;color:var(--text-secondary);">文字色：</span>
+              <button class="swatch-dot" style="background:#ffffff;" title="純白" onclick="applyCustomTextColor('#ffffff', '純白亮字')"></button>
+              <button class="swatch-dot" style="background:#fde047;" title="警示亮黃" onclick="applyCustomTextColor('#fde047', '警示亮黃字')"></button>
+              <button class="swatch-dot" style="background:#38bdf8;" title="電光青藍" onclick="applyCustomTextColor('#38bdf8', '電光青藍字')"></button>
+              <button class="swatch-dot" style="background:#f97316;" title="活力暖橘" onclick="applyCustomTextColor('#f97316', '活力暖橘字')"></button>
+              <button class="swatch-dot" style="background:#34d399;" title="翡翠綠" onclick="applyCustomTextColor('#34d399', '翡翠亮綠字')"></button>
+              <button class="swatch-dot" style="background:#f472b6;" title="霓虹粉紅" onclick="applyCustomTextColor('#f472b6', '霓虹粉紅字')"></button>
+              <input type="color" id="customTextColorPicker" value="#fde047" onchange="applyCustomTextColor(this.value, '自訂色')" title="自訂任意文字顏色" style="width:28px;height:24px;border:none;background:none;cursor:pointer;" />
+            </div>
           </div>
 
           <div class="slider-row">
-            <span>文字傾斜</span>
-            <input type="range" id="textAngleSlider" min="-15" max="15" value="-3" oninput="onSidebarAngleEdit(this.value)" />
-            <span id="angleVal" style="width:28px;text-align:right;">-3°</span>
+            <span>文字大小</span>
+            <input type="range" id="textSizeSlider" min="3" max="15" step="0.5" value="8.8" oninput="onSidebarSizeEdit(this.value)" />
+            <span id="sizeVal" style="width:32px;text-align:right;">8.8%</span>
+          </div>
+
+          <div class="slider-row">
+            <span>傾斜角度</span>
+            <input type="range" id="textAngleSlider" min="-25" max="25" value="-3" oninput="onSidebarAngleEdit(this.value)" />
+            <span id="angleVal" style="width:32px;text-align:right;">-3°</span>
           </div>
 
           <div>
-            <label class="field-label">新增吸睛貼紙與指示元素</label>
+            <label class="field-label">新增吸睛多層文字與貼紙（自動同步至指令）</label>
             <div class="chip-grid">
+              <button class="chip-btn" onclick="addNewTextLayer('太震撼了！', 'yellow-alert')">➕ 新增亮黃大字</button>
+              <button class="chip-btn" onclick="addNewTextLayer('100% 實測', 'red-banner')">🏷️ 新增紅底標籤</button>
               <button class="chip-btn" onclick="addSticker('arrow')">↪️ 發光指示箭頭</button>
               <button class="chip-btn" onclick="addSticker('circle')">⭕ 紅圈重點標記</button>
-              <button class="chip-btn" onclick="addNewTextLayer('100% 實測', 'red-banner')">🏷️ 新增紅底標籤</button>
-              <button class="chip-btn" onclick="addNewTextLayer('太震撼了！', 'yellow-alert')">➕ 新增爆款大字</button>
             </div>
           </div>
         </div>
@@ -1381,14 +1451,13 @@
     <!-- CENTER COLUMN: Interactive Canvas + Multi-turn Refinement + Dual Code/Prompt Panel -->
     <section class="center-col">
       <div class="canvas-stage-wrapper">
-        <!-- Quick Bridge Bar between Gemini Web Image & This App -->
         <div class="canvas-quick-strip">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <button class="tool-btn" style="border-color:#10b981;color:#6ee7b7;" onclick="document.getElementById('geminiBgUploadInput').click()">
-              🖼️ 匯入 Gemini 生成底圖（自動隱藏卡通人）
+              🖼️ 匯入 Gemini 生成底圖
             </button>
-            <button class="tool-btn" onclick="toggleDefaultAvatarVisibility()" id="btnToggleAvatarQuick">
-              🧑 隱藏預設卡通人物
+            <button class="tool-btn" onclick="document.getElementById('photoUploadInput').click()">
+              📤 上傳去背前景照
             </button>
           </div>
           <span id="canvasResolutionTag" style="font-size:11.5px;color:var(--accent-cyan);font-weight:700;">1280 × 720 px</span>
@@ -1405,28 +1474,27 @@
 
           <div id="pasteBanner">
             <span>📋 偵測到貼上／拖入圖片，請選擇用途：</span>
-            <button style="background:#10b981;color:#022c22;" onclick="applyPendingImageAsFullBg()">🖼️ 設為 16:9 完成底圖</button>
+            <button style="background:#10b981;color:#022c22;" onclick="applyPendingImageAsFullBg()">🖼️ 設為 16:9 完整底圖</button>
             <button onclick="applyPendingImageAsCutout()">✂️ 設為前景去背物件</button>
             <button style="background:#334155;color:#fff;" onclick="document.getElementById('pasteBanner').style.display='none'">✕</button>
           </div>
         </div>
 
         <div class="canvas-hint-bar">
-          <span>💡 最佳流程：① 複製下方 Gemini 指令去生圖 → ② 按 <kbd>Ctrl+V</kbd> 貼回或點上方「匯入 Gemini 生成底圖」→ ③ 在右側留白壓上繁中大字！</span>
+          <span>🖱️ 拖曳移動（中央自動吸附）｜雙擊文字直接編輯（支援繁中注音/倉頡）｜按 <kbd>Ctrl+V</kbd> 可直接貼入 Gemini 生成的圖片</span>
         </div>
 
         <!-- Constant Gemini Multi-Turn Refinement Bar -->
         <div class="refine-bar">
           <div class="refine-pills">
             <span style="font-size:11.5px;font-weight:800;color:var(--accent-cyan);">💬 Gemini 多輪局部微調：</span>
-            <button class="refine-pill" onclick="applyMultiTurnRefine('zoom-subject')">🔍 主體放大特寫</button>
             <button class="refine-pill" onclick="applyMultiTurnRefine('blur-bg')">🌫️ 背景虛化加深</button>
-            <button class="refine-pill" onclick="applyMultiTurnRefine('boost-rim')">✨ 加強輪廓光</button>
             <button class="refine-pill" onclick="applyMultiTurnRefine('teal-orange')">🎬 藍橘電影色調</button>
-            <button class="refine-pill" onclick="applyMultiTurnRefine('clear-right')">🧹 清空右側留白區</button>
+            <button class="refine-pill" onclick="applyMultiTurnRefine('clear-right')">🧹 壓暗右側留白區</button>
+            <button class="refine-pill" onclick="applyMultiTurnRefine('boost-contrast')">⚡ 強化明暗對比</button>
           </div>
           <div class="refine-input-row">
-            <input type="text" id="refinePromptInput" placeholder="輸入自然語言微調指令（例如：把人物再放大一點、右側改為深藍色漸層以突顯文字）..." onkeydown="if(event.key==='Enter') applyMultiTurnRefine('custom')" />
+            <input type="text" id="refinePromptInput" placeholder="輸入自然語言微調指令（例如：右側改為深藍色漸層以突顯黃色大字）..." onkeydown="if(event.key==='Enter') applyMultiTurnRefine('custom')" />
             <button class="action-btn" style="width:auto;padding:0 14px;white-space:nowrap;" onclick="applyMultiTurnRefine('custom')">✨ 執行微調</button>
           </div>
         </div>
@@ -1439,9 +1507,9 @@
             <span>📋 ChatGPT 與 Google Gemini 生成繪圖程式碼 / 指令碼</span>
           </div>
           <div class="code-controls-row">
-            <div class="mode-switcher" title="選擇指令是否包含標題文字">
-              <button class="mode-pill-btn active" id="btnTextOptNoText" onclick="setPromptTextMode('no-text')">🚫 純淨無字底圖（回 APP 壓字）</button>
-              <button class="mode-pill-btn" id="btnTextOptWithText" onclick="setPromptTextMode('with-text')">🔤 AI 直接生成含標題文字</button>
+            <div class="mode-switcher" title="選擇指令是否包含畫布上的所有文字、顏色與角度">
+              <button class="mode-pill-btn active" id="btnTextOptWithText" onclick="setPromptTextMode('with-text')">🔤 同步目前所有文字與樣式</button>
+              <button class="mode-pill-btn" id="btnTextOptNoText" onclick="setPromptTextMode('no-text')">🚫 僅生成純淨無字底圖</button>
             </div>
             <div class="mode-switcher">
               <button class="mode-pill-btn active" id="btnCodeModePrompt" onclick="setCodePanelMode('prompt')">💬 模式一：網頁版貼上即出圖</button>
@@ -1450,9 +1518,9 @@
           </div>
         </div>
 
-        <div class="workflow-tip-banner">
-          <span>
-            💡 <b>為什麼預設「無字底圖」？</b> 先讓 Gemini 專心畫出高質感 16:9 場景與人物，再按 <kbd>Ctrl+V</kbd> 貼回上方畫布壓上繁體中文爆款大字，清晰度與排版最精準；若想讓 AI 直接畫出文字，可切換右上角「AI 直接生成含標題文字」。
+        <div class="sync-status-strip">
+          <span id="syncSummaryText">
+            ✅ 已即時同步：領域、主角構成、留白構圖、光影色調，以及畫布上全部 2 層文字（含顏色與傾斜角度）。
           </span>
         </div>
 
@@ -1508,7 +1576,7 @@
       <div>
         <div class="panel-header">
           <span>🗂️ 圖層管理</span>
-          <span style="font-size:11px;color:var(--text-secondary);" id="layerCountBadge">5 層</span>
+          <span style="font-size:11px;color:var(--text-secondary);" id="layerCountBadge">4 層</span>
         </div>
         <div class="layer-list" id="layerListContainer"></div>
       </div>
@@ -1565,7 +1633,7 @@
       {
         id: 'tech-ai',
         name: '🤖 科技與 AI 實測',
-        subTopics: ['AI 工具開箱實測', '手機電腦效率神器', 'Gemini 隱藏神技', '最新模型深度對比'],
+        subTopics: ['手機電腦效率神器', 'AI 工具開箱實測', 'Gemini 隱藏神技', '最新模型深度對比'],
         hooks: ['手機電腦效率神器\n2026 完整實測！', 'Gemini AI 實測\n2026 最新爆款\n封面教學！', '免費神級工具\n實測結果太驚人', '5 分鐘全學會\n新手必看攻略'],
         badge: '爆看！點擊飆升',
         bgPalette: ['#0b1528', '#142b4d', '#0284c7'],
@@ -1750,6 +1818,13 @@
       }
     };
 
+    const PRESET_COLOR_INFO = {
+      'white-black': { fill: '#ffffff', stroke: '#090d16', zh: '白字厚黑框 (#FFFFFF)', en: 'bold white text with thick black outline' },
+      'yellow-alert': { fill: '#fde047', stroke: '#090d16', zh: '警示亮黃字 (#FDE047) 配黑框', en: 'bright alert yellow text (#FDE047) with thick black outline' },
+      'red-banner': { fill: '#ffffff', stroke: '#dc2626', zh: '紅底白字標籤橫幅 (#DC2626)', en: 'white bold text inside a vibrant red rectangular badge (#DC2626)' },
+      'cyber-cyan': { fill: '#38bdf8', stroke: '#082f49', zh: '科技霓虹藍字 (#38BDF8)', en: 'electric cyan glowing text (#38BDF8) with dark navy outline' }
+    };
+
     /* =========================================================================
        2. APPLICATION STATE & NORMALIZED LAYER MODEL (0.0 ~ 1.0)
        ========================================================================= */
@@ -1757,8 +1832,8 @@
       aspectRatio: '16:9',
       activeStep: 1,
       step2Tab: 'bg',
-      codePanelMode: 'prompt', // Default to Mode 1 so user immediately sees readable prompt
-      promptTextMode: 'no-text', // 'no-text' | 'with-text'
+      codePanelMode: 'prompt',
+      promptTextMode: 'with-text', // Syncs ALL text layers, colors, and tilt angles by default!
       squintMode: false,
       showSafeZone: true,
       phoneLightTheme: false,
@@ -1809,7 +1884,7 @@
     let isComposingIME = false;
 
     /* =========================================================================
-       3. INITIALIZATION & PROCEDURAL STUDIO ASSET GENERATOR
+       3. INITIALIZATION & CLEAN STUDIO SCENE (NO DEFAULT CARTOON CHARACTER)
        ========================================================================= */
     function init() {
       populateDomainSelect();
@@ -1868,15 +1943,15 @@
       g.fillRect(0, 0, w, h);
 
       const focusX = state.layoutStrategy === 'right-subject' ? w * 0.72 : (state.layoutStrategy === 'center-hero' ? w * 0.5 : w * 0.28);
-      const glow = g.createRadialGradient(focusX, h * 0.48, 20, focusX, h * 0.48, w * 0.46);
-      glow.addColorStop(0, hexToRgba(palette[2], 0.55));
-      glow.addColorStop(0.5, hexToRgba(palette[2], 0.16));
+      const glow = g.createRadialGradient(focusX, h * 0.48, 20, focusX, h * 0.48, w * 0.48);
+      glow.addColorStop(0, hexToRgba(palette[2], 0.58));
+      glow.addColorStop(0.5, hexToRgba(palette[2], 0.18));
       glow.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = glow;
       g.fillRect(0, 0, w, h);
 
       if (state.layoutStrategy === 'split-vs') {
-        g.fillStyle = hexToRgba(palette[2], 0.22);
+        g.fillStyle = hexToRgba(palette[2], 0.24);
         g.fillRect(w * 0.5, 0, w * 0.5, h);
         g.strokeStyle = '#ffffff';
         g.lineWidth = 4;
@@ -1891,7 +1966,7 @@
         const br = 12 + (i % 5) * 14;
         const bGrad = g.createRadialGradient(bx, by, 1, bx, by, br);
         const col = bokehColors[i % bokehColors.length];
-        bGrad.addColorStop(0, hexToRgba(col, 0.22));
+        bGrad.addColorStop(0, hexToRgba(col, 0.24));
         bGrad.addColorStop(1, 'rgba(0,0,0,0)');
         g.fillStyle = bGrad;
         g.beginPath();
@@ -1911,111 +1986,30 @@
         }
       }
 
-      const vig = g.createLinearGradient(w * 0.42, 0, w, 0);
+      // Clean dark negative space vignette for typography contrast
+      const vig = state.layoutStrategy === 'right-subject'
+        ? g.createLinearGradient(w * 0.58, 0, 0, 0)
+        : g.createLinearGradient(w * 0.38, 0, w, 0);
       vig.addColorStop(0, 'rgba(5, 8, 17, 0)');
-      vig.addColorStop(1, 'rgba(5, 8, 17, 0.68)');
+      vig.addColorStop(1, 'rgba(5, 8, 17, 0.72)');
       g.fillStyle = vig;
       g.fillRect(0, 0, w, h);
 
       return c;
     }
 
-    function createCreatorPortraitCutout() {
-      const c = document.createElement('canvas');
-      c.width = 560;
-      c.height = 680;
-      const g = c.getContext('2d');
-      g.clearRect(0, 0, c.width, c.height);
-
-      const jacketGrad = g.createLinearGradient(120, 400, 440, 680);
-      jacketGrad.addColorStop(0, '#334155');
-      jacketGrad.addColorStop(1, '#0f172a');
-      g.fillStyle = jacketGrad;
-      g.beginPath();
-      g.moveTo(60, 680);
-      g.quadraticCurveTo(85, 455, 215, 430);
-      g.lineTo(345, 430);
-      g.quadraticCurveTo(475, 455, 500, 680);
-      g.closePath();
-      g.fill();
-
-      g.fillStyle = '#e2e8f0';
-      g.beginPath();
-      g.moveTo(215, 430);
-      g.lineTo(280, 560);
-      g.lineTo(345, 430);
-      g.closePath();
-      g.fill();
-
-      g.fillStyle = '#e0a986';
-      g.fillRect(245, 365, 70, 80);
-
-      const skinGrad = g.createRadialGradient(265, 240, 20, 280, 260, 145);
-      skinGrad.addColorStop(0, '#fcd5b5');
-      skinGrad.addColorStop(1, '#d99b72');
-      g.fillStyle = skinGrad;
-      g.beginPath();
-      g.ellipse(280, 255, 102, 126, 0, 0, Math.PI * 2);
-      g.fill();
-
-      g.fillStyle = '#18181b';
-      g.beginPath();
-      g.moveTo(176, 245);
-      g.quadraticCurveTo(170, 110, 285, 105);
-      g.quadraticCurveTo(395, 110, 384, 245);
-      g.quadraticCurveTo(372, 168, 285, 165);
-      g.quadraticCurveTo(195, 168, 176, 245);
-      g.fill();
-
-      g.strokeStyle = '#18181b';
-      g.lineWidth = 9;
-      g.lineCap = 'round';
-      g.beginPath(); g.moveTo(212, 202); g.quadraticCurveTo(238, 186, 262, 200); g.stroke();
-      g.beginPath(); g.moveTo(300, 200); g.quadraticCurveTo(324, 186, 350, 202); g.stroke();
-
-      g.fillStyle = '#ffffff';
-      g.beginPath(); g.arc(238, 234, 20, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(324, 234, 20, 0, Math.PI * 2); g.fill();
-
-      g.fillStyle = '#1e293b';
-      g.beginPath(); g.arc(241, 234, 10, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(327, 234, 10, 0, Math.PI * 2); g.fill();
-
-      g.fillStyle = '#ffffff';
-      g.beginPath(); g.arc(244, 230, 3.5, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(330, 230, 3.5, 0, Math.PI * 2); g.fill();
-
-      g.fillStyle = '#7f1d1d';
-      g.beginPath();
-      g.ellipse(282, 315, 34, 24, 0, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = '#ffffff';
-      g.fillRect(256, 296, 52, 10);
-
-      g.fillStyle = '#f3be9b';
-      g.beginPath();
-      g.arc(445, 515, 34, 0, Math.PI * 2);
-      g.fill();
-      g.beginPath();
-      g.roundRect(455, 455, 22, 65, 11);
-      g.fill();
-
-      return c;
-    }
-
     function buildDefaultScene() {
       const domain = getCurrentDomain();
-      const bgCanvas = createProceduralBackground(domain.bgPalette, state.visualStyle);
-      const subjCanvas = createCreatorPortraitCutout();
+      const bgCanvas = createProceduralBackground(getActivePalette(), state.visualStyle);
 
       imageCache.set('layer_bg', { canvas: bgCanvas, originalCanvas: cloneCanvas(bgCanvas) });
-      imageCache.set('layer_subject', { canvas: subjCanvas, originalCanvas: cloneCanvas(subjCanvas) });
 
+      // Clean default scene WITHOUT any cartoon character
       state.layers = [
         {
           id: 'layer_bg',
           type: 'bg',
-          name: '背景 - 16:9 工作室底圖',
+          name: `背景 - ${domain.name.replace(/^[^\s]+\s/, '')}`,
           visible: true,
           locked: true,
           x: 0.5,
@@ -2025,27 +2019,13 @@
           angle: 0
         },
         {
-          id: 'layer_subject',
-          type: 'subject',
-          name: '人物 - 預設示意角色',
-          visible: true,
-          locked: false,
-          x: 0.27,
-          y: 0.54,
-          w: 0.42,
-          h: 0.92,
-          angle: 0,
-          rimColor: domain.rimColor,
-          rimIntensity: 24
-        },
-        {
           id: 'layer_arrow',
           type: 'sticker',
           stickerType: 'arrow',
           name: '貼紙 - 發光指示箭頭',
           visible: true,
           locked: false,
-          x: 0.48,
+          x: 0.44,
           y: 0.25,
           w: 0.14,
           h: 0.14,
@@ -2058,9 +2038,11 @@
           name: '標籤 - 副標橫幅',
           text: domain.badge,
           preset: 'red-banner',
+          customColor: null,
+          colorLabel: '紅底白字標籤 (#DC2626)',
           visible: true,
           locked: false,
-          x: 0.71,
+          x: 0.69,
           y: 0.74,
           fontScale: 0.046,
           angle: -3
@@ -2070,10 +2052,12 @@
           type: 'text',
           name: '文字 - 主標題',
           text: domain.hooks[0],
-          preset: 'white-black',
+          preset: domain.textPreset,
+          customColor: null,
+          colorLabel: PRESET_COLOR_INFO[domain.textPreset].zh,
           visible: true,
           locked: false,
-          x: 0.71,
+          x: 0.69,
           y: 0.42,
           fontScale: 0.088,
           angle: -3
@@ -2103,7 +2087,7 @@
       renderSceneToContext(ctx, W, H, true);
       renderPhoneMirror();
       renderLayerList();
-      updateAvatarButtonLabel();
+      renderTextLayerSelectorPills();
     }
 
     function renderSceneToContext(targetCtx, W, H, isInteractiveViewport) {
@@ -2257,7 +2241,7 @@
         g.stroke();
         g.restore();
 
-        g.fillStyle = '#ffffff';
+        g.fillStyle = layer.customColor || '#ffffff';
         lines.forEach((line, idx) => {
           const ly = -totalH / 2 + lineHeight * (idx + 0.5);
           g.fillText(line, 0, ly);
@@ -2277,6 +2261,10 @@
         fillCol = '#38bdf8';
         strokeCol = '#082f49';
         glowCol = 'rgba(56,189,248,0.6)';
+      }
+
+      if (layer.customColor) {
+        fillCol = layer.customColor;
       }
 
       const strokeW = Math.max(6, Math.round(fontSize * 0.16));
@@ -2422,6 +2410,7 @@
       }
       pushHistory();
       renderAll();
+      syncCodeAndPrompts();
       showToast('🛡️ 已將文字自動移入 YouTube 安全可視區！');
     }
 
@@ -2431,7 +2420,7 @@
     }
 
     /* =========================================================================
-       5. CHATGPT & GOOGLE GEMINI CODE / PROMPT GENERATOR (ALL OPTIONS WIRED)
+       5. FULL MULTI-LAYER PROMPT & API CODE GENERATOR (100% CANVAS SYNCED)
        ========================================================================= */
     function setCodePanelMode(mode) {
       state.codePanelMode = mode;
@@ -2448,17 +2437,27 @@
 
     function setPromptTextMode(mode) {
       state.promptTextMode = mode;
-      document.getElementById('btnTextOptNoText').classList.toggle('active', mode === 'no-text');
       document.getElementById('btnTextOptWithText').classList.toggle('active', mode === 'with-text');
+      document.getElementById('btnTextOptNoText').classList.toggle('active', mode === 'no-text');
       syncCodeAndPrompts();
+    }
+
+    function describeLayerPosition(x, y) {
+      const col = x < 0.38 ? '左側' : (x > 0.62 ? '右側' : '中央');
+      const row = y < 0.34 ? '上方' : (y > 0.66 ? '下方' : '中段');
+      return `${col}${row}`;
+    }
+
+    function describeLayerPositionEn(x, y) {
+      const col = x < 0.38 ? 'left' : (x > 0.62 ? 'right' : 'center');
+      const row = y < 0.34 ? 'upper' : (y > 0.66 ? 'lower' : 'middle');
+      return `${row}-${col}`;
     }
 
     function buildStructuredPrompts() {
       const domain = getCurrentDomain();
       const topic = document.getElementById('customTopicInput').value.trim() || state.subTopic;
       const ratio = state.aspectRatio;
-      const mainTitleObj = state.layers.find(l => l.id === 'layer_main_title');
-      const titleText = (mainTitleObj?.text || domain.hooks[0]).replace(/\n/g, ' ');
 
       const subjectObj = SUBJECT_MODE_MAP[state.subjectMode] || SUBJECT_MODE_MAP['creator-holding-device'];
       const styleObj = VISUAL_STYLE_MAP[state.visualStyle] || VISUAL_STYLE_MAP['cinematic-tech'];
@@ -2470,11 +2469,11 @@
       const layoutMap = {
         'left-subject': {
           en: `${subjectObj.en} positioned on the left third of the frame, leaving clean empty dark negative space on the right side for bold title typography`,
-          zh: `${subjectObj.zh}，位於畫面左側三分之一處，右側保留大面積乾淨深色漸層留白區域供後續壓上標題文字`
+          zh: `${subjectObj.zh}，位於畫面左側三分之一處，右側保留大面積乾淨深色漸層留白區域`
         },
         'right-subject': {
           en: `${subjectObj.en} positioned on the right third of the frame, leaving clean empty dark negative space on the left side for bold title typography`,
-          zh: `${subjectObj.zh}，位於畫面右側三分之一處，左側保留大面積乾淨深色漸層留白區域供後續壓上標題文字`
+          zh: `${subjectObj.zh}，位於畫面右側三分之一處，左側保留大面積乾淨深色漸層留白區域`
         },
         'split-vs': {
           en: `dramatic split-screen before-and-after comparison featuring ${subjectObj.en}, with a glowing vertical divider line in the center`,
@@ -2482,23 +2481,67 @@
         },
         'center-hero': {
           en: `dramatic close-up hero shot featuring ${subjectObj.en} centered in the lower two-thirds, leaving clean dark atmospheric space at the top for headline text`,
-          zh: `${subjectObj.zh}置中特寫於畫面中下方，正上方保留乾淨深色留白空間供放置大標題`
+          zh: `${subjectObj.zh}置中特寫於畫面中下方，正上方保留乾淨深色留白空間`
         }
       };
 
       const layoutObj = layoutMap[state.layoutStrategy] || layoutMap['left-subject'];
 
-      const textRuleEn = state.promptTextMode === 'with-text'
-        ? `include bold, high-contrast Traditional Chinese YouTube headline text "${titleText}" cleanly placed in the negative space`
-        : 'no embedded text, no letters, no numbers, no watermarks, clean empty background space for typography';
+      // Gather ALL visible text layers sorted top-to-bottom
+      const visibleTextLayers = state.layers
+        .filter(l => l.type === 'text' && l.visible && (l.text || '').trim().length > 0)
+        .sort((a, b) => a.y - b.y);
 
-      const textRuleZh = state.promptTextMode === 'with-text'
-        ? `高對比度、鮮明高飽和色彩、戲劇化邊緣輪廓光（Rim Light），並在留白處加上醒目立體的繁體中文標題大字「${titleText}」`
-        : '高對比度、鮮明高飽和色彩、戲劇化邊緣輪廓光（Rim Light）、主體與背景分離感強，畫面中「不要出現任何文字、數字或浮水印」';
+      const visibleStickers = state.layers.filter(l => l.type === 'sticker' && l.visible);
 
-      const enPrompt = `YouTube thumbnail, ${ratio} widescreen, hyper-engaging, topic: "${topic}", ${layoutObj.en}, ${styleObj.en}, ${colorEn}, high contrast, vivid colors, dramatic rim lighting, ${textRuleEn}.`;
+      // Update sync summary strip
+      const summaryEl = document.getElementById('syncSummaryText');
+      if (summaryEl) {
+        summaryEl.textContent = `✅ 已即時同步：【${domain.name.replace(/^[^\s]+\s/, '')}】｜${visibleTextLayers.length} 層文字（含顏色與傾斜角度）｜${visibleStickers.length} 個指示貼紙`;
+      }
 
-      const zhPrompt = `請生成一張 ${ratio} 比例的吸睛 YouTube 封面${state.promptTextMode === 'with-text' ? '圖' : '底圖'}，主題為「${topic}」（領域：${domain.name.replace(/^[^\s]+\s/, '')}）：\n1. 主體與構圖：${layoutObj.zh}。\n2. 視覺風格與光影：${styleObj.zh}；${colorZh}。\n3. 畫面規範：${textRuleZh}。`;
+      let textRuleEn = '';
+      let textRuleZh = '';
+
+      if (state.promptTextMode === 'with-text' && visibleTextLayers.length > 0) {
+        const zhLines = visibleTextLayers.map((l, idx) => {
+          const cleanTxt = l.text.replace(/\n/g, ' ');
+          const posZh = describeLayerPosition(l.x, l.y);
+          const colorDesc = l.customColor
+            ? `文字顏色 ${l.customColor} 配厚黑描邊`
+            : (PRESET_COLOR_INFO[l.preset]?.zh || '白字厚黑框');
+          const angleDesc = (l.angle || 0) === 0 ? '水平 0° 擺放' : `傾斜 ${l.angle}° 動感角度`;
+          const sizeDesc = (l.fontScale || 0.08) >= 0.075 ? '超大主標題字級' : '醒目副標字級';
+          return `   - 第 ${idx + 1} 層文字：「${cleanTxt}」（位置：畫面${posZh}｜樣式：${colorDesc}｜尺寸：${sizeDesc}｜角度：${angleDesc}）`;
+        });
+
+        if (visibleStickers.some(s => s.stickerType === 'arrow')) {
+          zhLines.push('   - 吸睛元素：加上一條醒目的金黃色發光彎曲指示箭頭指向標題重點');
+        }
+        if (visibleStickers.some(s => s.stickerType === 'circle')) {
+          zhLines.push('   - 吸睛元素：加上醒目的紅色發光圓圈標記重點');
+        }
+
+        const enLines = visibleTextLayers.map((l, idx) => {
+          const cleanTxt = l.text.replace(/\n/g, ' ');
+          const posEn = describeLayerPositionEn(l.x, l.y);
+          const colorEnDesc = l.customColor
+            ? `bold text in hex color ${l.customColor} with thick black outline`
+            : (PRESET_COLOR_INFO[l.preset]?.en || 'bold white text with black outline');
+          const angleEnDesc = (l.angle || 0) === 0 ? 'straight horizontal alignment' : `tilted at ${l.angle} degrees dynamic angle`;
+          return `Layer ${idx + 1}: "${cleanTxt}" placed in the ${posEn} area, styled as ${colorEnDesc}, ${angleEnDesc}`;
+        });
+
+        textRuleZh = `必須完整包含以下所有繁體中文文字圖層、指定顏色與傾斜角度，字體極致清晰銳利、高立體陰影：\n${zhLines.join('\n')}`;
+        textRuleEn = `Include ALL of the following Traditional Chinese typography layers with exact text, colors, and tilt angles, ultra-sharp high-contrast 3D drop shadow: ${enLines.join('; ')}.`;
+      } else {
+        textRuleZh = '高對比度、鮮明高飽和色彩、戲劇化邊緣輪廓光（Rim Light）、主體與背景分離感強，畫面中「不要出現任何文字、數字或浮水印」（純淨底圖供後續壓字）。';
+        textRuleEn = 'no embedded text, no letters, no numbers, no watermarks, clean empty background space for typography.';
+      }
+
+      const enPrompt = `YouTube thumbnail, ${ratio} widescreen, hyper-engaging, domain: "${domain.name.replace(/^[^\s]+\s/, '')}", topic: "${topic}", ${layoutObj.en}, ${styleObj.en}, ${colorEn}, high contrast, vivid colors, dramatic rim lighting, ${textRuleEn}`;
+
+      const zhPrompt = `請生成一張 ${ratio} 比例的吸睛 YouTube 封面${state.promptTextMode === 'with-text' ? '完成圖' : '底圖'}，領域為「${domain.name.replace(/^[^\s]+\s/, '')}」，主題為「${topic}」：\n1. 主體與構圖：${layoutObj.zh}。\n2. 視覺風格與光影：${styleObj.zh}；${colorZh}。\n3. 文字與排版規範：${textRuleZh}`;
 
       return { enPrompt, zhPrompt, ratio };
     }
@@ -2510,18 +2553,18 @@
 
       if (state.codePanelMode === 'prompt') {
         gptBox.textContent =
-`【貼入 ChatGPT 網頁版即可生成底圖】
+`【貼入 ChatGPT 網頁版即可生成封面】
 請幫我生成一張 YouTube 封面（比例 ${ratio}）：
 ${zhPrompt}
 
---- 英文強化版指令（出圖更精準） ---
+--- 英文強化版指令（文字與構圖更精準） ---
 ${enPrompt}`;
 
         geminiBox.textContent =
-`【貼入 Google Gemini 網頁版／App 即可生成底圖】
+`【貼入 Google Gemini 網頁版／App 即可生成封面】
 ${zhPrompt}
 
-💡 生成完成後，按「下載」或右鍵「複製圖片」，回到本網頁按 Ctrl+V 或點「🖼️ 匯入 Gemini 生成底圖」即可直接壓上繁中大字！`;
+💡 生成完成後，點圖片右上角「複製」或「下載」，回到本網頁按 Ctrl+V 或點「🖼️ 匯入 Gemini 生成底圖」即可進行細節微調與匯出！`;
         return;
       }
 
@@ -2591,7 +2634,7 @@ console.log(result);`;
       const orig = btn.textContent;
       btn.textContent = '✅ 已複製！';
       btn.classList.add('copied');
-      showToast(`📋 已複製 ${provider === 'gpt' ? 'ChatGPT' : 'Google Gemini'} ${state.codePanelMode === 'api' ? 'API 程式碼' : '網頁版指令'}！`);
+      showToast(`📋 已複製 ${provider === 'gpt' ? 'ChatGPT' : 'Google Gemini'} 完整同步指令！`);
       setTimeout(() => {
         btn.textContent = orig;
         btn.classList.remove('copied');
@@ -2606,7 +2649,7 @@ console.log(result);`;
     }
 
     /* =========================================================================
-       6. IMPORT GEMINI FULL BACKGROUND + OFFLINE/API BACKGROUND GENERATION
+       6. IMPORT GEMINI FULL BACKGROUND + DESIGN PARAMETER SYNC
        ========================================================================= */
     async function handleGeminiFullBgUpload(file) {
       if (!file) return;
@@ -2624,18 +2667,11 @@ console.log(result);`;
         bgLayer.visible = true;
       }
 
-      // Automatically hide placeholder cartoon character so the Gemini photo shines cleanly!
-      const subjLayer = state.layers.find(l => l.id === 'layer_subject');
-      if (subjLayer && subjLayer.name.includes('預設示意角色')) {
-        subjLayer.visible = false;
-      }
-
       state.bgBrightness = 100;
       state.bgBlur = 0;
       document.getElementById('bgBrightness').value = 100;
       document.getElementById('bgBlur').value = 0;
 
-      // Focus main title for immediate typography editing
       const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
       if (mainTitle) {
         state.selectedIds = [mainTitle.id];
@@ -2644,24 +2680,8 @@ console.log(result);`;
 
       pushHistory();
       renderAll();
-      showToast('✨ 已匯入 Gemini 16:9 底圖並自動隱藏預設卡通人物！可直接調整右側文字');
-    }
-
-    function toggleDefaultAvatarVisibility() {
-      const subj = state.layers.find(l => l.type === 'subject');
-      if (!subj) return;
-      subj.visible = !subj.visible;
-      pushHistory();
-      renderAll();
-      showToast(subj.visible ? '🧑 已顯示前景人物圖層' : '🙈 已隱藏前景人物圖層');
-    }
-
-    function updateAvatarButtonLabel() {
-      const subj = state.layers.find(l => l.type === 'subject');
-      const btn = document.getElementById('btnToggleAvatarQuick');
-      if (btn && subj) {
-        btn.textContent = subj.visible ? '🙈 隱藏預設卡通人物' : '🧑 顯示前景人物';
-      }
+      syncCodeAndPrompts();
+      showToast('✨ 已將 Gemini 生成圖片匯入為主畫布背景！');
     }
 
     function onDesignOptionChange(regenerateBgPreview = false) {
@@ -2670,13 +2690,19 @@ console.log(result);`;
       state.visualStyle = document.getElementById('styleSelect').value;
       state.lightingStyle = document.getElementById('lightingSelect').value;
 
-      // Hide cartoon avatar if user explicitly picked "no people" mode
-      const subj = state.layers.find(l => l.type === 'subject');
-      if (subj && subj.name.includes('預設示意角色')) {
-        subj.visible = !(state.subjectMode === 'product-closeup' || state.subjectMode === 'abstract-concept');
+      // Also adjust text alignment automatically when switching left/right layout!
+      const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
+      const subBanner = state.layers.find(l => l.id === 'layer_sub_banner');
+      if (state.layoutStrategy === 'right-subject') {
+        if (mainTitle) mainTitle.x = 0.31;
+        if (subBanner) subBanner.x = 0.31;
+      } else if (state.layoutStrategy === 'left-subject') {
+        if (mainTitle) mainTitle.x = 0.69;
+        if (subBanner) subBanner.x = 0.69;
+      } else if (state.layoutStrategy === 'center-hero') {
+        if (mainTitle) { mainTitle.x = 0.5; mainTitle.y = 0.24; }
+        if (subBanner) { subBanner.x = 0.5; subBanner.y = 0.84; }
       }
-
-      syncCodeAndPrompts();
 
       if (regenerateBgPreview) {
         const { W, H } = getLogicalSize();
@@ -2686,7 +2712,8 @@ console.log(result);`;
         pushHistory();
       }
       renderAll();
-      showToast('🎛️ 已同步更新生圖指令與畫布構圖！');
+      syncCodeAndPrompts();
+      showToast('🎛️ 構圖、光影與生圖指令已同步更新！');
     }
 
     async function generateAiBackground() {
@@ -2731,7 +2758,8 @@ console.log(result);`;
         imageCache.set('layer_bg', { canvas: newBg, originalCanvas: cloneCanvas(newBg) });
         pushHistory();
         renderAll();
-        showToast(apiKey ? '⚠️ API 回傳異常，已自動切換本機高對比底圖！' : '✨ 已依目前配色與構圖參數更新底圖（亦可用下方指令在 Gemini 網頁版生成寫實大片）');
+        syncCodeAndPrompts();
+        showToast(apiKey ? '⚠️ API 回傳異常，已自動切換本機高對比底圖！' : '✨ 已依目前配色與構圖參數更新底圖（並同步更新下方 Gemini 指令）');
       } catch (err) {
         console.error(err);
         const fallbackBg = createProceduralBackground(getActivePalette(), state.visualStyle, W, H);
@@ -2749,20 +2777,12 @@ console.log(result);`;
       const instr = presetAction === 'custom' ? customInput.value.trim() : presetAction;
       if (!instr) return;
 
-      const subj = state.layers.find(l => l.type === 'subject');
       let zhInstruction = instr;
 
-      if (presetAction === 'zoom-subject') {
-        if (subj && subj.visible) { subj.w *= 1.12; subj.h *= 1.12; subj.y += 0.03; }
-        zhInstruction = '請將畫面中的主角再放大特寫 15%，增強表情張力與視覺衝擊感，其餘背景與排版位置保持不變。';
-      } else if (presetAction === 'blur-bg') {
+      if (presetAction === 'blur-bg') {
         state.bgBlur = Math.min(12, state.bgBlur + 3);
         document.getElementById('bgBlur').value = state.bgBlur;
         zhInstruction = '請提高背景的淺景深虛化（Bokeh）程度，讓背景細節更柔和，突顯前景主角與標題文字。';
-      } else if (presetAction === 'boost-rim') {
-        if (subj) { subj.rimIntensity = Math.min(40, (subj.rimIntensity || 20) + 10); }
-        document.getElementById('rimIntensity').value = subj ? subj.rimIntensity : 30;
-        zhInstruction = '請加強人物邊緣的戲劇化輪廓發光（Rim Light），讓主體與深色背景產生更強烈的立體分離感。';
       } else if (presetAction === 'teal-orange') {
         const { W, H } = getLogicalSize();
         const c = createProceduralBackground(['#071926', '#0e3a53', '#f97316'], state.visualStyle, W, H);
@@ -2771,9 +2791,12 @@ console.log(result);`;
       } else if (presetAction === 'clear-right') {
         state.bgBrightness = Math.max(55, state.bgBrightness - 12);
         document.getElementById('bgBrightness').value = state.bgBrightness;
-        zhInstruction = '請清空並壓暗畫面右側區域的背景雜物，保留乾淨的深色漸層留白區以確保標題文字清晰可讀。';
+        zhInstruction = '請壓暗並簡化畫面右側留白區的背景細節，確保右側多層標題文字具備極高對比度。';
+      } else if (presetAction === 'boost-contrast') {
+        state.bgBrightness = 82;
+        document.getElementById('bgBrightness').value = 82;
+        zhInstruction = '請強化整體畫面的明暗對比與邊緣輪廓光，讓視覺焦點在手機小螢幕上依然一眼看清。';
       } else {
-        if (instr.includes('放大') && subj) { subj.w *= 1.12; subj.h *= 1.12; }
         if (instr.includes('虛化') || instr.includes('模糊')) { state.bgBlur = Math.min(12, state.bgBlur + 3); }
         if (instr.includes('暗')) { state.bgBrightness = Math.max(50, state.bgBrightness - 15); }
         if (instr.includes('亮')) { state.bgBrightness = Math.min(135, state.bgBrightness + 15); }
@@ -2793,7 +2816,7 @@ console.log(result);`;
               contents: [{
                 parts: [
                   { inlineData: { mimeType: 'image/jpeg', data: base64Data } },
-                  { text: `Edit this YouTube thumbnail background while keeping the overall composition consistent: ${zhInstruction}. Do not add any text.` }
+                  { text: `Edit this YouTube thumbnail while keeping the overall composition consistent: ${zhInstruction}.` }
                 ]
               }],
               generationConfig: { responseModalities: ['IMAGE'] }
@@ -2818,6 +2841,7 @@ console.log(result);`;
       try { await navigator.clipboard.writeText(zhInstruction); } catch {}
       pushHistory();
       renderAll();
+      syncCodeAndPrompts();
       showToast('✨ 已套用畫面微調，並同步複製 Gemini 後續修圖指令！');
     }
 
@@ -2897,7 +2921,7 @@ console.log(result);`;
         subj = {
           id: 'layer_subject',
           type: 'subject',
-          name: '人物/物件 - 前景參考圖',
+          name: '人物/物件 - 前景去背圖',
           visible: true,
           locked: false,
           x: 0.28,
@@ -2911,12 +2935,12 @@ console.log(result);`;
         state.layers.splice(1, 0, subj);
       }
       subj.visible = true;
-      subj.name = '人物/物件 - 前景參考圖';
+      subj.name = '人物/物件 - 前景去背圖';
       imageCache.set(subj.id, { canvas: c, originalCanvas: cloneCanvas(c) });
       state.selectedIds = [subj.id];
       pushHistory();
       renderAll();
-      showToast('🖼️ 已載入前景圖！可點「點擊背景智慧去背」移除純色背景');
+      showToast('🖼️ 已載入前景圖！可切換至「前景去背發光」點擊背景去背');
     }
 
     function toggleFloodPickMode() {
@@ -3131,7 +3155,6 @@ console.log(result);`;
           };
           document.getElementById('rightPanel').classList.add('drag-ghost');
         } else {
-          // Keep main title selected as fallback so sidebar editor never disconnects!
           const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
           state.selectedIds = mainTitle ? [mainTitle.id] : [];
           syncSidebarWithSelectedLayer();
@@ -3164,6 +3187,7 @@ console.log(result);`;
             layer.y = Math.max(0.04, Math.min(0.96, ny));
           }
           renderAll();
+          syncCodeAndPrompts();
         } else if (dragState.mode === 'resize') {
           const init = dragState.initialPositions[0];
           const layer = state.layers.find(l => l.id === init.id);
@@ -3171,11 +3195,13 @@ console.log(result);`;
           const factor = Math.max(0.35, Math.min(2.6, 1 + (dx + dy) * 1.4));
           if (layer.type === 'text') {
             layer.fontScale = Math.max(0.025, Math.min(0.18, init.fontScale * factor));
+            syncSidebarWithSelectedLayer();
           } else {
             layer.w = Math.max(0.05, Math.min(1.2, init.w * factor));
             layer.h = Math.max(0.05, Math.min(1.4, init.h * factor));
           }
           renderAll();
+          syncCodeAndPrompts();
         } else if (dragState.mode === 'rotate') {
           const init = dragState.initialPositions[0];
           const layer = state.layers.find(l => l.id === init.id);
@@ -3185,9 +3211,10 @@ console.log(result);`;
           let deg = Math.atan2(pt.y - cy, pt.x - cx) * (180 / Math.PI) - 90;
           if (e.shiftKey) deg = Math.round(deg / 15) * 15;
           layer.angle = Math.round(deg);
-          document.getElementById('textAngleSlider').value = Math.max(-15, Math.min(15, layer.angle));
+          document.getElementById('textAngleSlider').value = Math.max(-25, Math.min(25, layer.angle));
           document.getElementById('angleVal').textContent = `${layer.angle}°`;
           renderAll();
+          syncCodeAndPrompts();
         }
       });
 
@@ -3197,6 +3224,7 @@ console.log(result);`;
           document.getElementById('rightPanel').classList.remove('drag-ghost');
           pushHistory();
           renderAll();
+          syncCodeAndPrompts();
         }
       });
 
@@ -3280,7 +3308,7 @@ console.log(result);`;
     }
 
     /* =========================================================================
-       9. WORKFLOW ACTIONS, LAYER MANAGEMENT & UNDO / REDO
+       9. WORKFLOW ACTIONS, MULTI-LAYER TEXT & FULL SYNC
        ========================================================================= */
     function scrollToStep(stepNum) {
       activateStep(stepNum);
@@ -3312,11 +3340,6 @@ console.log(result);`;
         if (l.type === 'bg') continue;
         l.x = Math.max(0.18, Math.min(0.82, l.x));
         l.y = Math.max(0.14, Math.min(0.86, l.y));
-        if (ratio === '9:16' && l.type === 'subject') {
-          l.x = 0.5; l.y = 0.68; l.w = 0.78; l.h = 0.56;
-        } else if (ratio === '16:9' && l.type === 'subject') {
-          l.x = 0.27; l.y = 0.54; l.w = 0.42; l.h = 0.92;
-        }
       }
 
       pushHistory();
@@ -3336,6 +3359,7 @@ console.log(result);`;
       document.getElementById('paneVariants').style.display = tab === 'variants' ? 'flex' : 'none';
     }
 
+    // Domain change IMMEDIATELY syncs background, domain headline, badge, and prompts!
     function onDomainChange() {
       state.domainId = document.getElementById('domainSelect').value;
       const domain = getCurrentDomain();
@@ -3343,8 +3367,32 @@ console.log(result);`;
       state.customTopic = `${state.subTopic} 2026 完整實測解析`;
       document.getElementById('customTopicInput').value = state.customTopic;
       document.getElementById('phoneVideoTitle').textContent = `${state.customTopic}｜3 分鐘看懂關鍵重點`;
+
+      const { W, H } = getLogicalSize();
+      const bgCanvas = createProceduralBackground(getActivePalette(), state.visualStyle, W, H);
+      imageCache.set('layer_bg', { canvas: bgCanvas, originalCanvas: cloneCanvas(bgCanvas) });
+
+      const bgLayer = state.layers.find(l => l.id === 'layer_bg');
+      if (bgLayer) bgLayer.name = `背景 - ${domain.name.replace(/^[^\s]+\s/, '')}`;
+
+      const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
+      if (mainTitle) {
+        mainTitle.text = domain.hooks[0];
+        mainTitle.preset = domain.textPreset;
+        mainTitle.customColor = null;
+      }
+
+      const subBanner = state.layers.find(l => l.id === 'layer_sub_banner');
+      if (subBanner) {
+        subBanner.text = domain.badge;
+      }
+
       renderDomainSubControls();
+      syncSidebarWithSelectedLayer();
+      pushHistory();
+      renderAll();
       syncCodeAndPrompts();
+      showToast(`🎯 已切換至「${domain.name}」，畫布底圖、標題與生圖指令已同步更新！`);
     }
 
     function selectSubTopic(st) {
@@ -3385,16 +3433,11 @@ console.log(result);`;
         imageCache.set('layer_bg', { canvas: bgCanvas, originalCanvas: cloneCanvas(bgCanvas) });
       }
 
-      const subj = state.layers.find(l => l.type === 'subject');
-      if (subj) {
-        subj.rimColor = domain.rimColor;
-        subj.rimIntensity = 24;
-      }
-
       const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
       if (mainTitle) {
         mainTitle.text = domain.hooks[0];
         mainTitle.preset = domain.textPreset;
+        mainTitle.customColor = null;
       }
 
       const subBanner = state.layers.find(l => l.id === 'layer_sub_banner');
@@ -3406,12 +3449,11 @@ console.log(result);`;
       renderAll();
       syncSidebarWithSelectedLayer();
       syncCodeAndPrompts();
-      showToast(includeBackground ? `✨ 已套用「${domain.name}」完整版型與底圖！` : `🎨 已套用「${domain.name}」配色與字型（保留現有底圖）！`);
+      showToast(includeBackground ? `✨ 已套用「${domain.name}」完整版型與底圖！` : `🎨 已套用「${domain.name}」配色與字型！`);
     }
 
     function applyHookPhrase(phrase) {
-      let target = state.layers.find(l => state.selectedIds.includes(l.id) && l.type === 'text');
-      if (!target) target = state.layers.find(l => l.id === 'layer_main_title');
+      const target = getEditableTextLayer();
       if (target) {
         target.text = phrase;
         state.selectedIds = [target.id];
@@ -3420,6 +3462,17 @@ console.log(result);`;
         renderAll();
         syncCodeAndPrompts();
       }
+    }
+
+    function renderTextLayerSelectorPills() {
+      const container = document.getElementById('textLayerSelectorPills');
+      if (!container) return;
+      const textLayers = state.layers.filter(l => l.type === 'text');
+      container.innerHTML = textLayers.map(l => {
+        const isSel = state.selectedIds.includes(l.id);
+        const label = (l.text || '空白文字').replace(/\n/g, ' ').slice(0, 10);
+        return `<button class="text-layer-pill ${isSel ? 'active' : ''}" onclick="selectLayerFromList('${l.id}')">T: ${escapeHtml(label)}</button>`;
+      }).join('');
     }
 
     function getEditableTextLayer() {
@@ -3434,12 +3487,16 @@ console.log(result);`;
     function syncSidebarWithSelectedLayer() {
       const sel = getEditableTextLayer();
       const editor = document.getElementById('selectedTextEditor');
-      const lbl = document.getElementById('textEditorLabel');
       if (sel) {
         editor.value = sel.text;
-        lbl.textContent = `編輯「${sel.name}」（或雙擊畫布直接打字）`;
         document.getElementById('textAngleSlider').value = sel.angle || 0;
         document.getElementById('angleVal').textContent = `${sel.angle || 0}°`;
+        const sizePct = ((sel.fontScale || 0.088) * 100).toFixed(1);
+        document.getElementById('textSizeSlider').value = sizePct;
+        document.getElementById('sizeVal').textContent = `${sizePct}%`;
+        if (sel.customColor) {
+          document.getElementById('customTextColorPicker').value = sel.customColor;
+        }
       }
     }
 
@@ -3452,12 +3509,23 @@ console.log(result);`;
       }
     }
 
+    function onSidebarSizeEdit(val) {
+      document.getElementById('sizeVal').textContent = `${val}%`;
+      const sel = getEditableTextLayer();
+      if (sel) {
+        sel.fontScale = parseFloat(val) / 100;
+        renderAll();
+        syncCodeAndPrompts();
+      }
+    }
+
     function onSidebarAngleEdit(val) {
       document.getElementById('angleVal').textContent = `${val}°`;
       const sel = state.layers.find(l => state.selectedIds.includes(l.id)) || getEditableTextLayer();
       if (sel) {
         sel.angle = parseInt(val, 10);
         renderAll();
+        syncCodeAndPrompts();
       }
     }
 
@@ -3465,30 +3533,51 @@ console.log(result);`;
       const sel = getEditableTextLayer();
       if (sel) {
         sel.preset = preset;
+        sel.customColor = null;
         pushHistory();
         renderAll();
+        syncCodeAndPrompts();
+        showToast(`🎨 已切換文字樣式並同步更新生圖指令！`);
+      }
+    }
+
+    function applyCustomTextColor(hexColor, labelName) {
+      const sel = getEditableTextLayer();
+      if (sel) {
+        sel.customColor = hexColor;
+        if (sel.preset === 'red-banner') sel.preset = 'white-black';
+        document.getElementById('customTextColorPicker').value = hexColor;
+        pushHistory();
+        renderAll();
+        syncCodeAndPrompts();
+        showToast(`🎨 已設定文字顏色 (${labelName} ${hexColor}) 並同步至指令！`);
       }
     }
 
     function addNewTextLayer(text, preset) {
+      const existingCount = state.layers.filter(l => l.type === 'text').length;
       const id = 'layer_text_' + Date.now();
+      const targetY = Math.min(0.84, 0.22 + (existingCount % 4) * 0.18);
       state.layers.push({
         id,
         type: 'text',
         name: `文字 - ${text.slice(0, 6)}`,
         text,
         preset,
+        customColor: null,
         visible: true,
         locked: false,
-        x: 0.68,
-        y: 0.52,
-        fontScale: preset === 'red-banner' ? 0.045 : 0.078,
-        angle: -2
+        x: 0.69,
+        y: targetY,
+        fontScale: preset === 'red-banner' ? 0.045 : 0.074,
+        angle: -3
       });
       state.selectedIds = [id];
       syncSidebarWithSelectedLayer();
       pushHistory();
       renderAll();
+      syncCodeAndPrompts();
+      showToast(`➕ 已新增「${text}」並自動寫入下方生圖指令！`);
     }
 
     function addSticker(stickerType) {
@@ -3500,7 +3589,7 @@ console.log(result);`;
         name: stickerType === 'arrow' ? '貼紙 - 發光箭頭' : '貼紙 - 紅圈標記',
         visible: true,
         locked: false,
-        x: 0.5,
+        x: 0.48,
         y: 0.35,
         w: 0.14,
         h: 0.14,
@@ -3510,6 +3599,7 @@ console.log(result);`;
       state.selectedIds = [id];
       pushHistory();
       renderAll();
+      syncCodeAndPrompts();
     }
 
     function duplicateSelectedLayer() {
@@ -3531,7 +3621,8 @@ console.log(result);`;
       state.selectedIds = [copy.id];
       pushHistory();
       renderAll();
-      showToast('📄 已複製圖層！');
+      syncCodeAndPrompts();
+      showToast('📄 已複製圖層並同步指令！');
     }
 
     function deleteSelectedLayer() {
@@ -3541,6 +3632,7 @@ console.log(result);`;
       state.selectedIds = [];
       pushHistory();
       renderAll();
+      syncCodeAndPrompts();
     }
 
     function updateBgFilter() {
@@ -3615,11 +3707,12 @@ console.log(result);`;
       state.layers.splice(targetIdx, 0, item);
       pushHistory();
       renderAll();
+      syncCodeAndPrompts();
     }
 
     function toggleLayerVisible(id) {
       const l = state.layers.find(x => x.id === id);
-      if (l) { l.visible = !l.visible; pushHistory(); renderAll(); }
+      if (l) { l.visible = !l.visible; pushHistory(); renderAll(); syncCodeAndPrompts(); }
     }
 
     function toggleLayerLock(id) {
@@ -3661,6 +3754,7 @@ console.log(result);`;
       state.bgBlur = parsed.bgBlur;
       updateHistoryButtons();
       renderAll();
+      syncCodeAndPrompts();
     }
 
     function updateHistoryButtons() {
@@ -3723,14 +3817,17 @@ console.log(result);`;
       if (!mainTitle) return;
 
       mainTitle.preset = 'white-black';
+      mainTitle.customColor = null;
       mainTitle.text = domain.hooks[0];
       saveToSlot('A', true);
 
       mainTitle.preset = 'cyber-cyan';
+      mainTitle.customColor = null;
       mainTitle.text = domain.hooks[1] || domain.hooks[0];
       saveToSlot('B', true);
 
       mainTitle.preset = 'yellow-alert';
+      mainTitle.customColor = null;
       mainTitle.text = domain.hooks[2] || domain.hooks[0];
       saveToSlot('C', true);
 
