@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YT 爆款封面工坊 Pro v5.0 — 爆款構圖留白策略・圖生圖合成・全同步工作站</title>
+  <title>YT 爆款封面工坊 Pro v5.2 — 9 大爆款構圖留白策略・圖生圖合成・全同步工作站</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -212,7 +212,7 @@
     /* Main 3-Column Workstation Grid */
     .workspace {
       display: grid;
-      grid-template-columns: 348px minmax(480px, 1fr) 295px;
+      grid-template-columns: 352px minmax(480px, 1fr) 295px;
       gap: 12px;
       padding: 12px;
       flex: 1;
@@ -641,6 +641,7 @@
       padding: 3px 6px;
       border-radius: 5px;
       width: auto;
+      max-width: 285px;
       cursor: pointer;
     }
 
@@ -1314,8 +1315,8 @@
     <div class="brand">
       <div class="brand-icon">YT</div>
       <div>
-        <div class="brand-title">YT 爆款封面工坊 Pro v5.0</div>
-        <div class="brand-sub">— 爆款構圖留白策略・圖生圖合成・全同步</div>
+        <div class="brand-title">YT 爆款封面工坊 Pro v5.2</div>
+        <div class="brand-sub">— 9 大爆款構圖留白策略・圖生圖合成・全同步</div>
       </div>
     </div>
 
@@ -1380,26 +1381,31 @@
         </div>
       </section>
 
-      <!-- STEP 2: LAYOUT STRATEGY + IMAGE-TO-IMAGE SYNTHESIS -->
+      <!-- STEP 2: 9 LAYOUT STRATEGIES + IMAGE-TO-IMAGE SYNTHESIS -->
       <section class="step-card active-step" id="stepCard2">
         <div class="step-title-row" onclick="activateStep(2)">
           <div>
             <div class="step-badge">Step 2:</div>
-            <div class="step-name">📐 爆款構圖留白策略 ＆ 圖生圖合成</div>
+            <div class="step-name">📐 爆款構圖留白策略（9種）＆ 圖生圖合成</div>
           </div>
         </div>
         <div class="step-body">
-          <!-- Always-Visible Core Control: 爆款構圖留白策略 (Bidirectionally synced with Right Canvas) -->
+          <!-- Always-Visible Core Control: 9 爆款構圖留白策略 -->
           <div class="layout-strategy-box">
             <label class="field-label">
-              <span>📐 爆款構圖留白策略（即時同步右方畫布）</span>
+              <span>📐 爆款構圖留白策略（共 9 種・同步右方畫布）</span>
               <button class="icon-mini-btn" style="color:#7dd3fc;font-weight:700;" onclick="restoreDefaultCharacter()" title="恢復預設小人示意角色">🧑 恢復小人</button>
             </label>
             <select id="layoutSelect" onchange="onLayoutStrategyChange(this.value)">
-              <option value="left-subject">人物／主體靠左 ＋ 右側大面積留白（推薦）</option>
-              <option value="right-subject">人物／主體靠右 ＋ 左側大面積留白</option>
-              <option value="split-vs">左右強烈對比分割 (Before / After / VS)</option>
-              <option value="center-hero">中央主體震撼特寫 ＋ 上方標題留白</option>
+              <option value="left-subject">1. 人物／主體靠左 ＋ 右側大面積留白（推薦）</option>
+              <option value="right-subject">2. 人物／主體靠右 ＋ 左側大面積留白</option>
+              <option value="split-vs">3. 左右強烈對比分割 (Before / After / VS)</option>
+              <option value="center-hero">4. 中央主體震撼特寫 ＋ 上方標題留白</option>
+              <option value="top-title-bottom-duo">5. 上方滿版大標題留白 ＋ 下方雙主角／物件並列</option>
+              <option value="diagonal-slash">6. 對角線動態斜切分割（左下主體 ＋ 右上斜角留白）</option>
+              <option value="triple-step">7. 三格進化／步驟並列（左→中進化 ＋ 右側結論留白）</option>
+              <option value="l-frame-focus">8. L 型包圍留白（左下角人物特寫 ＋ 右上大面積標題區）</option>
+              <option value="closeup-side-badge">9. 超近距離半臉特寫（貼齊左緣 ＋ 右側極大字留白）</option>
             </select>
           </div>
 
@@ -1555,8 +1561,8 @@
 
           <div class="slider-row">
             <span>文字大小</span>
-            <input type="range" id="textSizeSlider" min="3" max="15" step="0.5" value="8.8" oninput="onSidebarSizeEdit(this.value)" />
-            <span id="sizeVal" style="width:32px;text-align:right;">8.8%</span>
+            <input type="range" id="textSizeSlider" min="3" max="15" step="0.5" value="8.6" oninput="onSidebarSizeEdit(this.value)" />
+            <span id="sizeVal" style="width:32px;text-align:right;">8.6%</span>
           </div>
 
           <div class="slider-row">
@@ -1608,10 +1614,15 @@
           <div class="layout-sync-badge" title="與左側 Step 2「爆款構圖留白策略」雙向即時同步">
             <span>📐 爆款構圖留白策略：</span>
             <select id="canvasLayoutSyncSelect" onchange="onLayoutStrategyChange(this.value)">
-              <option value="left-subject">人物／主體靠左 ＋ 右側大面積留白（推薦）</option>
-              <option value="right-subject">人物／主體靠右 ＋ 左側大面積留白</option>
-              <option value="split-vs">左右強烈對比分割 (Before / After / VS)</option>
-              <option value="center-hero">中央主體震撼特寫 ＋ 上方標題留白</option>
+              <option value="left-subject">1. 人物／主體靠左 ＋ 右側大面積留白（推薦）</option>
+              <option value="right-subject">2. 人物／主體靠右 ＋ 左側大面積留白</option>
+              <option value="split-vs">3. 左右強烈對比分割 (Before / After / VS)</option>
+              <option value="center-hero">4. 中央主體震撼特寫 ＋ 上方標題留白</option>
+              <option value="top-title-bottom-duo">5. 上方滿版大標題留白 ＋ 下方雙主角／物件並列</option>
+              <option value="diagonal-slash">6. 對角線動態斜切分割（左下主體 ＋ 右上斜角留白）</option>
+              <option value="triple-step">7. 三格進化／步驟並列（左→中進化 ＋ 右側結論留白）</option>
+              <option value="l-frame-focus">8. L 型包圍留白（左下角人物特寫 ＋ 右上大面積標題區）</option>
+              <option value="closeup-side-badge">9. 超近距離半臉特寫（貼齊左緣 ＋ 右側極大字留白）</option>
             </select>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -1643,7 +1654,7 @@
         </div>
 
         <div class="canvas-hint-bar">
-          <span>💡 切換上方或左側「爆款構圖留白策略」時，小人位置／朝向、留白標題區與安全區標示會同步連動！</span>
+          <span>💡 9 種爆款構圖留白策略皆可即時預覽小人位置、對比分割線、安全留白框，並同步寫入下方 AI 生圖指令！</span>
         </div>
 
         <!-- Constant Gemini Multi-Turn Refinement Bar -->
@@ -1670,8 +1681,8 @@
           </div>
           <div class="code-controls-row">
             <div class="mode-switcher" title="選擇指令生成模式">
-              <button class="mode-pill-btn i2i-pill active" id="btnTextOptI2I" onclick="setPromptTextMode('i2i')">📸 圖生圖合成（自拍/產品融合）</button>
-              <button class="mode-pill-btn" id="btnTextOptWithText" onclick="setPromptTextMode('with-text')">🔤 含全部文字與角度</button>
+              <button class="mode-pill-btn i2i-pill" id="btnTextOptI2I" onclick="setPromptTextMode('i2i')">📸 圖生圖合成（自拍/產品融合）</button>
+              <button class="mode-pill-btn active" id="btnTextOptWithText" onclick="setPromptTextMode('with-text')">🔤 含全部文字與角度</button>
               <button class="mode-pill-btn" id="btnTextOptNoText" onclick="setPromptTextMode('no-text')">🚫 純淨無字底圖</button>
             </div>
             <div class="mode-switcher">
@@ -1683,7 +1694,7 @@
 
         <div class="sync-status-strip">
           <span id="syncSummaryText">
-            ✅ 已即時同步：【人物／主體靠左 ＋ 右側大面積留白】｜圖生圖合成模式 ＋ Rim Light 輪廓光 ＋ 16:9 融合。
+            ✅ 已即時同步：【1. 人物／主體靠左 ＋ 右側大面積留白（推薦）】｜圖生圖合成模式 ＋ Rim Light 輪廓光。
           </span>
         </div>
 
@@ -1780,7 +1791,7 @@
           <button class="tool-btn" style="padding:4px 9px;font-size:11px;" onclick="closeWorkflowGuideModal(); setPromptTextMode('no-text'); jumpToCodePanel();">切換無字底圖</button>
         </div>
         <p style="font-size:11.5px;color:var(--text-secondary);line-height:1.5;">
-          指定人物或主體靠左／靠右，另一側保留大面積乾淨深色背景，確保後續在 Step 3 放上繁中爆款標題時不被雜亂背景干擾。
+          透過 9 種爆款構圖留白策略指定主體位置，確保另一側保留大面積乾淨深色背景，後續在 Step 3 放上繁中爆款標題時不被雜亂背景干擾。
         </p>
       </div>
 
@@ -1840,7 +1851,7 @@
 
   <script>
     /* =========================================================================
-       1. 10 GEMINI DOMAINS & CURATED CREATOR PRESETS
+       1. 10 GEMINI DOMAINS & 9 VIRAL LAYOUT STRATEGIES
        ========================================================================= */
     const DOMAINS = [
       {
@@ -1965,11 +1976,62 @@
       }
     ];
 
-    const LAYOUT_STRATEGY_LABELS = {
-      'left-subject': '人物／主體靠左 ＋ 右側大面積留白（推薦）',
-      'right-subject': '人物／主體靠右 ＋ 左側大面積留白',
-      'split-vs': '左右強烈對比分割 (Before / After / VS)',
-      'center-hero': '中央主體震撼特寫 ＋ 上方標題留白'
+    // All 9 Viral Composition & Negative Space Strategies
+    const LAYOUT_STRATEGIES = {
+      'left-subject': {
+        label: '1. 人物／主體靠左 ＋ 右側大面積留白（推薦）',
+        guideBox: { nx: 0.50, ny: 0.12, nw: 0.45, nh: 0.72, text: '右側大面積標題留白區' },
+        zh: '位於畫面左側三分之一處（朝向右側），右側保留大面積乾淨深色漸層留白區域供壓上大字',
+        en: 'positioned on the left third of the 16:9 frame facing right, leaving clean empty dark negative space on the right side for bold typography'
+      },
+      'right-subject': {
+        label: '2. 人物／主體靠右 ＋ 左側大面積留白',
+        guideBox: { nx: 0.05, ny: 0.12, nw: 0.45, nh: 0.72, text: '左側大面積標題留白區' },
+        zh: '位於畫面右側三分之一處（水平朝向左側），左側保留大面積乾淨深色漸層留白區域供壓上大字',
+        en: 'positioned on the right third of the 16:9 frame facing left, leaving clean empty dark negative space on the left side for bold typography'
+      },
+      'split-vs': {
+        label: '3. 左右強烈對比分割 (Before / After / VS)',
+        guideBox: { nx: 0.53, ny: 0.12, nw: 0.42, nh: 0.72, text: '右側對比標題留白區' },
+        zh: '採用左右強烈對比分割構圖，中央有一道發光垂直分隔線與 VS 標誌，主體位於左側，右側為高反差對比情境與留白標題區',
+        en: 'in a dramatic split-screen before-and-after comparison with a glowing vertical divider line in the center, subject on the left and contrasting scene with clean title space on the right'
+      },
+      'center-hero': {
+        label: '4. 中央主體震撼特寫 ＋ 上方標題留白',
+        guideBox: { nx: 0.15, ny: 0.05, nw: 0.70, nh: 0.28, text: '上方大標題留白區' },
+        zh: '置中震撼特寫於畫面中下方，正上方保留乾淨橫向深色留白空間供放置滿版大標題',
+        en: 'centered as a dramatic close-up hero shot in the lower two-thirds of the frame, leaving clean dark atmospheric space at the top for headline text'
+      },
+      'top-title-bottom-duo': {
+        label: '5. 上方滿版大標題留白 ＋ 下方雙主角／物件並列',
+        guideBox: { nx: 0.08, ny: 0.05, nw: 0.84, nh: 0.30, text: '上方滿版橫幅標題留白區' },
+        zh: '上方三分之一保留完整乾淨橫向大標題留白區，下方左右兩側並列展示人物與核心主題物件形成視覺平衡',
+        en: 'positioned in the lower half alongside a second hero object for balanced dual-subject framing, leaving the entire top third clean and dark for a full-width headline banner'
+      },
+      'diagonal-slash': {
+        label: '6. 對角線動態斜切分割（左下主體 ＋ 右上斜角留白）',
+        guideBox: { nx: 0.46, ny: 0.08, nw: 0.49, nh: 0.56, text: '右上對角斜切留白區' },
+        zh: '採用動感對角線斜切構圖，畫面中央有一道發光斜線，主體聚焦於左下三角區，右上三角區保留乾淨斜角標題留白區',
+        en: 'arranged in a dynamic diagonal slash composition with a glowing diagonal energy beam, subject anchored in the lower-left triangle and clean dark negative space in the upper-right triangle'
+      },
+      'triple-step': {
+        label: '7. 三格進化／步驟並列（左→中進化 ＋ 右側結論留白）',
+        guideBox: { nx: 0.65, ny: 0.10, nw: 0.31, nh: 0.74, text: '右側結論大字留白區' },
+        zh: '畫面分為三段式遞進結構（左至中呈現進化過程與發光箭頭引導），右側三分之一保留乾淨深色結論標題留白區',
+        en: 'structured in a 3-column progression layout with glowing directional flow from left to center, reserving the right third as clean dark negative space for the final verdict headline'
+      },
+      'l-frame-focus': {
+        label: '8. L 型包圍留白（左下角人物特寫 ＋ 右上大面積標題區）',
+        guideBox: { nx: 0.38, ny: 0.08, nw: 0.57, nh: 0.62, text: '右上超大 L 型標題留白區' },
+        zh: '採用 L 型包圍留白構圖，人物特寫緊湊配置於左下角三分之一區域，釋放出右上與正上方高達 65% 的超大面積乾淨標題留白區',
+        en: 'composed in an L-frame negative space layout with the creator tightly framed in the bottom-left corner, opening up a massive 65% clean dark space across the top and right for multi-line headlines'
+      },
+      'closeup-side-badge': {
+        label: '9. 超近距離半臉特寫（貼齊左緣 ＋ 右側極大字留白）',
+        guideBox: { nx: 0.44, ny: 0.10, nw: 0.51, nh: 0.75, text: '右側極大字衝擊留白區' },
+        zh: '人物採用極具視覺壓迫感的超近距離特寫貼齊畫面左邊緣，右側保留超過一半以上的高對比乾淨深色背景供放置超大字號標題',
+        en: 'framed as an intense extreme close-up portrait cropped along the left edge of the frame, leaving over 55% clean high-contrast dark background on the right for giant typography'
+      }
     };
 
     const I2I_POSE_MAP = {
@@ -2076,7 +2138,7 @@
       activeStep: 2,
       step2Tab: 'i2i',
       codePanelMode: 'prompt',
-      promptTextMode: 'i2i',
+      promptTextMode: 'with-text',
       squintMode: false,
       showSafeZone: true,
       phoneLightTheme: false,
@@ -2177,7 +2239,6 @@
       return getCurrentDomain().bgPalette;
     }
 
-    // Restored Original "小人" (Expressive Creator Character with Rim Light & Pointing Hand)
     function createCreatorPortraitCutout() {
       const c = document.createElement('canvas');
       c.width = 560;
@@ -2185,7 +2246,6 @@
       const g = c.getContext('2d');
       g.clearRect(0, 0, c.width, c.height);
 
-      // Jacket / Shoulders
       const jacketGrad = g.createLinearGradient(120, 400, 440, 680);
       jacketGrad.addColorStop(0, '#334155');
       jacketGrad.addColorStop(1, '#0f172a');
@@ -2198,7 +2258,6 @@
       g.closePath();
       g.fill();
 
-      // Inner Shirt
       g.fillStyle = '#e2e8f0';
       g.beginPath();
       g.moveTo(215, 430);
@@ -2207,11 +2266,9 @@
       g.closePath();
       g.fill();
 
-      // Neck
       g.fillStyle = '#e0a986';
       g.fillRect(245, 365, 70, 80);
 
-      // Head
       const skinGrad = g.createRadialGradient(265, 240, 20, 280, 260, 145);
       skinGrad.addColorStop(0, '#fcd5b5');
       skinGrad.addColorStop(1, '#d99b72');
@@ -2220,7 +2277,6 @@
       g.ellipse(280, 255, 102, 126, 0, 0, Math.PI * 2);
       g.fill();
 
-      // Hair
       g.fillStyle = '#18181b';
       g.beginPath();
       g.moveTo(176, 245);
@@ -2230,14 +2286,12 @@
       g.quadraticCurveTo(195, 168, 176, 245);
       g.fill();
 
-      // Raised Expressive Eyebrows
       g.strokeStyle = '#18181b';
       g.lineWidth = 9;
       g.lineCap = 'round';
       g.beginPath(); g.moveTo(212, 202); g.quadraticCurveTo(238, 186, 262, 200); g.stroke();
       g.beginPath(); g.moveTo(300, 200); g.quadraticCurveTo(324, 186, 350, 202); g.stroke();
 
-      // Wide Surprised Eyes
       g.fillStyle = '#ffffff';
       g.beginPath(); g.arc(238, 234, 20, 0, Math.PI * 2); g.fill();
       g.beginPath(); g.arc(324, 234, 20, 0, Math.PI * 2); g.fill();
@@ -2250,7 +2304,6 @@
       g.beginPath(); g.arc(244, 230, 3.5, 0, Math.PI * 2); g.fill();
       g.beginPath(); g.arc(330, 230, 3.5, 0, Math.PI * 2); g.fill();
 
-      // Excited Open Smile
       g.fillStyle = '#7f1d1d';
       g.beginPath();
       g.ellipse(282, 315, 34, 24, 0, 0, Math.PI * 2);
@@ -2258,7 +2311,6 @@
       g.fillStyle = '#ffffff';
       g.fillRect(256, 296, 52, 10);
 
-      // Pointing Hand (Points toward the negative space title zone)
       g.fillStyle = '#f3be9b';
       g.beginPath();
       g.arc(445, 515, 34, 0, Math.PI * 2);
@@ -2283,11 +2335,27 @@
       g.fillStyle = bgGrad;
       g.fillRect(0, 0, w, h);
 
-      // Subject focus spotlight dynamically follows layoutStrategy!
-      const focusX = state.layoutStrategy === 'right-subject'
-        ? w * 0.73
-        : (state.layoutStrategy === 'center-hero' ? w * 0.5 : w * 0.27);
-      const focusY = state.layoutStrategy === 'center-hero' ? h * 0.62 : h * 0.5;
+      // Subject focus spotlight dynamically follows all 9 layout strategies
+      let focusX = w * 0.27;
+      let focusY = h * 0.50;
+      if (state.layoutStrategy === 'right-subject') {
+        focusX = w * 0.73;
+      } else if (state.layoutStrategy === 'center-hero') {
+        focusX = w * 0.50;
+        focusY = h * 0.65;
+      } else if (state.layoutStrategy === 'top-title-bottom-duo') {
+        focusX = w * 0.30;
+        focusY = h * 0.70;
+      } else if (state.layoutStrategy === 'diagonal-slash' || state.layoutStrategy === 'l-frame-focus') {
+        focusX = w * 0.24;
+        focusY = h * 0.68;
+      } else if (state.layoutStrategy === 'triple-step') {
+        focusX = w * 0.20;
+        focusY = h * 0.55;
+      } else if (state.layoutStrategy === 'closeup-side-badge') {
+        focusX = w * 0.18;
+        focusY = h * 0.52;
+      }
 
       const glow = g.createRadialGradient(focusX, focusY, 20, focusX, focusY, w * 0.48);
       glow.addColorStop(0, hexToRgba(palette[2], 0.60));
@@ -2296,7 +2364,7 @@
       g.fillStyle = glow;
       g.fillRect(0, 0, w, h);
 
-      // Split VS Dramatic Comparison Mode
+      // Strategy-specific architectural dividers & visual cues
       if (state.layoutStrategy === 'split-vs') {
         const rightGrad = g.createLinearGradient(w * 0.5, 0, w, h);
         rightGrad.addColorStop(0, 'rgba(127, 29, 29, 0.55)');
@@ -2304,7 +2372,6 @@
         g.fillStyle = rightGrad;
         g.fillRect(w * 0.5, 0, w * 0.5, h);
 
-        // Glowing central divider line
         g.save();
         g.shadowColor = '#38bdf8';
         g.shadowBlur = 18;
@@ -2312,7 +2379,6 @@
         g.lineWidth = 5;
         g.beginPath(); g.moveTo(w * 0.5, 0); g.lineTo(w * 0.5, h); g.stroke();
 
-        // Central VS Circle Emblem
         g.fillStyle = '#dc2626';
         g.beginPath(); g.arc(w * 0.5, h * 0.5, 34, 0, Math.PI * 2); g.fill();
         g.lineWidth = 3;
@@ -2323,6 +2389,62 @@
         g.textAlign = 'center';
         g.textBaseline = 'middle';
         g.fillText('VS', w * 0.5, h * 0.5 + 1);
+        g.restore();
+      } else if (state.layoutStrategy === 'diagonal-slash') {
+        g.save();
+        g.fillStyle = 'rgba(5, 8, 17, 0.65)';
+        g.beginPath();
+        g.moveTo(w * 0.35, 0);
+        g.lineTo(w, 0);
+        g.lineTo(w, h);
+        g.lineTo(w * 0.65, h);
+        g.closePath();
+        g.fill();
+
+        g.shadowColor = '#38bdf8';
+        g.shadowBlur = 20;
+        g.strokeStyle = '#38bdf8';
+        g.lineWidth = 5;
+        g.beginPath();
+        g.moveTo(w * 0.35, 0);
+        g.lineTo(w * 0.65, h);
+        g.stroke();
+        g.restore();
+      } else if (state.layoutStrategy === 'triple-step') {
+        g.save();
+        g.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        g.lineWidth = 3;
+        g.setLineDash([10, 8]);
+        g.beginPath(); g.moveTo(w * 0.33, 0); g.lineTo(w * 0.33, h); g.stroke();
+        g.beginPath(); g.moveTo(w * 0.64, 0); g.lineTo(w * 0.64, h); g.stroke();
+        g.setLineDash([]);
+
+        // Step 2 center glowing placeholder card
+        g.fillStyle = 'rgba(30, 58, 95, 0.45)';
+        g.strokeStyle = '#38bdf8';
+        g.lineWidth = 2;
+        g.beginPath();
+        g.roundRect(w * 0.37, h * 0.28, w * 0.23, h * 0.46, 14);
+        g.fill();
+        g.stroke();
+        g.fillStyle = '#7dd3fc';
+        g.font = '800 20px "Noto Sans TC", sans-serif';
+        g.textAlign = 'center';
+        g.fillText('⚡ 核心對比物件', w * 0.485, h * 0.51);
+        g.restore();
+      } else if (state.layoutStrategy === 'top-title-bottom-duo') {
+        g.save();
+        g.fillStyle = 'rgba(30, 58, 95, 0.42)';
+        g.strokeStyle = '#38bdf8';
+        g.lineWidth = 2;
+        g.beginPath();
+        g.roundRect(w * 0.56, h * 0.45, w * 0.34, h * 0.44, 16);
+        g.fill();
+        g.stroke();
+        g.fillStyle = '#7dd3fc';
+        g.font = '800 22px "Noto Sans TC", sans-serif';
+        g.textAlign = 'center';
+        g.fillText('📱 主題物件／對比畫面區', w * 0.73, h * 0.67);
         g.restore();
       }
 
@@ -2355,21 +2477,21 @@
         }
       }
 
-      // Negative Space Darkening Vignette dynamically placed on the title side!
+      // Negative Space Darkening Vignette dynamically placed on the title side
       if (state.layoutStrategy === 'right-subject') {
         const vigLeft = g.createLinearGradient(w * 0.60, 0, 0, 0);
         vigLeft.addColorStop(0, 'rgba(5, 8, 17, 0)');
         vigLeft.addColorStop(1, 'rgba(5, 8, 17, 0.76)');
         g.fillStyle = vigLeft;
         g.fillRect(0, 0, w, h);
-      } else if (state.layoutStrategy === 'center-hero') {
-        const vigTop = g.createLinearGradient(0, h * 0.45, 0, 0);
+      } else if (state.layoutStrategy === 'center-hero' || state.layoutStrategy === 'top-title-bottom-duo') {
+        const vigTop = g.createLinearGradient(0, h * 0.48, 0, 0);
         vigTop.addColorStop(0, 'rgba(5, 8, 17, 0)');
-        vigTop.addColorStop(1, 'rgba(5, 8, 17, 0.78)');
+        vigTop.addColorStop(1, 'rgba(5, 8, 17, 0.82)');
         g.fillStyle = vigTop;
         g.fillRect(0, 0, w, h);
       } else {
-        const vigRight = g.createLinearGradient(w * 0.40, 0, w, 0);
+        const vigRight = g.createLinearGradient(w * 0.36, 0, w, 0);
         vigRight.addColorStop(0, 'rgba(5, 8, 17, 0)');
         vigRight.addColorStop(1, 'rgba(5, 8, 17, 0.76)');
         g.fillStyle = vigRight;
@@ -2466,12 +2588,11 @@
     }
 
     /* =========================================================================
-       4. LAYOUT STRATEGY BIDIRECTIONAL SYNC ("爆款構圖留白策略" <-> RIGHT CANVAS)
+       4. LAYOUT STRATEGY BIDIRECTIONAL SYNC (ALL 9 STRATEGIES <-> RIGHT CANVAS)
        ========================================================================= */
     function onLayoutStrategyChange(newStrategy) {
       state.layoutStrategy = newStrategy;
 
-      // Keep both dropdowns (Step 2 + Right Canvas Top Strip) 100% synchronized
       const leftSel = document.getElementById('layoutSelect');
       const rightSel = document.getElementById('canvasLayoutSyncSelect');
       if (leftSel) leftSel.value = newStrategy;
@@ -2484,33 +2605,76 @@
 
       if (subj) subj.visible = true;
 
-      if (newStrategy === 'left-subject') {
-        // 小人靠左，指向右側大面積留白標題區
-        if (subj) { subj.x = 0.27; subj.y = 0.55; subj.w = 0.42; subj.h = 0.90; subj.flipX = false; }
-        if (mainTitle) { mainTitle.x = 0.71; mainTitle.y = 0.42; mainTitle.fontScale = 0.086; mainTitle.angle = -3; }
-        if (subBanner) { subBanner.x = 0.71; subBanner.y = 0.74; subBanner.angle = -3; }
-        if (arrow) { arrow.visible = true; arrow.x = 0.48; arrow.y = 0.25; arrow.flipX = false; arrow.angle = -8; }
-      } else if (newStrategy === 'right-subject') {
-        // 小人靠右並水平翻轉朝左，指向左側大面積留白標題區
-        if (subj) { subj.x = 0.73; subj.y = 0.55; subj.w = 0.42; subj.h = 0.90; subj.flipX = true; }
-        if (mainTitle) { mainTitle.x = 0.29; mainTitle.y = 0.42; mainTitle.fontScale = 0.086; mainTitle.angle = 3; }
-        if (subBanner) { subBanner.x = 0.29; subBanner.y = 0.74; subBanner.angle = 3; }
-        if (arrow) { arrow.visible = true; arrow.x = 0.52; arrow.y = 0.25; arrow.flipX = true; arrow.angle = 8; }
-      } else if (newStrategy === 'split-vs') {
-        // 左右強烈對比分割 (Before / After / VS)
-        if (subj) { subj.x = 0.25; subj.y = 0.56; subj.w = 0.38; subj.h = 0.86; subj.flipX = false; }
-        if (mainTitle) { mainTitle.x = 0.74; mainTitle.y = 0.38; mainTitle.fontScale = 0.078; mainTitle.angle = -2; }
-        if (subBanner) { subBanner.x = 0.74; subBanner.y = 0.70; subBanner.angle = -2; }
-        if (arrow) { arrow.visible = false; }
-      } else if (newStrategy === 'center-hero') {
-        // 中央主體震撼特寫 ＋ 上方標題留白
-        if (subj) { subj.x = 0.50; subj.y = 0.67; subj.w = 0.44; subj.h = 0.76; subj.flipX = false; }
-        if (mainTitle) { mainTitle.x = 0.50; mainTitle.y = 0.19; mainTitle.fontScale = 0.080; mainTitle.angle = 0; }
-        if (subBanner) { subBanner.x = 0.50; subBanner.y = 0.89; subBanner.angle = 0; }
-        if (arrow) { arrow.visible = false; }
+      switch (newStrategy) {
+        case 'left-subject':
+          if (subj) { subj.x = 0.27; subj.y = 0.55; subj.w = 0.42; subj.h = 0.90; subj.flipX = false; }
+          if (mainTitle) { mainTitle.x = 0.71; mainTitle.y = 0.42; mainTitle.fontScale = 0.086; mainTitle.angle = -3; }
+          if (subBanner) { subBanner.x = 0.71; subBanner.y = 0.74; subBanner.angle = -3; }
+          if (arrow) { arrow.visible = true; arrow.x = 0.48; arrow.y = 0.25; arrow.flipX = false; arrow.angle = -8; }
+          break;
+
+        case 'right-subject':
+          if (subj) { subj.x = 0.73; subj.y = 0.55; subj.w = 0.42; subj.h = 0.90; subj.flipX = true; }
+          if (mainTitle) { mainTitle.x = 0.29; mainTitle.y = 0.42; mainTitle.fontScale = 0.086; mainTitle.angle = 3; }
+          if (subBanner) { subBanner.x = 0.29; subBanner.y = 0.74; subBanner.angle = 3; }
+          if (arrow) { arrow.visible = true; arrow.x = 0.52; arrow.y = 0.25; arrow.flipX = true; arrow.angle = 8; }
+          break;
+
+        case 'split-vs':
+          if (subj) { subj.x = 0.25; subj.y = 0.56; subj.w = 0.38; subj.h = 0.86; subj.flipX = false; }
+          if (mainTitle) { mainTitle.x = 0.74; mainTitle.y = 0.38; mainTitle.fontScale = 0.078; mainTitle.angle = -2; }
+          if (subBanner) { subBanner.x = 0.74; subBanner.y = 0.70; subBanner.angle = -2; }
+          if (arrow) { arrow.visible = false; }
+          break;
+
+        case 'center-hero':
+          if (subj) { subj.x = 0.50; subj.y = 0.67; subj.w = 0.44; subj.h = 0.76; subj.flipX = false; }
+          if (mainTitle) { mainTitle.x = 0.50; mainTitle.y = 0.19; mainTitle.fontScale = 0.080; mainTitle.angle = 0; }
+          if (subBanner) { subBanner.x = 0.50; subBanner.y = 0.89; subBanner.angle = 0; }
+          if (arrow) { arrow.visible = false; }
+          break;
+
+        case 'top-title-bottom-duo':
+          // 5. 上方滿版大標題留白 ＋ 下方雙主角／物件並列
+          if (subj) { subj.x = 0.28; subj.y = 0.68; subj.w = 0.36; subj.h = 0.68; subj.flipX = false; }
+          if (mainTitle) { mainTitle.x = 0.50; mainTitle.y = 0.20; mainTitle.fontScale = 0.084; mainTitle.angle = 0; }
+          if (subBanner) { subBanner.x = 0.73; subBanner.y = 0.85; subBanner.angle = 0; }
+          if (arrow) { arrow.visible = true; arrow.x = 0.50; arrow.y = 0.64; arrow.flipX = false; arrow.angle = 0; }
+          break;
+
+        case 'diagonal-slash':
+          // 6. 對角線動態斜切分割（左下主體 ＋ 右上斜角留白）
+          if (subj) { subj.x = 0.24; subj.y = 0.62; subj.w = 0.40; subj.h = 0.84; subj.flipX = false; }
+          if (mainTitle) { mainTitle.x = 0.72; mainTitle.y = 0.34; mainTitle.fontScale = 0.082; mainTitle.angle = -7; }
+          if (subBanner) { subBanner.x = 0.75; subBanner.y = 0.65; subBanner.angle = -7; }
+          if (arrow) { arrow.visible = true; arrow.x = 0.47; arrow.y = 0.22; arrow.flipX = false; arrow.angle = -14; }
+          break;
+
+        case 'triple-step':
+          // 7. 三格進化／步驟並列（左→中進化 ＋ 右側結論留白）
+          if (subj) { subj.x = 0.18; subj.y = 0.58; subj.w = 0.30; subj.h = 0.82; subj.flipX = false; }
+          if (mainTitle) { mainTitle.x = 0.80; mainTitle.y = 0.40; mainTitle.fontScale = 0.068; mainTitle.angle = -2; }
+          if (subBanner) { subBanner.x = 0.80; subBanner.y = 0.70; subBanner.angle = -2; }
+          if (arrow) { arrow.visible = true; arrow.x = 0.33; arrow.y = 0.50; arrow.flipX = false; arrow.angle = 0; }
+          break;
+
+        case 'l-frame-focus':
+          // 8. L 型包圍留白（左下角人物特寫 ＋ 右上大面積標題區）
+          if (subj) { subj.x = 0.20; subj.y = 0.68; subj.w = 0.34; subj.h = 0.70; subj.flipX = false; }
+          if (mainTitle) { mainTitle.x = 0.66; mainTitle.y = 0.35; mainTitle.fontScale = 0.094; mainTitle.angle = -2; }
+          if (subBanner) { subBanner.x = 0.66; subBanner.y = 0.68; subBanner.angle = -2; }
+          if (arrow) { arrow.visible = true; arrow.x = 0.37; arrow.y = 0.35; arrow.flipX = false; arrow.angle = -12; }
+          break;
+
+        case 'closeup-side-badge':
+          // 9. 超近距離半臉特寫（貼齊左緣 ＋ 右側極大字留白）
+          if (subj) { subj.x = 0.16; subj.y = 0.56; subj.w = 0.52; subj.h = 1.08; subj.flipX = false; }
+          if (mainTitle) { mainTitle.x = 0.69; mainTitle.y = 0.40; mainTitle.fontScale = 0.098; mainTitle.angle = -3; }
+          if (subBanner) { subBanner.x = 0.69; subBanner.y = 0.74; subBanner.angle = -3; }
+          if (arrow) { arrow.visible = false; }
+          break;
       }
 
-      // Regenerate background lighting & negative space vignette to match the chosen strategy
       const { W, H } = getLogicalSize();
       const newBg = createProceduralBackground(getActivePalette(), state.visualStyle, W, H);
       imageCache.set('layer_bg', { canvas: newBg, originalCanvas: cloneCanvas(newBg) });
@@ -2519,7 +2683,8 @@
       pushHistory();
       renderAll();
       syncCodeAndPrompts();
-      showToast(`📐 已同步構圖策略：「${LAYOUT_STRATEGY_LABELS[newStrategy]}」`);
+      const info = LAYOUT_STRATEGIES[newStrategy];
+      showToast(`📐 已同步構圖：「${info ? info.label : newStrategy}」`);
     }
 
     function restoreDefaultCharacter() {
@@ -2715,7 +2880,7 @@
       setPromptTextMode('i2i');
       pushHistory();
       renderAll();
-      showToast('✨ 已套用戲劇場景背景與 Rim Light 邊緣輪廓發光（亦可複製下方指令貼入 Gemini 對話框）！');
+      showToast('✨ 已套用戲劇場景背景與 Rim Light 邊緣輪廓發光！');
     }
 
     function onRimPresetChange() {
@@ -3031,7 +3196,6 @@
 
     function drawSafeZoneOverlay(g, W, H) {
       g.save();
-      // Rule of thirds grid
       g.strokeStyle = 'rgba(255, 255, 255, 0.14)';
       g.lineWidth = 1.5;
       g.setLineDash([6, 6]);
@@ -3040,28 +3204,21 @@
         g.beginPath(); g.moveTo(0, (H * i) / 3); g.lineTo(W, (H * i) / 3); g.stroke();
       }
 
-      // Visual Negative-Space Guide Box synced with "爆款構圖留白策略"
-      let nx = W * 0.50, ny = H * 0.12, nw = W * 0.45, nh = H * 0.72, nLabel = '右側大面積標題留白區';
-      if (state.layoutStrategy === 'right-subject') {
-        nx = W * 0.05; ny = H * 0.12; nw = W * 0.45; nh = H * 0.72; nLabel = '左側大面積標題留白區';
-      } else if (state.layoutStrategy === 'split-vs') {
-        nx = W * 0.53; ny = H * 0.12; nw = W * 0.42; nh = H * 0.72; nLabel = '右側對比標題留白區';
-      } else if (state.layoutStrategy === 'center-hero') {
-        nx = W * 0.15; ny = H * 0.06; nw = W * 0.70; nh = H * 0.26; nLabel = '上方大標題留白區';
-      }
+      const stratCfg = LAYOUT_STRATEGIES[state.layoutStrategy] || LAYOUT_STRATEGIES['left-subject'];
+      const gb = stratCfg.guideBox;
+      const nx = W * gb.nx, ny = H * gb.ny, nw = W * gb.nw, nh = H * gb.nh;
 
-      g.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      g.strokeStyle = 'rgba(56, 189, 248, 0.38)';
       g.lineWidth = 2;
       g.strokeRect(nx, ny, nw, nh);
       g.setLineDash([]);
 
-      g.fillStyle = 'rgba(56, 189, 248, 0.75)';
+      g.fillStyle = 'rgba(56, 189, 248, 0.85)';
       g.font = '700 13px "Noto Sans TC", sans-serif';
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      g.fillText(`📐 ${nLabel}`, nx + 10, ny + 8);
+      g.fillText(`📐 ${gb.text}`, nx + 10, ny + 8);
 
-      // Bottom-right 12:34 Duration Mask Preview
       const badgeW = 112;
       const badgeH = 42;
       const bx = W - badgeW - 22;
@@ -3156,7 +3313,7 @@
       const domain = getCurrentDomain();
       const topic = document.getElementById('customTopicInput').value.trim() || state.subTopic;
       const ratio = state.aspectRatio;
-      const layoutLabel = LAYOUT_STRATEGY_LABELS[state.layoutStrategy] || LAYOUT_STRATEGY_LABELS['left-subject'];
+      const stratObj = LAYOUT_STRATEGIES[state.layoutStrategy] || LAYOUT_STRATEGIES['left-subject'];
 
       const poseObj = I2I_POSE_MAP[state.i2iPose] || I2I_POSE_MAP['selfie-pointing'];
       const rimObj = RIM_LIGHT_PRESETS[state.rimPreset] || RIM_LIGHT_PRESETS['cyan-cinematic'];
@@ -3166,20 +3323,6 @@
       const colorEn = lightObj ? lightObj.en : domain.promptEn;
       const colorZh = lightObj ? `${lightObj.zh}，搭配${domain.promptZh}` : domain.promptZh;
 
-      let layoutPosZh = '位於畫面左側三分之一處，右側保留大面積乾淨深色漸層留白區域';
-      let layoutPosEn = 'positioned on the left third of the 16:9 frame, leaving clean empty dark negative space on the right side';
-
-      if (state.layoutStrategy === 'right-subject') {
-        layoutPosZh = '位於畫面右側三分之一處（朝向畫面左側），左側保留大面積乾淨深色漸層留白區域';
-        layoutPosEn = 'positioned on the right third of the 16:9 frame facing left, leaving clean empty dark negative space on the left side';
-      } else if (state.layoutStrategy === 'split-vs') {
-        layoutPosZh = '採用左右強烈對比分割構圖，中央有一道發光垂直分隔線，主體位於左側，右側為高反差對比情境與留白標題區';
-        layoutPosEn = 'in a dramatic split-screen before-and-after comparison with a glowing vertical divider line in the center, subject on the left and contrasting scene with clean title space on the right';
-      } else if (state.layoutStrategy === 'center-hero') {
-        layoutPosZh = '置中震撼特寫於畫面中下方，正上方保留乾淨深色留白空間供放置大標題';
-        layoutPosEn = 'centered as a dramatic close-up hero shot in the lower two-thirds of the frame, leaving clean dark atmospheric space at the top for headline text';
-      }
-
       const visibleTextLayers = state.layers
         .filter(l => l.type === 'text' && l.visible && (l.text || '').trim().length > 0)
         .sort((a, b) => a.y - b.y);
@@ -3188,23 +3331,23 @@
 
       if (state.promptTextMode === 'i2i') {
         if (summaryEl) {
-          summaryEl.textContent = `✅ 已即時同步：【${layoutLabel}】｜圖生圖合成（${poseObj.zh} ＋ ${rimObj.zh}）。`;
+          summaryEl.textContent = `✅ 已即時同步：【${stratObj.label}】｜圖生圖合成（${poseObj.zh} ＋ ${rimObj.zh}）。`;
         }
 
         const zhPrompt =
-`請根據我上傳的這張照片（${poseObj.zh}），套用構圖策略「${layoutLabel}」，為 YouTube 影片主題「${topic}」（領域：${domain.name.replace(/^[^\s]+\s/, '')}）進行「圖生圖」封面合成，輸出為 ${ratio} 橫向高畫質畫面：
-1. 保留主體特徵與構圖留白：完整保留上傳照片中人物的五官神韻、誇張表情／手勢動作（或產品實拍細節），將主體配置${layoutPosZh}。
+`請根據我上傳的這張照片（${poseObj.zh}），套用爆款構圖留白策略「${stratObj.label}」，為 YouTube 影片主題「${topic}」（領域：${domain.name.replace(/^[^\s]+\s/, '')}）進行「圖生圖」封面合成，輸出為 ${ratio} 橫向高畫質畫面：
+1. 保留主體特徵與構圖留白：完整保留上傳照片中人物的五官神韻、誇張表情／手勢動作（或產品實拍細節），將主體配置${stratObj.zh}。
 2. 背景替換為戲劇化場景：移除原本雜亂背景，替換為「${styleObj.zh}」（${colorZh}），並加入與主題「${topic}」相關的視覺物件元素。
 3. 輪廓發光與電影感打光：為人物與主體邊緣補上強烈的「${rimObj.zh}」，調整膚色與光影色溫，讓真人與主題物件自然融合在同一張 ${ratio} 畫面中，高對比、高飽和度，畫面中不要出現任何文字或浮水印。`;
 
         const enPrompt =
-`Image-to-image YouTube thumbnail synthesis (${ratio} widescreen) for the topic "${topic}": Keep the exact person's face, exaggerated expression/gesture, or product details from ${poseObj.en}, ${layoutPosEn}. Replace the original background with a dramatic ${styleObj.en} (${colorEn}) featuring subtle topic-related elements. Add strong ${rimObj.en} so the real person and subject objects blend naturally and seamlessly into a single cohesive ${ratio} cinematic frame. High contrast, vivid colors, no embedded text, no watermarks.`;
+`Image-to-image YouTube thumbnail synthesis (${ratio} widescreen) for the topic "${topic}": Keep the exact person's face, exaggerated expression/gesture, or product details from ${poseObj.en}, ${stratObj.en}. Replace the original background with a dramatic ${styleObj.en} (${colorEn}) featuring subtle topic-related elements. Add strong ${rimObj.en} so the real person and subject objects blend naturally and seamlessly into a single cohesive ${ratio} cinematic frame. High contrast, vivid colors, no embedded text, no watermarks.`;
 
         return { enPrompt, zhPrompt, ratio };
       }
 
       if (summaryEl) {
-        summaryEl.textContent = `✅ 已即時同步：【${layoutLabel}】｜${state.promptTextMode === 'with-text' ? `同步全部 ${visibleTextLayers.length} 層文字、顏色與傾斜角度` : '純淨無字留白底圖'}。`;
+        summaryEl.textContent = `✅ 已即時同步：【${stratObj.label}】｜${state.promptTextMode === 'with-text' ? `同步全部 ${visibleTextLayers.length} 層文字、顏色與傾斜角度` : '純淨無字留白底圖'}。`;
       }
 
       let textRuleEn = 'no embedded text, no letters, no numbers, no watermarks, clean empty background space for typography.';
@@ -3231,13 +3374,14 @@
           return `Layer ${idx + 1}: "${cleanTxt}" in ${posEn}, ${colorEnDesc}, ${angleEnDesc}`;
         });
 
-        textRuleZh = `必須完整包含以下所有繁體中文文字圖層、指定顏色與傾斜角度：\n${zhLines.join('\n')}`;
-        textRuleEn = `Include ALL Traditional Chinese typography layers with exact text, colors, and tilt angles: ${enLines.join('; ')}.`;
+        const strictTextListZh = visibleTextLayers.map((l, idx) => `【文字${idx + 1}：${l.text.replace(/\n/g, ' ')}】`).join('、');
+        textRuleZh = `【重要：必須在圖片中直接畫出繁體中文文字！】請務必將以下文字（${strictTextListZh}）清楚渲染在畫面留白處，不得省略任何一個字或改成無字底圖：\n${zhLines.join('\n')}`;
+        textRuleEn = `CRITICAL: Render ALL of the following Traditional Chinese text directly on the image in the open space—do NOT leave the image text-free: ${enLines.join('; ')}.`;
       }
 
-      const enPrompt = `YouTube thumbnail, ${ratio} widescreen, hyper-engaging, domain: "${domain.name.replace(/^[^\s]+\s/, '')}", topic: "${topic}", expressive creator or hero object ${layoutPosEn}, ${styleObj.en}, ${colorEn}, ${rimObj.en}, high contrast, vivid colors, ${textRuleEn}`;
+      const enPrompt = `YouTube thumbnail, ${ratio} widescreen, hyper-engaging, domain: "${domain.name.replace(/^[^\s]+\s/, '')}", topic: "${topic}", expressive creator or hero object ${stratObj.en}, ${styleObj.en}, ${colorEn}, ${rimObj.en}, high contrast, vivid colors, ${textRuleEn}`;
 
-      const zhPrompt = `請生成一張 ${ratio} 比例的吸睛 YouTube 封面${state.promptTextMode === 'with-text' ? '完成圖' : '底圖'}，構圖策略為「${layoutLabel}」，領域為「${domain.name.replace(/^[^\s]+\s/, '')}」，主題為「${topic}」：\n1. 主體與構圖：主角或核心物件${layoutPosZh}。\n2. 視覺風格與打光：${styleObj.zh}；${colorZh}；補上${rimObj.zh}。\n3. 文字與排版規範：${textRuleZh}`;
+      const zhPrompt = `請生成一張 ${ratio} 比例的吸睛 YouTube 封面${state.promptTextMode === 'with-text' ? '完成圖' : '底圖'}，構圖策略為「${stratObj.label}」，領域為「${domain.name.replace(/^[^\s]+\s/, '')}」，主題為「${topic}」：\n1. 主體與構圖：主角或核心物件${stratObj.zh}。\n2. 視覺風格與打光：${styleObj.zh}；${colorZh}；補上${rimObj.zh}。\n3. 文字與排版規範：${textRuleZh}`;
 
       return { enPrompt, zhPrompt, ratio };
     }
@@ -3297,7 +3441,7 @@ ${zhPrompt}
 `// OpenAI ChatGPT (gpt-image-1) 圖生圖編輯合成 API 程式碼
 const formData = new FormData();
 formData.append("model", "gpt-image-1");
-formData.append("image[]", selfieOrProductFile); // 上傳個人照或產品實拍照
+formData.append("image[]", selfieOrProductFile);
 formData.append("prompt", "${escapedEn}");
 formData.append("size", "${openaiSize}");
 
@@ -3428,7 +3572,6 @@ console.log(result);`;
         bgLayer.visible = true;
       }
 
-      // Hide default placeholder "小人" when user imports a complete Gemini photo containing a real person
       const subj = state.layers.find(l => l.type === 'subject');
       if (subj && subj.name.includes('預設小人')) {
         subj.visible = false;
@@ -3439,10 +3582,24 @@ console.log(result);`;
       document.getElementById('bgBrightness').value = 100;
       document.getElementById('bgBlur').value = 0;
 
+      // Ensure main title and sub banner are visible and positioned cleanly in the open space
       const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
+      const subBanner = state.layers.find(l => l.id === 'layer_sub_banner');
       if (mainTitle) {
+        mainTitle.visible = true;
+        if (state.layoutStrategy === 'left-subject' || state.layoutStrategy === 'split-vs' || state.layoutStrategy === 'l-frame-focus' || state.layoutStrategy === 'closeup-side-badge') {
+          mainTitle.x = 0.72;
+          mainTitle.y = 0.42;
+        }
         state.selectedIds = [mainTitle.id];
         syncSidebarWithSelectedLayer();
+      }
+      if (subBanner) {
+        subBanner.visible = true;
+        if (state.layoutStrategy === 'left-subject' || state.layoutStrategy === 'split-vs' || state.layoutStrategy === 'l-frame-focus' || state.layoutStrategy === 'closeup-side-badge') {
+          subBanner.x = 0.72;
+          subBanner.y = 0.74;
+        }
       }
 
       pushHistory();
