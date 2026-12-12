@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YT 爆款封面工坊 Pro v4.5 — Gemini 圖生圖合成與全同步工作站</title>
+  <title>YT 爆款封面工坊 Pro v5.0 — 爆款構圖留白策略・圖生圖合成・全同步工作站</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -212,7 +212,7 @@
     /* Main 3-Column Workstation Grid */
     .workspace {
       display: grid;
-      grid-template-columns: 345px minmax(480px, 1fr) 295px;
+      grid-template-columns: 348px minmax(480px, 1fr) 295px;
       gap: 12px;
       padding: 12px;
       flex: 1;
@@ -344,6 +344,21 @@
 
     select:focus, input[type="text"]:focus, textarea.prompt-input:focus {
       border-color: var(--accent-cyan);
+    }
+
+    /* Highlighted Layout Strategy Box in Step 2 */
+    .layout-strategy-box {
+      background: rgba(14, 116, 144, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .layout-strategy-box label.field-label {
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .chip-grid {
@@ -522,11 +537,6 @@
       box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
     }
 
-    .action-btn.emerald {
-      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-      border-color: #34d399;
-    }
-
     .action-btn.secondary {
       background: #1e293b;
       border-color: #334155;
@@ -603,6 +613,35 @@
       gap: 8px;
       margin-bottom: 10px;
       flex-wrap: wrap;
+      background: #11192a;
+      border: 1px solid #243656;
+      padding: 7px 10px;
+      border-radius: 9px;
+    }
+
+    .layout-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(14, 116, 144, 0.25);
+      border: 1px solid #38bdf8;
+      color: #e0f2fe;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .layout-sync-badge select {
+      background: #0b1322;
+      border: 1px solid #38bdf8;
+      color: #7dd3fc;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 5px;
+      width: auto;
+      cursor: pointer;
     }
 
     .canvas-container {
@@ -1275,8 +1314,8 @@
     <div class="brand">
       <div class="brand-icon">YT</div>
       <div>
-        <div class="brand-title">YT 爆款封面工坊 Pro v4.5</div>
-        <div class="brand-sub">— 圖生圖合成・輪廓光打光・全參數同步</div>
+        <div class="brand-title">YT 爆款封面工坊 Pro v5.0</div>
+        <div class="brand-sub">— 爆款構圖留白策略・圖生圖合成・全同步</div>
       </div>
     </div>
 
@@ -1292,7 +1331,7 @@
       </div>
 
       <button class="tool-btn" id="btnSquint" onclick="toggleSquint()" title="灰階模糊模擬手機小圖明暗反差">👁️ 眯眼檢測</button>
-      <button class="tool-btn active-toggle" id="btnSafeZone" onclick="toggleSafeZone()" title="顯示三分法與右下角 12:34 時間標籤遮擋區">🛡️ 安全區</button>
+      <button class="tool-btn active-toggle" id="btnSafeZone" onclick="toggleSafeZone()" title="顯示三分法、標題留白區與右下角 12:34 時間標籤遮擋區">🛡️ 安全區</button>
       <button class="tool-btn guide-highlight" onclick="openWorkflowGuideModal()">📖 四大主流製作流程</button>
     </div>
 
@@ -1309,7 +1348,7 @@
     <aside class="panel left-panel" id="leftPanelScroll">
       <div class="step-nav-pills">
         <button class="step-nav-pill active" id="navPill1" onclick="scrollToStep(1)">1.領域主題</button>
-        <button class="step-nav-pill" id="navPill2" onclick="scrollToStep(2)">2.圖生圖合成</button>
+        <button class="step-nav-pill" id="navPill2" onclick="scrollToStep(2)">2.留白與合成</button>
         <button class="step-nav-pill" id="navPill3" onclick="scrollToStep(3)">3.多層文字</button>
         <button class="step-nav-pill" id="navPill4" onclick="scrollToStep(4)">4.測試匯出</button>
       </div>
@@ -1341,15 +1380,29 @@
         </div>
       </section>
 
-      <!-- STEP 2: IMAGE-TO-IMAGE SYNTHESIS & SCENE DESIGN -->
+      <!-- STEP 2: LAYOUT STRATEGY + IMAGE-TO-IMAGE SYNTHESIS -->
       <section class="step-card active-step" id="stepCard2">
         <div class="step-title-row" onclick="activateStep(2)">
           <div>
             <div class="step-badge">Step 2:</div>
-            <div class="step-name">📸 上傳個人照／素材進行「圖生圖」合成</div>
+            <div class="step-name">📐 爆款構圖留白策略 ＆ 圖生圖合成</div>
           </div>
         </div>
         <div class="step-body">
+          <!-- Always-Visible Core Control: 爆款構圖留白策略 (Bidirectionally synced with Right Canvas) -->
+          <div class="layout-strategy-box">
+            <label class="field-label">
+              <span>📐 爆款構圖留白策略（即時同步右方畫布）</span>
+              <button class="icon-mini-btn" style="color:#7dd3fc;font-weight:700;" onclick="restoreDefaultCharacter()" title="恢復預設小人示意角色">🧑 恢復小人</button>
+            </label>
+            <select id="layoutSelect" onchange="onLayoutStrategyChange(this.value)">
+              <option value="left-subject">人物／主體靠左 ＋ 右側大面積留白（推薦）</option>
+              <option value="right-subject">人物／主體靠右 ＋ 左側大面積留白</option>
+              <option value="split-vs">左右強烈對比分割 (Before / After / VS)</option>
+              <option value="center-hero">中央主體震撼特寫 ＋ 上方標題留白</option>
+            </select>
+          </div>
+
           <div class="sub-tabs">
             <button class="sub-tab-btn i2i-highlight active" id="tabI2I" onclick="switchStep2Tab('i2i')">📸 圖生圖自拍/產品合成</button>
             <button class="sub-tab-btn" id="tabGenBg" onclick="switchStep2Tab('bg')">🎛️ 戲劇場景與光影設定</button>
@@ -1357,22 +1410,22 @@
             <button class="sub-tab-btn" id="tabCodeJump" onclick="jumpToCodePanel()">&lt;/&gt; 複製同步指令</button>
           </div>
 
-          <!-- Sub-panel 1: Image-to-Image Selfie / Product Synthesis (User's Core Workflow) -->
+          <!-- Sub-panel 1: Image-to-Image Selfie / Product Synthesis -->
           <div id="paneI2I" style="display:flex;flex-direction:column;gap:8px;">
             <div class="i2i-drop-card">
               <div class="i2i-preview-row">
-                <div class="i2i-thumb" id="i2iRefThumb">🤳</div>
+                <div class="i2i-thumb" id="i2iRefThumb">🧑</div>
                 <div class="i2i-desc">
-                  <strong style="color:#e9d5ff;" id="i2iStatusTitle">上傳表情誇張自拍或產品實拍照</strong><br/>
-                  <span id="i2iStatusSub">自動替換為戲劇化場景、補上邊緣發光（Rim light）與電影感打光，自然融合 16:9 畫面。</span>
+                  <strong style="color:#e9d5ff;" id="i2iStatusTitle">目前使用：預設小人示意角色（已同步構圖）</strong><br/>
+                  <span id="i2iStatusSub">可上傳表情誇張自拍或產品實拍照替換小人，補上邊緣發光（Rim light）與電影感打光。</span>
                 </div>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                 <button class="action-btn purple-i2i" onclick="document.getElementById('i2iSelfieUploadInput').click()">
                   📤 上傳個人照／產品照
                 </button>
-                <button class="action-btn secondary" onclick="document.getElementById('geminiBgUploadInput').click()" title="若已在 Gemini 網頁版完成圖生圖合成，可直接匯入成品">
-                  🖼️ 匯入 Gemini 合成圖
+                <button class="action-btn secondary" onclick="restoreDefaultCharacter()" title="恢復原本的小人設計">
+                  🧑 恢復原「小人」設計
                 </button>
               </div>
             </div>
@@ -1391,7 +1444,7 @@
               <label class="field-label">電影感打光與輪廓發光（Rim Light）設定</label>
               <select id="rimLightingPresetSelect" onchange="onRimPresetChange()">
                 <option value="cyan-cinematic">電光青藍邊緣輪廓光 ＋ 深邃電影工作室打光</option>
-                <option value="amber-dramatic">暖金琥珀邊緣輪廓光 ＋ 高反差戲劇棚拍打光</option>
+                <option value="amber-dramatic">暖金琥珀邊緣輪廓光 ＋ 高反差商業棚拍打光</option>
                 <option value="teal-orange-film">好萊塢青橘雙色輪廓光 ＋ 淺景深電影感</option>
                 <option value="neon-magenta">賽博霓虹紫紅輪廓光 ＋ 強烈暗部對比</option>
               </select>
@@ -1399,21 +1452,12 @@
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
               <button class="action-btn" onclick="executeImageToImageSynthesis()">🪄 執行圖生圖背景合成</button>
-              <button class="action-btn secondary" onclick="activateI2IPromptAndCopy()">📋 複製圖生圖指令</button>
+              <button class="action-btn secondary" onclick="document.getElementById('geminiBgUploadInput').click()">🖼️ 匯入 Gemini 合成圖</button>
             </div>
           </div>
 
           <!-- Sub-panel 2: Dramatic Scene & Lighting Design Options -->
           <div id="paneBgGen" style="display:none;flex-direction:column;gap:7px;">
-            <div>
-              <label class="field-label">爆款構圖留白策略</label>
-              <select id="layoutSelect" onchange="onDesignOptionChange(true)">
-                <option value="left-subject">真人／產品靠左 ＋ 右側大面積留白（推薦）</option>
-                <option value="right-subject">真人／產品靠右 ＋ 左側大面積留白</option>
-                <option value="split-vs">左右強烈對比分割 (Before / After / VS)</option>
-                <option value="center-hero">中央主體震撼特寫 ＋ 上方標題留白</option>
-              </select>
-            </div>
             <div>
               <label class="field-label">戲劇化場景背景風格</label>
               <select id="styleSelect" onchange="onDesignOptionChange(true)">
@@ -1559,16 +1603,26 @@
     <!-- CENTER COLUMN: Interactive Canvas + Multi-turn Refinement + Dual Code/Prompt Panel -->
     <section class="center-col">
       <div class="canvas-stage-wrapper">
+        <!-- Synchronized Layout Strategy Status & Quick Controls right above Canvas -->
         <div class="canvas-quick-strip">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <button class="tool-btn" style="border-color:#c084fc;color:#e9d5ff;background:rgba(124,58,237,0.2);" onclick="document.getElementById('i2iSelfieUploadInput').click()">
-              🤳 上傳自拍／產品照（圖生圖合成）
-            </button>
-            <button class="tool-btn" style="border-color:#10b981;color:#6ee7b7;" onclick="document.getElementById('geminiBgUploadInput').click()">
-              🖼️ 匯入 Gemini 16:9 成品底圖
-            </button>
+          <div class="layout-sync-badge" title="與左側 Step 2「爆款構圖留白策略」雙向即時同步">
+            <span>📐 爆款構圖留白策略：</span>
+            <select id="canvasLayoutSyncSelect" onchange="onLayoutStrategyChange(this.value)">
+              <option value="left-subject">人物／主體靠左 ＋ 右側大面積留白（推薦）</option>
+              <option value="right-subject">人物／主體靠右 ＋ 左側大面積留白</option>
+              <option value="split-vs">左右強烈對比分割 (Before / After / VS)</option>
+              <option value="center-hero">中央主體震撼特寫 ＋ 上方標題留白</option>
+            </select>
           </div>
-          <span id="canvasResolutionTag" style="font-size:11.5px;color:var(--accent-cyan);font-weight:700;">1280 × 720 px</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button class="tool-btn" style="padding:4px 8px;font-size:11px;border-color:#c084fc;color:#e9d5ff;" onclick="document.getElementById('i2iSelfieUploadInput').click()">
+              🤳 上傳照片替換小人
+            </button>
+            <button class="tool-btn" style="padding:4px 8px;font-size:11px;" onclick="restoreDefaultCharacter()">
+              🧑 恢復小人
+            </button>
+            <span id="canvasResolutionTag" style="font-size:11.5px;color:var(--accent-cyan);font-weight:700;">1280 × 720</span>
+          </div>
         </div>
 
         <div class="canvas-container" id="canvasContainer">
@@ -1589,7 +1643,7 @@
         </div>
 
         <div class="canvas-hint-bar">
-          <span>💡 圖生圖合成流程：① 上傳自拍/產品照 → ② 複製下方「📸 圖生圖合成指令」連同照片貼入 Gemini → ③ 貼回成品並壓上繁中大字！</span>
+          <span>💡 切換上方或左側「爆款構圖留白策略」時，小人位置／朝向、留白標題區與安全區標示會同步連動！</span>
         </div>
 
         <!-- Constant Gemini Multi-Turn Refinement Bar -->
@@ -1599,7 +1653,7 @@
             <button class="refine-pill" onclick="applyMultiTurnRefine('boost-rim')">✨ 加強人物輪廓光</button>
             <button class="refine-pill" onclick="applyMultiTurnRefine('blur-bg')">🌫️ 背景虛化加深</button>
             <button class="refine-pill" onclick="applyMultiTurnRefine('teal-orange')">🎬 藍橘電影感打光</button>
-            <button class="refine-pill" onclick="applyMultiTurnRefine('clear-right')">🧹 壓暗右側留白區</button>
+            <button class="refine-pill" onclick="applyMultiTurnRefine('clear-right')">🧹 壓暗留白標題區</button>
           </div>
           <div class="refine-input-row">
             <input type="text" id="refinePromptInput" placeholder="輸入自然語言微調指令（例如：補上人物邊緣發光 Rim light 與電影感打光，讓真人與手機自然融合）..." onkeydown="if(event.key==='Enter') applyMultiTurnRefine('custom')" />
@@ -1629,7 +1683,7 @@
 
         <div class="sync-status-strip">
           <span id="syncSummaryText">
-            ✅ 已即時同步：【圖生圖合成模式】上傳個人照／產品實拍照 → 替換戲劇化場景 ＋ 邊緣發光 (Rim light) ＋ 電影感打光 ＋ 16:9 自然融合。
+            ✅ 已即時同步：【人物／主體靠左 ＋ 右側大面積留白】｜圖生圖合成模式 ＋ Rim Light 輪廓光 ＋ 16:9 融合。
           </span>
         </div>
 
@@ -1685,7 +1739,7 @@
       <div>
         <div class="panel-header">
           <span>🗂️ 圖層管理</span>
-          <span style="font-size:11px;color:var(--text-secondary);" id="layerCountBadge">4 層</span>
+          <span style="font-size:11px;color:var(--text-secondary);" id="layerCountBadge">5 層</span>
         </div>
         <div class="layer-list" id="layerListContainer"></div>
       </div>
@@ -1736,7 +1790,7 @@
           <button class="tool-btn" style="padding:4px 9px;font-size:11px;" onclick="closeWorkflowGuideModal(); document.getElementById('refinePromptInput').focus();">前往微調列</button>
         </div>
         <p style="font-size:11.5px;color:var(--text-secondary);line-height:1.5;">
-          透過連續指令微調初稿——例如「加強人物輪廓光」、「背景虛化加深」、「壓暗右側留白區以突顯文字」，3～5 輪即可調整出理想構圖。
+          透過連續指令微調初稿——例如「加強人物輪廓光」、「背景虛化加深」、「壓暗留白標題區」，3～5 輪即可調整出理想構圖。
         </p>
       </div>
 
@@ -1911,6 +1965,13 @@
       }
     ];
 
+    const LAYOUT_STRATEGY_LABELS = {
+      'left-subject': '人物／主體靠左 ＋ 右側大面積留白（推薦）',
+      'right-subject': '人物／主體靠右 ＋ 左側大面積留白',
+      'split-vs': '左右強烈對比分割 (Before / After / VS)',
+      'center-hero': '中央主體震撼特寫 ＋ 上方標題留白'
+    };
+
     const I2I_POSE_MAP = {
       'selfie-pointing': {
         zh: '上傳的這張「表情誇張自拍照」（驚訝睜大眼、手指指向標題區）',
@@ -2015,7 +2076,7 @@
       activeStep: 2,
       step2Tab: 'i2i',
       codePanelMode: 'prompt',
-      promptTextMode: 'i2i', // 'i2i' | 'with-text' | 'no-text'
+      promptTextMode: 'i2i',
       squintMode: false,
       showSafeZone: true,
       phoneLightTheme: false,
@@ -2071,7 +2132,7 @@
     let isComposingIME = false;
 
     /* =========================================================================
-       3. INITIALIZATION & CLEAN STUDIO SCENE
+       3. INITIALIZATION & RESTORED "小人" CHARACTER DESIGN
        ========================================================================= */
     function init() {
       populateDomainSelect();
@@ -2116,6 +2177,99 @@
       return getCurrentDomain().bgPalette;
     }
 
+    // Restored Original "小人" (Expressive Creator Character with Rim Light & Pointing Hand)
+    function createCreatorPortraitCutout() {
+      const c = document.createElement('canvas');
+      c.width = 560;
+      c.height = 680;
+      const g = c.getContext('2d');
+      g.clearRect(0, 0, c.width, c.height);
+
+      // Jacket / Shoulders
+      const jacketGrad = g.createLinearGradient(120, 400, 440, 680);
+      jacketGrad.addColorStop(0, '#334155');
+      jacketGrad.addColorStop(1, '#0f172a');
+      g.fillStyle = jacketGrad;
+      g.beginPath();
+      g.moveTo(60, 680);
+      g.quadraticCurveTo(85, 455, 215, 430);
+      g.lineTo(345, 430);
+      g.quadraticCurveTo(475, 455, 500, 680);
+      g.closePath();
+      g.fill();
+
+      // Inner Shirt
+      g.fillStyle = '#e2e8f0';
+      g.beginPath();
+      g.moveTo(215, 430);
+      g.lineTo(280, 560);
+      g.lineTo(345, 430);
+      g.closePath();
+      g.fill();
+
+      // Neck
+      g.fillStyle = '#e0a986';
+      g.fillRect(245, 365, 70, 80);
+
+      // Head
+      const skinGrad = g.createRadialGradient(265, 240, 20, 280, 260, 145);
+      skinGrad.addColorStop(0, '#fcd5b5');
+      skinGrad.addColorStop(1, '#d99b72');
+      g.fillStyle = skinGrad;
+      g.beginPath();
+      g.ellipse(280, 255, 102, 126, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Hair
+      g.fillStyle = '#18181b';
+      g.beginPath();
+      g.moveTo(176, 245);
+      g.quadraticCurveTo(170, 110, 285, 105);
+      g.quadraticCurveTo(395, 110, 384, 245);
+      g.quadraticCurveTo(372, 168, 285, 165);
+      g.quadraticCurveTo(195, 168, 176, 245);
+      g.fill();
+
+      // Raised Expressive Eyebrows
+      g.strokeStyle = '#18181b';
+      g.lineWidth = 9;
+      g.lineCap = 'round';
+      g.beginPath(); g.moveTo(212, 202); g.quadraticCurveTo(238, 186, 262, 200); g.stroke();
+      g.beginPath(); g.moveTo(300, 200); g.quadraticCurveTo(324, 186, 350, 202); g.stroke();
+
+      // Wide Surprised Eyes
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.arc(238, 234, 20, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(324, 234, 20, 0, Math.PI * 2); g.fill();
+
+      g.fillStyle = '#1e293b';
+      g.beginPath(); g.arc(241, 234, 10, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(327, 234, 10, 0, Math.PI * 2); g.fill();
+
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.arc(244, 230, 3.5, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(330, 230, 3.5, 0, Math.PI * 2); g.fill();
+
+      // Excited Open Smile
+      g.fillStyle = '#7f1d1d';
+      g.beginPath();
+      g.ellipse(282, 315, 34, 24, 0, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#ffffff';
+      g.fillRect(256, 296, 52, 10);
+
+      // Pointing Hand (Points toward the negative space title zone)
+      g.fillStyle = '#f3be9b';
+      g.beginPath();
+      g.arc(445, 515, 34, 0, Math.PI * 2);
+      g.fill();
+      g.beginPath();
+      g.roundRect(455, 455, 22, 65, 11);
+      g.fill();
+
+      return c;
+    }
+
     function createProceduralBackground(palette, styleKey, w = 1280, h = 720) {
       const c = document.createElement('canvas');
       c.width = w;
@@ -2129,22 +2283,50 @@
       g.fillStyle = bgGrad;
       g.fillRect(0, 0, w, h);
 
-      const focusX = state.layoutStrategy === 'right-subject' ? w * 0.72 : (state.layoutStrategy === 'center-hero' ? w * 0.5 : w * 0.28);
-      const glow = g.createRadialGradient(focusX, h * 0.48, 20, focusX, h * 0.48, w * 0.48);
-      glow.addColorStop(0, hexToRgba(palette[2], 0.58));
+      // Subject focus spotlight dynamically follows layoutStrategy!
+      const focusX = state.layoutStrategy === 'right-subject'
+        ? w * 0.73
+        : (state.layoutStrategy === 'center-hero' ? w * 0.5 : w * 0.27);
+      const focusY = state.layoutStrategy === 'center-hero' ? h * 0.62 : h * 0.5;
+
+      const glow = g.createRadialGradient(focusX, focusY, 20, focusX, focusY, w * 0.48);
+      glow.addColorStop(0, hexToRgba(palette[2], 0.60));
       glow.addColorStop(0.5, hexToRgba(palette[2], 0.18));
       glow.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = glow;
       g.fillRect(0, 0, w, h);
 
+      // Split VS Dramatic Comparison Mode
       if (state.layoutStrategy === 'split-vs') {
-        g.fillStyle = hexToRgba(palette[2], 0.24);
+        const rightGrad = g.createLinearGradient(w * 0.5, 0, w, h);
+        rightGrad.addColorStop(0, 'rgba(127, 29, 29, 0.55)');
+        rightGrad.addColorStop(1, 'rgba(15, 23, 42, 0.85)');
+        g.fillStyle = rightGrad;
         g.fillRect(w * 0.5, 0, w * 0.5, h);
+
+        // Glowing central divider line
+        g.save();
+        g.shadowColor = '#38bdf8';
+        g.shadowBlur = 18;
         g.strokeStyle = '#ffffff';
-        g.lineWidth = 4;
+        g.lineWidth = 5;
         g.beginPath(); g.moveTo(w * 0.5, 0); g.lineTo(w * 0.5, h); g.stroke();
+
+        // Central VS Circle Emblem
+        g.fillStyle = '#dc2626';
+        g.beginPath(); g.arc(w * 0.5, h * 0.5, 34, 0, Math.PI * 2); g.fill();
+        g.lineWidth = 3;
+        g.strokeStyle = '#fde047';
+        g.stroke();
+        g.fillStyle = '#ffffff';
+        g.font = '900 24px "Noto Sans TC", sans-serif';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText('VS', w * 0.5, h * 0.5 + 1);
+        g.restore();
       }
 
+      // Studio Bokeh Lights
       g.save();
       const bokehColors = [palette[2], '#ffffff', '#f59e0b', '#38bdf8'];
       for (let i = 0; i < 24; i++) {
@@ -2173,13 +2355,26 @@
         }
       }
 
-      const vig = state.layoutStrategy === 'right-subject'
-        ? g.createLinearGradient(w * 0.58, 0, 0, 0)
-        : g.createLinearGradient(w * 0.38, 0, w, 0);
-      vig.addColorStop(0, 'rgba(5, 8, 17, 0)');
-      vig.addColorStop(1, 'rgba(5, 8, 17, 0.72)');
-      g.fillStyle = vig;
-      g.fillRect(0, 0, w, h);
+      // Negative Space Darkening Vignette dynamically placed on the title side!
+      if (state.layoutStrategy === 'right-subject') {
+        const vigLeft = g.createLinearGradient(w * 0.60, 0, 0, 0);
+        vigLeft.addColorStop(0, 'rgba(5, 8, 17, 0)');
+        vigLeft.addColorStop(1, 'rgba(5, 8, 17, 0.76)');
+        g.fillStyle = vigLeft;
+        g.fillRect(0, 0, w, h);
+      } else if (state.layoutStrategy === 'center-hero') {
+        const vigTop = g.createLinearGradient(0, h * 0.45, 0, 0);
+        vigTop.addColorStop(0, 'rgba(5, 8, 17, 0)');
+        vigTop.addColorStop(1, 'rgba(5, 8, 17, 0.78)');
+        g.fillStyle = vigTop;
+        g.fillRect(0, 0, w, h);
+      } else {
+        const vigRight = g.createLinearGradient(w * 0.40, 0, w, 0);
+        vigRight.addColorStop(0, 'rgba(5, 8, 17, 0)');
+        vigRight.addColorStop(1, 'rgba(5, 8, 17, 0.76)');
+        g.fillStyle = vigRight;
+        g.fillRect(0, 0, w, h);
+      }
 
       return c;
     }
@@ -2187,8 +2382,10 @@
     function buildDefaultScene() {
       const domain = getCurrentDomain();
       const bgCanvas = createProceduralBackground(getActivePalette(), state.visualStyle);
+      const subjCanvas = createCreatorPortraitCutout();
 
       imageCache.set('layer_bg', { canvas: bgCanvas, originalCanvas: cloneCanvas(bgCanvas) });
+      imageCache.set('layer_subject', { canvas: subjCanvas, originalCanvas: cloneCanvas(subjCanvas) });
 
       state.layers = [
         {
@@ -2204,13 +2401,29 @@
           angle: 0
         },
         {
+          id: 'layer_subject',
+          type: 'subject',
+          name: '人物 - 預設小人（輪廓發光）',
+          visible: true,
+          locked: false,
+          flipX: false,
+          x: 0.27,
+          y: 0.55,
+          w: 0.42,
+          h: 0.90,
+          angle: 0,
+          rimColor: domain.rimColor,
+          rimIntensity: 26
+        },
+        {
           id: 'layer_arrow',
           type: 'sticker',
           stickerType: 'arrow',
           name: '貼紙 - 發光指示箭頭',
           visible: true,
           locked: false,
-          x: 0.44,
+          flipX: false,
+          x: 0.48,
           y: 0.25,
           w: 0.14,
           h: 0.14,
@@ -2226,7 +2439,7 @@
           customColor: null,
           visible: true,
           locked: false,
-          x: 0.69,
+          x: 0.71,
           y: 0.74,
           fontScale: 0.046,
           angle: -3
@@ -2240,9 +2453,9 @@
           customColor: null,
           visible: true,
           locked: false,
-          x: 0.69,
+          x: 0.71,
           y: 0.42,
-          fontScale: 0.088,
+          fontScale: 0.086,
           angle: -3
         }
       ];
@@ -2253,7 +2466,116 @@
     }
 
     /* =========================================================================
-       4. IMAGE-TO-IMAGE (圖生圖) SELFIE / PRODUCT UPLOAD & SYNTHESIS ENGINE
+       4. LAYOUT STRATEGY BIDIRECTIONAL SYNC ("爆款構圖留白策略" <-> RIGHT CANVAS)
+       ========================================================================= */
+    function onLayoutStrategyChange(newStrategy) {
+      state.layoutStrategy = newStrategy;
+
+      // Keep both dropdowns (Step 2 + Right Canvas Top Strip) 100% synchronized
+      const leftSel = document.getElementById('layoutSelect');
+      const rightSel = document.getElementById('canvasLayoutSyncSelect');
+      if (leftSel) leftSel.value = newStrategy;
+      if (rightSel) rightSel.value = newStrategy;
+
+      const subj = state.layers.find(l => l.type === 'subject');
+      const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
+      const subBanner = state.layers.find(l => l.id === 'layer_sub_banner');
+      const arrow = state.layers.find(l => l.id === 'layer_arrow');
+
+      if (subj) subj.visible = true;
+
+      if (newStrategy === 'left-subject') {
+        // 小人靠左，指向右側大面積留白標題區
+        if (subj) { subj.x = 0.27; subj.y = 0.55; subj.w = 0.42; subj.h = 0.90; subj.flipX = false; }
+        if (mainTitle) { mainTitle.x = 0.71; mainTitle.y = 0.42; mainTitle.fontScale = 0.086; mainTitle.angle = -3; }
+        if (subBanner) { subBanner.x = 0.71; subBanner.y = 0.74; subBanner.angle = -3; }
+        if (arrow) { arrow.visible = true; arrow.x = 0.48; arrow.y = 0.25; arrow.flipX = false; arrow.angle = -8; }
+      } else if (newStrategy === 'right-subject') {
+        // 小人靠右並水平翻轉朝左，指向左側大面積留白標題區
+        if (subj) { subj.x = 0.73; subj.y = 0.55; subj.w = 0.42; subj.h = 0.90; subj.flipX = true; }
+        if (mainTitle) { mainTitle.x = 0.29; mainTitle.y = 0.42; mainTitle.fontScale = 0.086; mainTitle.angle = 3; }
+        if (subBanner) { subBanner.x = 0.29; subBanner.y = 0.74; subBanner.angle = 3; }
+        if (arrow) { arrow.visible = true; arrow.x = 0.52; arrow.y = 0.25; arrow.flipX = true; arrow.angle = 8; }
+      } else if (newStrategy === 'split-vs') {
+        // 左右強烈對比分割 (Before / After / VS)
+        if (subj) { subj.x = 0.25; subj.y = 0.56; subj.w = 0.38; subj.h = 0.86; subj.flipX = false; }
+        if (mainTitle) { mainTitle.x = 0.74; mainTitle.y = 0.38; mainTitle.fontScale = 0.078; mainTitle.angle = -2; }
+        if (subBanner) { subBanner.x = 0.74; subBanner.y = 0.70; subBanner.angle = -2; }
+        if (arrow) { arrow.visible = false; }
+      } else if (newStrategy === 'center-hero') {
+        // 中央主體震撼特寫 ＋ 上方標題留白
+        if (subj) { subj.x = 0.50; subj.y = 0.67; subj.w = 0.44; subj.h = 0.76; subj.flipX = false; }
+        if (mainTitle) { mainTitle.x = 0.50; mainTitle.y = 0.19; mainTitle.fontScale = 0.080; mainTitle.angle = 0; }
+        if (subBanner) { subBanner.x = 0.50; subBanner.y = 0.89; subBanner.angle = 0; }
+        if (arrow) { arrow.visible = false; }
+      }
+
+      // Regenerate background lighting & negative space vignette to match the chosen strategy
+      const { W, H } = getLogicalSize();
+      const newBg = createProceduralBackground(getActivePalette(), state.visualStyle, W, H);
+      imageCache.set('layer_bg', { canvas: newBg, originalCanvas: cloneCanvas(newBg) });
+
+      syncSidebarWithSelectedLayer();
+      pushHistory();
+      renderAll();
+      syncCodeAndPrompts();
+      showToast(`📐 已同步構圖策略：「${LAYOUT_STRATEGY_LABELS[newStrategy]}」`);
+    }
+
+    function restoreDefaultCharacter() {
+      const subjCanvas = createCreatorPortraitCutout();
+      const domain = getCurrentDomain();
+      const rimCfg = RIM_LIGHT_PRESETS[state.rimPreset] || RIM_LIGHT_PRESETS['cyan-cinematic'];
+      let subj = state.layers.find(l => l.type === 'subject');
+
+      const isRight = state.layoutStrategy === 'right-subject';
+      const isCenter = state.layoutStrategy === 'center-hero';
+      const tx = isRight ? 0.73 : (isCenter ? 0.50 : 0.27);
+      const ty = isCenter ? 0.67 : 0.55;
+
+      if (!subj) {
+        subj = {
+          id: 'layer_subject',
+          type: 'subject',
+          name: '人物 - 預設小人（輪廓發光）',
+          visible: true,
+          locked: false,
+          flipX: isRight,
+          x: tx,
+          y: ty,
+          w: 0.42,
+          h: isCenter ? 0.76 : 0.90,
+          angle: 0,
+          rimColor: rimCfg.color || domain.rimColor,
+          rimIntensity: 26
+        };
+        state.layers.splice(1, 0, subj);
+      } else {
+        subj.visible = true;
+        subj.name = '人物 - 預設小人（輪廓發光）';
+        subj.flipX = isRight;
+        subj.x = tx;
+        subj.y = ty;
+        subj.rimColor = rimCfg.color || domain.rimColor;
+        subj.rimIntensity = 26;
+      }
+
+      imageCache.set(subj.id, { canvas: subjCanvas, originalCanvas: cloneCanvas(subjCanvas) });
+      state.uploadedI2IBase64 = null;
+      state.uploadedI2IName = '';
+
+      document.getElementById('i2iRefThumb').innerHTML = '🧑';
+      document.getElementById('i2iStatusTitle').textContent = '目前使用：預設小人示意角色（已同步構圖）';
+      document.getElementById('i2iStatusSub').textContent = '可上傳表情誇張自拍或產品實拍照替換小人，補上邊緣發光（Rim light）與電影感打光。';
+
+      pushHistory();
+      renderAll();
+      syncCodeAndPrompts();
+      showToast('🧑 已恢復原本「小人」設計並對齊目前留白構圖！');
+    }
+
+    /* =========================================================================
+       5. IMAGE-TO-IMAGE (圖生圖) SELFIE / PRODUCT UPLOAD & SYNTHESIS ENGINE
        ========================================================================= */
     async function handleI2ISelfieUpload(file) {
       if (!file) return;
@@ -2275,22 +2597,19 @@
       c.height = h;
       c.getContext('2d').drawImage(img, 0, 0, w, h);
 
-      // Save base64 for real Gemini API Image-to-Image inlineData
       const dataUrl = c.toDataURL('image/jpeg', 0.88);
       state.uploadedI2IBase64 = dataUrl.split(',')[1];
       state.uploadedI2IMime = 'image/jpeg';
       state.uploadedI2IName = fileName;
 
-      // Update thumbnail preview in Step 2
       const thumbEl = document.getElementById('i2iRefThumb');
       thumbEl.innerHTML = `<img src="${dataUrl}" alt="上傳素材" />`;
       document.getElementById('i2iStatusTitle').textContent = `已載入：${fileName.slice(0, 18)}`;
       document.getElementById('i2iStatusSub').textContent = '點擊下方「🪄 執行圖生圖背景合成」或複製指令貼入 Gemini 對話框。';
 
-      // Insert or update subject layer on canvas
       let subj = state.layers.find(l => l.type === 'subject');
       const rimCfg = RIM_LIGHT_PRESETS[state.rimPreset] || RIM_LIGHT_PRESETS['cyan-cinematic'];
-      const targetX = state.layoutStrategy === 'right-subject' ? 0.72 : (state.layoutStrategy === 'center-hero' ? 0.5 : 0.28);
+      const targetX = state.layoutStrategy === 'right-subject' ? 0.73 : (state.layoutStrategy === 'center-hero' ? 0.5 : 0.27);
 
       if (!subj) {
         subj = {
@@ -2299,8 +2618,9 @@
           name: `圖生圖主體 - ${fileName.slice(0, 10)}`,
           visible: true,
           locked: false,
+          flipX: false,
           x: targetX,
-          y: 0.54,
+          y: 0.55,
           w: 0.44,
           h: 0.88,
           angle: 0,
@@ -2310,6 +2630,7 @@
         state.layers.splice(1, 0, subj);
       } else {
         subj.visible = true;
+        subj.flipX = false;
         subj.name = `圖生圖主體 - ${fileName.slice(0, 10)}`;
         subj.x = targetX;
         subj.rimColor = rimCfg.color;
@@ -2319,7 +2640,6 @@
       imageCache.set(subj.id, { canvas: c, originalCanvas: cloneCanvas(c) });
       state.selectedIds = [subj.id];
 
-      // Automatically switch prompt generator to I2I mode
       setPromptTextMode('i2i');
       pushHistory();
       renderAll();
@@ -2333,7 +2653,6 @@
       const subj = state.layers.find(l => l.type === 'subject');
       const rimCfg = RIM_LIGHT_PRESETS[state.rimPreset] || RIM_LIGHT_PRESETS['cyan-cinematic'];
 
-      // 1. If Gemini API Key & uploaded photo exist, execute real multimodal Image-to-Image via Gemini API!
       if (apiKey && state.uploadedI2IBase64) {
         try {
           showToast('⏳ 正在將您的照片送入 Gemini 進行「圖生圖」場景替換與輪廓發光合成...');
@@ -2359,7 +2678,7 @@
           if (imgPart && imgPart.inlineData?.data) {
             const img = await loadImageFromSrc(`data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`);
             applyImageAsFullBackground(img, 'Gemini 圖生圖合成結果');
-            if (subj) subj.visible = false; // Full blended 16:9 scene already includes the person/product!
+            if (subj) subj.visible = false;
             pushHistory();
             renderAll();
             showToast('✨ Gemini 圖生圖合成完成！真人與戲劇化場景已自然融合為 16:9 畫面');
@@ -2370,11 +2689,10 @@
         }
       }
 
-      // 2. Local Instant Compositing: Auto-cutout background + Rim Light + Dramatic 16:9 Studio Background
       const newBg = createProceduralBackground(getActivePalette(), state.visualStyle, W, H);
       imageCache.set('layer_bg', { canvas: newBg, originalCanvas: cloneCanvas(newBg) });
 
-      if (subj) {
+      if (subj && state.uploadedI2IBase64) {
         const entry = imageCache.get(subj.id);
         if (entry?.originalCanvas) {
           const tol = parseInt(document.getElementById('floodTolerance').value, 10) || 36;
@@ -2385,6 +2703,9 @@
             { x: entry.originalCanvas.width - 5, y: Math.round(entry.originalCanvas.height * 0.4) }
           ], tol);
         }
+      }
+
+      if (subj) {
         subj.rimColor = rimCfg.color;
         subj.rimIntensity = 32;
         document.getElementById('rimColor').value = rimCfg.color;
@@ -2394,21 +2715,11 @@
       setPromptTextMode('i2i');
       pushHistory();
       renderAll();
-      showToast(
-        state.uploadedI2IBase64
-          ? '✨ 已完成本機去背、Rim Light 輪廓光與戲劇背景合成（填入 Gemini Key 可啟用 AI 實景融合）！'
-          : '💡 請先上傳自拍／產品照，或直接複製下方「圖生圖合成指令」連同照片貼入 Gemini 對話框！'
-      );
-    }
-
-    function activateI2IPromptAndCopy() {
-      setPromptTextMode('i2i');
-      copyCodeBlock('gemini');
-      jumpToCodePanel();
+      showToast('✨ 已套用戲劇場景背景與 Rim Light 邊緣輪廓發光（亦可複製下方指令貼入 Gemini 對話框）！');
     }
 
     function onRimPresetChange() {
-      state.rimPreset = document.getElementById('rimPresetSelect').value;
+      state.rimPreset = document.getElementById('rimLightingPresetSelect').value;
       const rimCfg = RIM_LIGHT_PRESETS[state.rimPreset];
       const subj = state.layers.find(l => l.type === 'subject');
       if (subj && rimCfg) {
@@ -2422,7 +2733,7 @@
     }
 
     /* =========================================================================
-       5. CANVAS RENDERING ENGINE (VIEWPORT + CLEAN EXPORT + COLLISION CHECK)
+       6. CANVAS RENDERING ENGINE (VIEWPORT + CLEAN EXPORT + NEGATIVE SPACE HINT)
        ========================================================================= */
     function getLogicalSize() {
       return state.aspectRatio === '16:9'
@@ -2458,6 +2769,9 @@
         const cy = layer.y * H;
         targetCtx.translate(cx, cy);
         targetCtx.rotate((layer.angle || 0) * Math.PI / 180);
+        if (layer.flipX) {
+          targetCtx.scale(-1, 1);
+        }
 
         if (layer.type === 'bg') {
           const entry = imageCache.get(layer.id);
@@ -2471,7 +2785,6 @@
           if (entry && entry.canvas) {
             const drawW = layer.w * W;
             const drawH = layer.h * H;
-            // Multi-pass Rim Light glow + cinematic contrast on subject
             if (layer.rimIntensity > 0) {
               targetCtx.save();
               targetCtx.shadowColor = layer.rimColor || '#38bdf8';
@@ -2718,6 +3031,7 @@
 
     function drawSafeZoneOverlay(g, W, H) {
       g.save();
+      // Rule of thirds grid
       g.strokeStyle = 'rgba(255, 255, 255, 0.14)';
       g.lineWidth = 1.5;
       g.setLineDash([6, 6]);
@@ -2725,8 +3039,29 @@
         g.beginPath(); g.moveTo((W * i) / 3, 0); g.lineTo((W * i) / 3, H); g.stroke();
         g.beginPath(); g.moveTo(0, (H * i) / 3); g.lineTo(W, (H * i) / 3); g.stroke();
       }
+
+      // Visual Negative-Space Guide Box synced with "爆款構圖留白策略"
+      let nx = W * 0.50, ny = H * 0.12, nw = W * 0.45, nh = H * 0.72, nLabel = '右側大面積標題留白區';
+      if (state.layoutStrategy === 'right-subject') {
+        nx = W * 0.05; ny = H * 0.12; nw = W * 0.45; nh = H * 0.72; nLabel = '左側大面積標題留白區';
+      } else if (state.layoutStrategy === 'split-vs') {
+        nx = W * 0.53; ny = H * 0.12; nw = W * 0.42; nh = H * 0.72; nLabel = '右側對比標題留白區';
+      } else if (state.layoutStrategy === 'center-hero') {
+        nx = W * 0.15; ny = H * 0.06; nw = W * 0.70; nh = H * 0.26; nLabel = '上方大標題留白區';
+      }
+
+      g.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      g.lineWidth = 2;
+      g.strokeRect(nx, ny, nw, nh);
       g.setLineDash([]);
 
+      g.fillStyle = 'rgba(56, 189, 248, 0.75)';
+      g.font = '700 13px "Noto Sans TC", sans-serif';
+      g.textAlign = 'left';
+      g.textBaseline = 'top';
+      g.fillText(`📐 ${nLabel}`, nx + 10, ny + 8);
+
+      // Bottom-right 12:34 Duration Mask Preview
       const badgeW = 112;
       const badgeH = 42;
       const bx = W - badgeW - 22;
@@ -2777,7 +3112,7 @@
     }
 
     /* =========================================================================
-       6. FULL MULTI-LAYER & IMAGE-TO-IMAGE PROMPT / API CODE GENERATOR
+       7. FULL MULTI-LAYER & IMAGE-TO-IMAGE PROMPT / API CODE GENERATOR
        ========================================================================= */
     function setCodePanelMode(mode) {
       state.codePanelMode = mode;
@@ -2821,6 +3156,7 @@
       const domain = getCurrentDomain();
       const topic = document.getElementById('customTopicInput').value.trim() || state.subTopic;
       const ratio = state.aspectRatio;
+      const layoutLabel = LAYOUT_STRATEGY_LABELS[state.layoutStrategy] || LAYOUT_STRATEGY_LABELS['left-subject'];
 
       const poseObj = I2I_POSE_MAP[state.i2iPose] || I2I_POSE_MAP['selfie-pointing'];
       const rimObj = RIM_LIGHT_PRESETS[state.rimPreset] || RIM_LIGHT_PRESETS['cyan-cinematic'];
@@ -2830,17 +3166,19 @@
       const colorEn = lightObj ? lightObj.en : domain.promptEn;
       const colorZh = lightObj ? `${lightObj.zh}，搭配${domain.promptZh}` : domain.promptZh;
 
-      const layoutPosZh = state.layoutStrategy === 'right-subject'
-        ? '位於畫面右側三分之一處，左側保留大面積乾淨深色漸層留白區域'
-        : (state.layoutStrategy === 'center-hero'
-          ? '置中特寫於畫面中下方，正上方保留乾淨深色留白空間'
-          : '位於畫面左側三分之一處，右側保留大面積乾淨深色漸層留白區域');
+      let layoutPosZh = '位於畫面左側三分之一處，右側保留大面積乾淨深色漸層留白區域';
+      let layoutPosEn = 'positioned on the left third of the 16:9 frame, leaving clean empty dark negative space on the right side';
 
-      const layoutPosEn = state.layoutStrategy === 'right-subject'
-        ? 'positioned on the right third of the 16:9 frame, leaving clean empty dark negative space on the left side'
-        : (state.layoutStrategy === 'center-hero'
-          ? 'centered in the lower two-thirds of the frame, leaving clean dark space at the top'
-          : 'positioned on the left third of the 16:9 frame, leaving clean empty dark negative space on the right side');
+      if (state.layoutStrategy === 'right-subject') {
+        layoutPosZh = '位於畫面右側三分之一處（朝向畫面左側），左側保留大面積乾淨深色漸層留白區域';
+        layoutPosEn = 'positioned on the right third of the 16:9 frame facing left, leaving clean empty dark negative space on the left side';
+      } else if (state.layoutStrategy === 'split-vs') {
+        layoutPosZh = '採用左右強烈對比分割構圖，中央有一道發光垂直分隔線，主體位於左側，右側為高反差對比情境與留白標題區';
+        layoutPosEn = 'in a dramatic split-screen before-and-after comparison with a glowing vertical divider line in the center, subject on the left and contrasting scene with clean title space on the right';
+      } else if (state.layoutStrategy === 'center-hero') {
+        layoutPosZh = '置中震撼特寫於畫面中下方，正上方保留乾淨深色留白空間供放置大標題';
+        layoutPosEn = 'centered as a dramatic close-up hero shot in the lower two-thirds of the frame, leaving clean dark atmospheric space at the top for headline text';
+      }
 
       const visibleTextLayers = state.layers
         .filter(l => l.type === 'text' && l.visible && (l.text || '').trim().length > 0)
@@ -2848,15 +3186,14 @@
 
       const summaryEl = document.getElementById('syncSummaryText');
 
-      // MODE A: Image-to-Image Selfie / Product Synthesis (User's Requested Workflow)
       if (state.promptTextMode === 'i2i') {
         if (summaryEl) {
-          summaryEl.textContent = `✅ 已同步【一、圖生圖合成流程】：${poseObj.zh} ＋ ${rimObj.zh} ＋ ${ratio} 自然融合（不含文字方便回 APP 壓字）。`;
+          summaryEl.textContent = `✅ 已即時同步：【${layoutLabel}】｜圖生圖合成（${poseObj.zh} ＋ ${rimObj.zh}）。`;
         }
 
         const zhPrompt =
-`請根據我上傳的這張照片（${poseObj.zh}），為 YouTube 影片主題「${topic}」（領域：${domain.name.replace(/^[^\s]+\s/, '')}）進行「圖生圖」封面合成，輸出為 ${ratio} 橫向高畫質畫面：
-1. 保留主體特徵與張力：完整保留上傳照片中人物的五官神韻、誇張表情／手勢動作（或產品實拍細節），將主體配置${layoutPosZh}。
+`請根據我上傳的這張照片（${poseObj.zh}），套用構圖策略「${layoutLabel}」，為 YouTube 影片主題「${topic}」（領域：${domain.name.replace(/^[^\s]+\s/, '')}）進行「圖生圖」封面合成，輸出為 ${ratio} 橫向高畫質畫面：
+1. 保留主體特徵與構圖留白：完整保留上傳照片中人物的五官神韻、誇張表情／手勢動作（或產品實拍細節），將主體配置${layoutPosZh}。
 2. 背景替換為戲劇化場景：移除原本雜亂背景，替換為「${styleObj.zh}」（${colorZh}），並加入與主題「${topic}」相關的視覺物件元素。
 3. 輪廓發光與電影感打光：為人物與主體邊緣補上強烈的「${rimObj.zh}」，調整膚色與光影色溫，讓真人與主題物件自然融合在同一張 ${ratio} 畫面中，高對比、高飽和度，畫面中不要出現任何文字或浮水印。`;
 
@@ -2866,9 +3203,8 @@
         return { enPrompt, zhPrompt, ratio };
       }
 
-      // MODE B & C: Text-to-Image (With All Typography Layers or Pure Text-Free Background)
       if (summaryEl) {
-        summaryEl.textContent = `✅ 已即時同步：【${domain.name.replace(/^[^\s]+\s/, '')}】｜${state.promptTextMode === 'with-text' ? `同步全部 ${visibleTextLayers.length} 層文字、顏色與傾斜角度` : '純淨無字留白底圖'}。`;
+        summaryEl.textContent = `✅ 已即時同步：【${layoutLabel}】｜${state.promptTextMode === 'with-text' ? `同步全部 ${visibleTextLayers.length} 層文字、顏色與傾斜角度` : '純淨無字留白底圖'}。`;
       }
 
       let textRuleEn = 'no embedded text, no letters, no numbers, no watermarks, clean empty background space for typography.';
@@ -2901,7 +3237,7 @@
 
       const enPrompt = `YouTube thumbnail, ${ratio} widescreen, hyper-engaging, domain: "${domain.name.replace(/^[^\s]+\s/, '')}", topic: "${topic}", expressive creator or hero object ${layoutPosEn}, ${styleObj.en}, ${colorEn}, ${rimObj.en}, high contrast, vivid colors, ${textRuleEn}`;
 
-      const zhPrompt = `請生成一張 ${ratio} 比例的吸睛 YouTube 封面${state.promptTextMode === 'with-text' ? '完成圖' : '底圖'}，領域為「${domain.name.replace(/^[^\s]+\s/, '')}」，主題為「${topic}」：\n1. 主體與構圖：主角或核心物件${layoutPosZh}。\n2. 視覺風格與打光：${styleObj.zh}；${colorZh}；補上${rimObj.zh}。\n3. 文字與排版規範：${textRuleZh}`;
+      const zhPrompt = `請生成一張 ${ratio} 比例的吸睛 YouTube 封面${state.promptTextMode === 'with-text' ? '完成圖' : '底圖'}，構圖策略為「${layoutLabel}」，領域為「${domain.name.replace(/^[^\s]+\s/, '')}」，主題為「${topic}」：\n1. 主體與構圖：主角或核心物件${layoutPosZh}。\n2. 視覺風格與打光：${styleObj.zh}；${colorZh}；補上${rimObj.zh}。\n3. 文字與排版規範：${textRuleZh}`;
 
       return { enPrompt, zhPrompt, ratio };
     }
@@ -2925,7 +3261,7 @@ ${enPrompt}`;
 `【操作步驟：點擊 Google Gemini 對話框「＋」上傳你的自拍／產品照，再貼上以下指令】
 ${zhPrompt}
 
-💡 合成完成後，按圖片右上角「複製」，回到本網頁按 Ctrl+V 或點「🖼️ 匯入 Gemini 16:9 成品底圖」即可壓上繁中大字！`;
+💡 合成完成後，按圖片右上角「複製」，回到本網頁按 Ctrl+V 即可壓上繁中大字！`;
         } else {
           gptBox.textContent =
 `【貼入 ChatGPT 網頁版即可生成封面】
@@ -3074,7 +3410,7 @@ console.log(result);`;
     }
 
     /* =========================================================================
-       7. IMPORT GEMINI FULL BACKGROUND + DESIGN PARAMETER SYNC
+       8. IMPORT GEMINI FULL BACKGROUND + DESIGN PARAMETER SYNC
        ========================================================================= */
     async function handleGeminiFullBgUpload(file) {
       if (!file) return;
@@ -3090,6 +3426,12 @@ console.log(result);`;
       if (bgLayer) {
         bgLayer.name = `背景 - ${fileName.slice(0, 14)}`;
         bgLayer.visible = true;
+      }
+
+      // Hide default placeholder "小人" when user imports a complete Gemini photo containing a real person
+      const subj = state.layers.find(l => l.type === 'subject');
+      if (subj && subj.name.includes('預設小人')) {
+        subj.visible = false;
       }
 
       state.bgBrightness = 100;
@@ -3111,27 +3453,8 @@ console.log(result);`;
 
     function onDesignOptionChange(regenerateBgPreview = false) {
       state.i2iPose = document.getElementById('i2iPoseSelect').value;
-      state.layoutStrategy = document.getElementById('layoutSelect').value;
       state.visualStyle = document.getElementById('styleSelect').value;
       state.lightingStyle = document.getElementById('lightingSelect').value;
-
-      const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
-      const subBanner = state.layers.find(l => l.id === 'layer_sub_banner');
-      const subj = state.layers.find(l => l.type === 'subject');
-
-      if (state.layoutStrategy === 'right-subject') {
-        if (mainTitle) mainTitle.x = 0.31;
-        if (subBanner) subBanner.x = 0.31;
-        if (subj) subj.x = 0.72;
-      } else if (state.layoutStrategy === 'left-subject') {
-        if (mainTitle) mainTitle.x = 0.69;
-        if (subBanner) subBanner.x = 0.69;
-        if (subj) subj.x = 0.28;
-      } else if (state.layoutStrategy === 'center-hero') {
-        if (mainTitle) { mainTitle.x = 0.5; mainTitle.y = 0.24; }
-        if (subBanner) { subBanner.x = 0.5; subBanner.y = 0.84; }
-        if (subj) { subj.x = 0.5; subj.y = 0.56; }
-      }
 
       if (regenerateBgPreview) {
         const { W, H } = getLogicalSize();
@@ -3220,7 +3543,7 @@ console.log(result);`;
       } else if (presetAction === 'clear-right') {
         state.bgBrightness = Math.max(55, state.bgBrightness - 12);
         document.getElementById('bgBrightness').value = state.bgBrightness;
-        zhInstruction = '請壓暗並簡化畫面右側留白區的背景細節，確保右側多層標題文字具備極高對比度。';
+        zhInstruction = '請壓暗並簡化留白標題區的背景細節，確保多層標題文字具備極高對比度。';
       } else {
         if (instr.includes('發光') || instr.includes('輪廓')) { if (subj) subj.rimIntensity = 36; }
         if (instr.includes('虛化') || instr.includes('模糊')) { state.bgBlur = Math.min(12, state.bgBlur + 3); }
@@ -3235,7 +3558,7 @@ console.log(result);`;
     }
 
     /* =========================================================================
-       8. CLIPBOARD PASTE / DRAG-DROP & NON-DESTRUCTIVE FLOOD-FILL CUTOUT
+       9. CLIPBOARD PASTE / DRAG-DROP & NON-DESTRUCTIVE FLOOD-FILL CUTOUT
        ========================================================================= */
     function setupClipboardAndDrop() {
       window.addEventListener('paste', async (e) => {
@@ -3287,10 +3610,7 @@ console.log(result);`;
 
     function autoCutoutAndRimLight() {
       const subj = state.layers.find(l => l.type === 'subject');
-      if (!subj) {
-        showToast('請先在「圖生圖自拍/產品合成」上傳一張個人照或產品照');
-        return;
-      }
+      if (!subj) return;
       const entry = imageCache.get(subj.id);
       if (!entry?.originalCanvas) return;
       const tol = parseInt(document.getElementById('floodTolerance').value, 10) || 36;
@@ -3401,7 +3721,7 @@ console.log(result);`;
     }
 
     /* =========================================================================
-       9. INTERACTIVE CANVAS POINTER EVENTS & IME-SAFE TEXT EDITOR
+       10. INTERACTIVE CANVAS POINTER EVENTS & IME-SAFE TEXT EDITOR
        ========================================================================= */
     function setupCanvasEvents() {
       mainCanvas.addEventListener('pointerdown', (e) => {
@@ -3669,7 +3989,7 @@ console.log(result);`;
     }
 
     /* =========================================================================
-       10. WORKFLOW NAVIGATION, MULTI-LAYER TEXT & FULL SYNC
+       11. WORKFLOW NAVIGATION, MULTI-LAYER TEXT & FULL SYNC
        ========================================================================= */
     function scrollToStep(stepNum) {
       activateStep(stepNum);
@@ -3711,7 +4031,7 @@ console.log(result);`;
       container.classList.toggle('ratio-9-16', ratio === '9:16');
 
       const { W, H } = getLogicalSize();
-      document.getElementById('canvasResolutionTag').textContent = `${W} × ${H} px`;
+      document.getElementById('canvasResolutionTag').textContent = `${W} × ${H}`;
       document.getElementById('btnExportMain').textContent = `💾 匯出封面 (${W}x${H})`;
 
       for (const l of state.layers) {
@@ -3740,6 +4060,12 @@ console.log(result);`;
 
       const bgLayer = state.layers.find(l => l.id === 'layer_bg');
       if (bgLayer) bgLayer.name = `背景 - ${domain.name.replace(/^[^\s]+\s/, '')}`;
+
+      const subj = state.layers.find(l => l.type === 'subject');
+      if (subj) {
+        subj.rimColor = domain.rimColor;
+        document.getElementById('rimColor').value = domain.rimColor;
+      }
 
       const mainTitle = state.layers.find(l => l.id === 'layer_main_title');
       if (mainTitle) {
@@ -3829,7 +4155,7 @@ console.log(result);`;
         editor.value = sel.text;
         document.getElementById('textAngleSlider').value = sel.angle || 0;
         document.getElementById('angleVal').textContent = `${sel.angle || 0}°`;
-        const sizePct = ((sel.fontScale || 0.088) * 100).toFixed(1);
+        const sizePct = ((sel.fontScale || 0.086) * 100).toFixed(1);
         document.getElementById('textSizeSlider').value = sizePct;
         document.getElementById('sizeVal').textContent = `${sizePct}%`;
         if (sel.customColor) {
@@ -3894,6 +4220,7 @@ console.log(result);`;
     function addNewTextLayer(text, preset) {
       const existingCount = state.layers.filter(l => l.type === 'text').length;
       const id = 'layer_text_' + Date.now();
+      const targetX = state.layoutStrategy === 'right-subject' ? 0.29 : (state.layoutStrategy === 'center-hero' ? 0.50 : 0.71);
       const targetY = Math.min(0.84, 0.22 + (existingCount % 4) * 0.18);
       state.layers.push({
         id,
@@ -3904,7 +4231,7 @@ console.log(result);`;
         customColor: null,
         visible: true,
         locked: false,
-        x: 0.69,
+        x: targetX,
         y: targetY,
         fontScale: preset === 'red-banner' ? 0.045 : 0.074,
         angle: -3
@@ -3925,6 +4252,7 @@ console.log(result);`;
         name: stickerType === 'arrow' ? '貼紙 - 發光箭頭' : '貼紙 - 紅圈標記',
         visible: true,
         locked: false,
+        flipX: state.layoutStrategy === 'right-subject',
         x: 0.48,
         y: 0.35,
         w: 0.14,
@@ -4011,7 +4339,7 @@ console.log(result);`;
 
       container.innerHTML = reversed.map(l => {
         const isSel = state.selectedIds.includes(l.id);
-        const icon = l.type === 'text' ? 'T' : l.type === 'subject' ? '🤳' : l.type === 'sticker' ? '↪️' : '🖼️';
+        const icon = l.type === 'text' ? 'T' : l.type === 'subject' ? '🧑' : l.type === 'sticker' ? '↪️' : '🖼️';
         return `
           <div class="layer-item ${isSel ? 'selected' : ''} ${!l.visible ? 'hidden-layer' : ''}" onclick="selectLayerFromList('${l.id}')">
             <span style="font-weight:900;width:18px;text-align:center;">${icon}</span>
@@ -4059,7 +4387,8 @@ console.log(result);`;
       const snapshot = JSON.stringify({
         layers: state.layers,
         bgBrightness: state.bgBrightness,
-        bgBlur: state.bgBlur
+        bgBlur: state.bgBlur,
+        layoutStrategy: state.layoutStrategy
       });
       if (state.historyIndex < state.history.length - 1) {
         state.history = state.history.slice(0, state.historyIndex + 1);
@@ -4087,6 +4416,11 @@ console.log(result);`;
       state.layers = parsed.layers;
       state.bgBrightness = parsed.bgBrightness;
       state.bgBlur = parsed.bgBlur;
+      if (parsed.layoutStrategy) {
+        state.layoutStrategy = parsed.layoutStrategy;
+        document.getElementById('layoutSelect').value = parsed.layoutStrategy;
+        document.getElementById('canvasLayoutSyncSelect').value = parsed.layoutStrategy;
+      }
       updateHistoryButtons();
       renderAll();
       syncCodeAndPrompts();
@@ -4098,7 +4432,7 @@ console.log(result);`;
     }
 
     /* =========================================================================
-       11. A/B/C TEST SLOTS & CLEAN EXPORT
+       12. A/B/C TEST SLOTS & CLEAN EXPORT
        ========================================================================= */
     function renderCleanExportDataUrl(mime = 'image/png', quality = 0.95) {
       const { W, H } = getLogicalSize();
@@ -4129,7 +4463,8 @@ console.log(result);`;
       state.abSlots[slotKey].snapshot = JSON.stringify({
         layers: state.layers,
         bgBrightness: state.bgBrightness,
-        bgBlur: state.bgBlur
+        bgBlur: state.bgBlur,
+        layoutStrategy: state.layoutStrategy
       });
       state.activeSlot = slotKey;
       renderABSlots();
@@ -4212,7 +4547,7 @@ console.log(result);`;
     }
 
     /* =========================================================================
-       12. MODALS & UTILITY HELPERS
+       13. MODALS & UTILITY HELPERS
        ========================================================================= */
     function openWorkflowGuideModal() {
       document.getElementById('workflowGuideModal').classList.add('open');
